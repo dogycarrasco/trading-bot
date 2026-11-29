@@ -176,3 +176,4 @@ jobs:
           git add trading_bot/results/trade_memory.json 2>/dev/null || true
           git commit -m "Estado bot: $(date -u '+%Y-%m-%d %H:%M')" || echo "nada"
           git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} HEAD:main || echo "push fail"
+          git pull --rebase origin main || echo "pull fail (continuo)"
