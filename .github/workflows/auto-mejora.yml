@@ -104,8 +104,9 @@ jobs:
           commit-message: "Auto-mejora: params optimizados (OOS Calmar > 0.3)"
           title: "Auto-mejora: configuracion optimizada"
           body: |
-            Grid search walk-forward (train 756 / test 252, rolling).
-            Holdout final 15% intocado durante optimizacion.
+            Grid search walk-forward.
             Parametros validados out-of-sample por Calmar.
           branch: auto-mejora/opt-${{ github.run_id }}
           delete-branch: true
+          add-paths: |
+            trading_bot/results/optimized_config.json
