@@ -1,11 +1,11 @@
 {
   "status": "improved",
-  "avg_oos_calmar": 3.43,
-  "avg_oos_cagr_pct": 17.27,
-  "avg_oos_max_dd_pct": -5.04,
+  "avg_oos_calmar": 12.259,
+  "avg_oos_cagr_pct": 43.82,
+  "avg_oos_max_dd_pct": -3.57,
   "n_windows": 1,
   "params": {
-    "top_n_base": 2,
+    "top_n_base": 4,
     "max_crypto_weight": 0.2,
     "max_single_asset": 0.3,
     "bubble_penalty": 0.3
@@ -32,5 +32,6 @@
       0.7
     ]
   },
-  "timestamp": "2026-11-26T01:10:21.390999+00:00"
+  "unique_calmars": 6,
+  "timestamp": "2026-11-29T15:34:43.363041+00:00"
 }
