@@ -815,9 +815,9 @@ class TradingBotV15:
                     self.monthly_size_mult = max(0.7, self.monthly_size_mult - 0.10)
         elif self.last_month_check is None:
             self.last_month_check = month_start
+                # Vol targeting con inertia (gautierpetit)
         try:
-            pass
-        # Vol targeting con inertia (gautierpetit)
+            ...
         try:
             snaps = self.state.get("daily_snapshots", [])
             if len(snaps) >= 30:
