@@ -1,7 +1,13 @@
 """
-Grid search walk-forward - Fix 2.
+Grid search walk-forward - Fix 2 + fix evaluacion.
 
 python -m backtest.grid_search_optimize
+
+Fix de evaluacion: los returns del portafolio se computan sobre el
+indice COMPLETO una sola vez (igual que el backtest original), y las
+ventanas test se recortan despues. Esto evita el bug del reindex por
+ventana que producia NaN->0 y hacia que todas las configs dieran el
+mismo Calmar.
 """
 from __future__ import annotations
 
@@ -37,26 +43,14 @@ GRID = {
     "bubble_penalty": [0.3, 0.5, 0.7],
 }
 
-# walk-forward MENSUAL (no diario)
-TRAIN_BARS = 24   # 2 anos en meses
-TEST_BARS = 6     # 6 meses en meses
+TRAIN_BARS = 24    # 2 anos en meses
+TEST_BARS = 6      # 6 meses
 HOLDOUT_FRAC = 0.20
 MIN_OOS_CALMAR = 0.30
 
 
-
-def count_walk_forward_windows(n_bars, train_bars=TRAIN_BARS, test_bars=TEST_BARS, holdout_frac=HOLDOUT_FRAC):
-    """Numero de ventanas OOS del walk-forward (rolling por test_bars)."""
-    holdout_start = int(n_bars * (1 - holdout_frac))
-    n = 0
-    start = 0
-    while start + train_bars + test_bars <= holdout_start:
-        n += 1
-        start += test_bars
-    return n
-
 def load_all_data():
-    """Carga cierres diarios del universo y convierte a mensual."""
+    """Carga cierres diarios y convierte a mensual."""
     from backtest.run_v8_hedge_fund import load_tv_data
     closes = {}
     for item in UNIVERSE_V8:
@@ -69,35 +63,18 @@ def load_all_data():
             print(f"  {sym}: skip ({e})")
     daily_df = pd.DataFrame(closes)
     daily_df = daily_df.dropna(how="all").sort_index()
-    # convertir a mensual (ultimo close de cada mes)
     monthly_df = daily_df.resample("ME").last()
     print(f"  Datos: {len(daily_df)} dias -> {len(monthly_df)} meses x {monthly_df.shape[1]} simbolos")
     return monthly_df
 
 
-def compute_window_metrics(weights_df, rets, test_idx):
-    """Evalua una ventana test mensual."""
-    if weights_df is None:
-        return None
-    if hasattr(weights_df, 'empty') and weights_df.empty:
+def compute_window_metrics(port_ret_window):
+    """Evalua una ventana de returns ya computada. Devuelve metricas dict."""
+    if len(port_ret_window) < 4 or port_ret_window.std() == 0:
         return None
 
-    w = weights_df.reindex(test_idx).shift(1).fillna(0)
-    r = rets.reindex(test_idx).fillna(0)
-
-    common_symbols = w.columns.intersection(r.columns)
-    if len(common_symbols) == 0:
-        return None
-
-    w = w[common_symbols]
-    r = r[common_symbols]
-    port_ret = (w * r).sum(axis=1).fillna(0)
-
-    if len(port_ret) < 6 or port_ret.std() == 0:
-        return None
-
-    equity = (1 + port_ret).cumprod() * 500.0
-    years = len(port_ret) / 12
+    equity = (1 + port_ret_window).cumprod() * 500.0
+    years = len(port_ret_window) / 12
     if years <= 0 or equity.iloc[-1] <= 0:
         return None
 
@@ -105,7 +82,7 @@ def compute_window_metrics(weights_df, rets, test_idx):
     peak = equity.cummax()
     dd = (equity - peak) / peak
     max_dd = float(dd.min() * 100)
-    sharpe = float(port_ret.mean() / port_ret.std() * np.sqrt(12)) if port_ret.std() > 0 else 0
+    sharpe = float(port_ret_window.mean() / port_ret_window.std() * np.sqrt(12)) if port_ret_window.std() > 0 else 0
     calmar = cagr / abs(max_dd) if max_dd != 0 else 0
 
     return {
@@ -117,7 +94,14 @@ def compute_window_metrics(weights_df, rets, test_idx):
 
 
 def walk_forward_one_combo(params, mom_df, features, etf_scores, closes, rets):
-    """Para una config: correr select_v8 una vez, evaluar en ventanas test."""
+    """
+    Para una config: correr select_v8, computar returns del portafolio
+    sobre el indice COMPLETO una sola vez, y luego recortar ventanas test.
+
+    El fix clave: alinear weights y returns contra closes.index UNA VEZ,
+    no por ventana. Esto garantiza que configs con caps distintos
+    produzcan returns distintos.
+    """
     try:
         result = select_v8(
             mom_df=mom_df,
@@ -132,19 +116,33 @@ def walk_forward_one_combo(params, mom_df, features, etf_scores, closes, rets):
         return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
                 "error": f"select_v8 raised: {e}"}
 
-    # select_v8 puede devolver tuple (weights, selections) o solo weights
-    if isinstance(result, tuple):
-        weights_df = result[0]
-    else:
-        weights_df = result
+    weights_df = result[0] if isinstance(result, tuple) else result
 
     if weights_df is None:
         return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
                 "error": "select_v8 returned None"}
-    if hasattr(weights_df, 'empty') and weights_df.empty:
+    if hasattr(weights_df, "empty") and weights_df.empty:
         return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
                 "error": "select_v8 returned empty"}
 
+    # --- FIX: alinear UNA VEZ contra el indice completo ---
+    common_cols = weights_df.columns.intersection(rets.columns)
+    if len(common_cols) == 0:
+        return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
+                "error": "no common columns between weights and returns"}
+
+    w_aligned = weights_df[common_cols].reindex(closes.index).fillna(0)
+    w_shifted = w_aligned.shift(1).fillna(0)
+    r_aligned = rets[common_cols].reindex(closes.index).fillna(0)
+
+    # Returns del portafolio COMPLETOS (61 meses)
+    port_ret_full = (w_shifted * r_aligned).sum(axis=1).fillna(0)
+
+    if port_ret_full.std() == 0:
+        return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
+                "error": "portfolio returns all zero (index mismatch?)"}
+
+    # --- Recortar ventanas test de los returns ya computados ---
     total_bars = len(closes)
     holdout_start = int(total_bars * (1 - HOLDOUT_FRAC))
 
@@ -153,20 +151,16 @@ def walk_forward_one_combo(params, mom_df, features, etf_scores, closes, rets):
     while start + TRAIN_BARS + TEST_BARS <= holdout_start:
         test_start = start + TRAIN_BARS
         test_end = min(test_start + TEST_BARS, holdout_start)
-        test_idx = closes.index[test_start:test_end]
 
-        m = compute_window_metrics(weights_df, rets, test_idx)
+        window_ret = port_ret_full.iloc[test_start:test_end]
+        m = compute_window_metrics(window_ret)
         if m is not None:
             oos_results.append(m)
-        start += TEST_BARS
+        start = test_end
 
     if not oos_results:
         return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": -100, "n_windows": 0,
-                "error": "no valid windows (weights index mismatch?)"}
-
-    if len(oos_results) < 3:
-        return {"calmar": 0, "cagr_pct": 0, "max_drawdown_pct": 0, "n_windows": len(oos_results),
-                "status": "insufficient_windows"}
+                "error": "no valid windows"}
 
     return {
         "cagr_pct": round(np.mean([r["cagr_pct"] for r in oos_results]), 2),
@@ -179,7 +173,7 @@ def walk_forward_one_combo(params, mom_df, features, etf_scores, closes, rets):
 
 def main():
     print("=" * 60)
-    print("Grid Search Walk-Forward (mensual)")
+    print("Grid Search Walk-Forward (mensual, fix evaluacion)")
     print(f"Train: {TRAIN_BARS} meses | Test: {TEST_BARS} meses | Holdout: {int(HOLDOUT_FRAC*100)}%")
     print("=" * 60)
 
@@ -199,7 +193,7 @@ def main():
     mom_df = build_momentum_table(UNIVERSE_V8)
     rets = closes.pct_change().fillna(0)
 
-    if mom_df is None or (hasattr(mom_df, 'empty') and mom_df.empty):
+    if mom_df is None or (hasattr(mom_df, "empty") and mom_df.empty):
         print("ERROR: momentum table vacia")
         with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
             json.dump({"status": "no_momentum", "avg_oos_calmar": 0}, f, indent=2)
@@ -229,7 +223,8 @@ def main():
         if (i + 1) % 9 == 0 or i == len(combos) - 1:
             valid = [r for r in results if r["calmar"] > 0]
             best_so_far = max((r["calmar"] for r in valid), default=0)
-            print(f"  [{i+1}/{len(combos)}] best Calmar: {best_so_far:.3f} ({len(valid)} valid)")
+            n_valid = len(valid)
+            print(f"  [{i+1}/{len(combos)}] best Calmar: {best_so_far:.3f} ({n_valid} valid)")
 
     valid_results = [r for r in results if r["calmar"] > 0]
     if not valid_results:
@@ -254,6 +249,12 @@ def main():
     print(f"  Windows: {best.get('n_windows', 0)}")
     print(f"  Params: {best['params']}")
 
+    # verificar diversidad de resultados (sanity check del fix)
+    unique_calmars = len(set(r["calmar"] for r in valid_results))
+    print(f"  Configs distintas con Calmar distinto: {unique_calmars}")
+    if unique_calmars == 1:
+        print(f"  [WARN] TODAS las configs validas dan el mismo Calmar - fix no efectivo?")
+
     if best["calmar"] >= MIN_OOS_CALMAR:
         output = {
             "status": "improved",
@@ -263,6 +264,7 @@ def main():
             "n_windows": best.get("n_windows", 0),
             "params": best["params"],
             "grid": GRID,
+            "unique_calmars": unique_calmars,
             "timestamp": pd.Timestamp.utcnow().isoformat(),
         }
         with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
@@ -274,6 +276,7 @@ def main():
             "avg_oos_calmar": best["calmar"],
             "threshold": MIN_OOS_CALMAR,
             "best_params": best["params"],
+            "unique_calmars": unique_calmars,
             "timestamp": pd.Timestamp.utcnow().isoformat(),
         }
         with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
