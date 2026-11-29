@@ -171,10 +171,13 @@ jobs:
         run: |
           git config user.name "Trading Bot"
           git config user.email "bot@users.noreply.github.com"
-          echo "=== DIAGNOSTICO ==="
-          ls -la trading_bot/results/live_state_v8.json 2>/dev/null || echo "STATE FILE NO EXISTE"
-          git check-ignore -v trading_bot/results/live_state_v8.json 2>/dev/null && echo "^^^ FILE IS IGNORED" || echo "file not ignored"
-          echo "=== FIN DIAGNOSTICO ==="
+          echo "=== STATE FILE CHECK ==="
+          ls -la trading_bot/results/live_state_v8.json
+          md5sum trading_bot/results/live_state_v8.json
+          git show HEAD:trading_bot/results/live_state_v8.json 2>/dev/null | md5sum || echo "NOT IN HEAD"
+          echo "=== BOT LOG TAIL ==="
+          tail -5 live_run.log 2>/dev/null || echo "no live_run.log"
+          echo "=== END CHECK ==="
           git stash || true
           git pull --rebase origin main || echo "pull fail (continuo)"
           git stash pop || true
