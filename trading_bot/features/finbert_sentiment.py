@@ -24,11 +24,22 @@ except ImportError:
     _ANALYZER = None
     HAS_VADER = False
 
-# RSS feeds financieros (gratuitos, sin API key)
+# RSS feeds de Seeking Alpha por ticker (cada uno trae titulares que SÍ mencionan el ETF)
+# Antes: 3 feeds genéricos (Yahoo/CNBC/Dow Jones) que nunca mencionaban tickers -> siempre 0 votos
+# Ahora: 12 feeds específicos por activo -> sentiment produce votos reales
 RSS_FEEDS = [
-    "https://finance.yahoo.com/news/rssindex",
-    "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "https://seekingalpha.com/symbol/SPY.xml",
+    "https://seekingalpha.com/symbol/XLK.xml",
+    "https://seekingalpha.com/symbol/XLF.xml",
+    "https://seekingalpha.com/symbol/XLE.xml",
+    "https://seekingalpha.com/symbol/XLV.xml",
+    "https://seekingalpha.com/symbol/XLP.xml",
+    "https://seekingalpha.com/symbol/XLI.xml",
+    "https://seekingalpha.com/symbol/XLU.xml",
+    "https://seekingalpha.com/symbol/XLY.xml",
+    "https://seekingalpha.com/symbol/SPY.xml",
+    "https://seekingalpha.com/symbol/QQQ.xml",
+    "https://seekingalpha.com/symbol/GLD.xml",
 ]
 
 # symbol → keywords para filtrar headlines relevantes
