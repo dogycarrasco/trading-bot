@@ -171,6 +171,7 @@ jobs:
         run: |
           git config user.name "Trading Bot"
           git config user.email "bot@users.noreply.github.com"
+          git pull --rebase origin main || echo "pull fail (continuo)"
           git add trading_bot/results/live_state_v8.json trading_bot/results/live_log_v8.txt
           git add trading_bot/results/trade_memory.json 2>/dev/null || true
           git commit -m "Estado bot: $(date -u '+%Y-%m-%d %H:%M')" || echo "nada"
