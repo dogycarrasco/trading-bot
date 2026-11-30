@@ -185,8 +185,8 @@ class TradingBotV15:
             try:
                 with open(self.state_path) as f:
                     return json.load(f)
-            except Exception:
-                pass
+            except Exception as e:
+                self.log(f"  WARN state ilegible en {self.state_path}: {type(e).__name__}: {e} -> arrancando con estado por defecto")
         return {"version": "v38_predictive",
                 "positions": {}, "cash": 500.0,
                 "history": [], "daily_snapshots": [],
@@ -331,8 +331,8 @@ class TradingBotV15:
                 self.log(f"  SLEEVE SELL {sym} px={px:.2f} wr2={wr2:.0f} pnl={pnl:+.2f}")
                 try:
                     self._record_trade_memory(sym, pos, px, "williams_exit", pnl)
-                except Exception:
-                    pass
+                except Exception as e:
+                    self.log(f"  WARN memoria sleeve {sym}: {type(e).__name__}: {e}")
                 del positions[sym]
 
         for sym, pos in positions.items():
@@ -494,8 +494,8 @@ class TradingBotV15:
                 self.news_headlines = fetch_rss_headlines(max_per_feed=10)
                 self.news_last_fetch = self._today()
                 self.log(f"finBERT: {len(self.news_headlines)} headlines RSS cargados")
-            except Exception:
-                pass
+            except Exception as e:
+                self.log(f"  WARN RSS: {type(e).__name__}: {e} (sentiment sin noticias este ciclo)")
         if self.finbert is not None:
             today = self._today()
             if self.news_last_fetch is None or (today - self.news_last_fetch).total_seconds() > 86400:
@@ -530,8 +530,8 @@ class TradingBotV15:
                 if self._today() < cb_until:
                     cb_active = True
                     self.log(f"  Circuit breaker ACTIVO (size al {self.CIRCUIT_BREAKER_SIZE_MULT*100:.0f}%)")
-            except Exception:
-                pass
+            except Exception as e:
+                self.log(f"  WARN circuit_breaker_until ilegible ({cb_until_iso}): {e} -> se ignora, size 1.0x")
         size_mult = self.CIRCUIT_BREAKER_SIZE_MULT if cb_active else 1.0
 
         # Evaluar macro votes
@@ -686,8 +686,8 @@ class TradingBotV15:
                 cb_until = datetime.fromisoformat(cb_until_iso.replace("Z", "+00:00"))
                 if self._today() < cb_until:
                     cb_active = True
-            except Exception:
-                pass
+            except Exception as e:
+                self.log(f"  WARN circuit_breaker_until ilegible ({cb_until_iso}): {e} -> se reevalua por drawdown")
 
         if dd <= self.CIRCUIT_BREAKER_DD and not cb_active:
             self.state["circuit_breaker_until"] = (self._today() +
