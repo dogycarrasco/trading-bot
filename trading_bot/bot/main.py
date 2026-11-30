@@ -813,11 +813,9 @@ class TradingBotV15:
                     self.monthly_size_mult = min(1.5, self.monthly_size_mult + 0.10)
                 elif month_ret < -0.05:
                     self.monthly_size_mult = max(0.7, self.monthly_size_mult - 0.10)
-        elif self.last_month_check is None:
+                elif self.last_month_check is None:
             self.last_month_check = month_start
-                # Vol targeting con inertia (gautierpetit)
-        try:
-            ...
+        # Vol targeting con inertia (gautierpetit)
         try:
             snaps = self.state.get("daily_snapshots", [])
             if len(snaps) >= 30:
@@ -825,6 +823,14 @@ class TradingBotV15:
                 vals = [s.get("total_value", 500) for s in snaps[-63:]]
                 rets = [(vals[i]/vals[i-1]-1) for i in range(1, len(vals)) if vals[i-1] > 0]
                 if rets:
+                    rv = float(np.std(rets) * np.sqrt(252))
+                    if rv > 0:
+                        raw = min(self.TARGET_VOL / rv, self.LEVERAGE_CAP)
+                        self.vol_scaling = self.VOL_INERTIA * self.prev_vol_scaling + (1-self.VOL_INERTIA) * raw
+                        self.prev_vol_scaling = self.vol_scaling
+                        self.log(f"  vol target: vol={rv*100:.1f}% scale={self.vol_scaling:.2f}x")
+        except Exception:
+            pass
                     rv = float(np.std(rets) * np.sqrt(252))
                     if rv > 0:
                         raw = min(self.TARGET_VOL / rv, self.LEVERAGE_CAP)
