@@ -13,7 +13,7 @@ Stack:
     - SentimentSignal: Fear & Greed
     - TrendSignal: cross-asset SPY+VIX+sectors
     - SetupSignal: find_setups + score
-    Compra si >=3 de 4 capas votan +1
+    Compra si >=2 de 4 capas votan +1
 
   Risk management:
     - Triple Barrier ATR-based (PT=5x ATR, SL=5x ATR, max hold 63d)
@@ -144,6 +144,9 @@ class TradingBotV15:
         self.gmm_crisis = GMMCrisis()
         self.pca_factor = PCAFactor()
         self.monthly_size_mult = self.state.get('monthly_size_mult', 1.0)
+        # FIX: vol targeting nunca corria (prev_vol_scaling no existia -> AttributeError silencioso)
+        self.vol_scaling = float(self.state.get("vol_scaling", 1.0))
+        self.prev_vol_scaling = float(self.state.get("prev_vol_scaling", self.vol_scaling))
         self.last_month_check = None
         self.weekly_size_mult = 1.0
         self.finbert = None
@@ -267,27 +270,6 @@ class TradingBotV15:
         return score
 
     # ---------- ciclo pasos ----------
-
-        positions = self.state.get("positions", {})
-        if not positions:
-            return
-        for sym, pos in positions.items():
-            df = load_tv_data(sym, "")
-            if df.empty:
-                # FIX: sin datos → mantener último precio conocido, no saltar
-                pos["current_price"] = pos.get("current_price", pos.get("entry_price", 0))
-                continue
-            price = float(df["close"].iloc[-1])
-            pos["current_price"] = price
-            peak = pos.get("peak_price", pos.get("entry_price", price))
-            if price > peak:
-                pos["peak_price"] = price
-            pos["value"] = pos.get("qty", 0) * price
-            entry = pos.get("entry_price", price)
-            pnl = (price - entry) * pos.get("qty", 0)
-            pnl_pct = (price / entry - 1) * 100 if entry > 0 else 0
-            self.log(f"  {sym}: ${price:.2f} x {pos.get('qty', 0):.6f} = ${pos['value']:.2f} "
-                     f"(P&L ${pnl:+.2f}, {pnl_pct:+.2f}%)")
 
     def update_positions_prices(self):
         positions = self.state.get("positions", {})
@@ -850,8 +832,10 @@ class TradingBotV15:
                         self.vol_scaling = self.VOL_INERTIA * self.prev_vol_scaling + (1-self.VOL_INERTIA) * raw
                         self.prev_vol_scaling = self.vol_scaling
                         self.log(f"  vol target: vol={rv*100:.1f}% scale={self.vol_scaling:.2f}x")
-        except Exception:
-            pass
+        except Exception as e:
+            self.log(f"  WARN vol targeting: {type(e).__name__}: {e}")
+        self.state["vol_scaling"] = self.vol_scaling
+        self.state["prev_vol_scaling"] = self.prev_vol_scaling
         self.log(f"  v38 monthly size: {self.monthly_size_mult:.2f}x")
         self.state["last_update"] = today.isoformat()
         self.state["current_week_pnl"] = week_pnl

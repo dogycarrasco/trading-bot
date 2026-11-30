@@ -1,7 +1,7 @@
 """
 Signal Engine v1 - Multi-Signal Voting Framework.
 
-5 capas votan (+1, 0, -1). Solo se compra si >= 3 capas dicen +1.
+4 capas votan (+1, 0, -1): regime + sentiment + trend + setup. Solo se compra si >= 2 capas dicen +1.
 """
 import os
 import sys
@@ -137,45 +137,6 @@ class SentimentSignal:
         return {"vote": vote, "confidence": round(conf, 2), "reason": f"fg={fg:.0f}", "fg": fg}
 
 
-class OnchainSignal:
-    name = "onchain"
-
-    def __init__(self):
-        self.btc_df = None
-
-    def _load(self):
-        if self.btc_df is None:
-            for sym in ["BTCUSD", "BTCUSDT", "BTC"]:
-                df = load_tv_data(sym, "")
-                if not df.empty:
-                    self.btc_df = df
-                    return
-
-    def evaluate(self, date, is_crypto=False):
-        self._load()
-        if self.btc_df is None or self.btc_df.empty:
-            return {"vote": 0, "confidence": 0, "reason": "no_btc_data"}
-        sub = _safe_loc(self.btc_df, pd.Timestamp(date))
-        if sub is None or len(sub) < 200:
-            return {"vote": 0, "confidence": 0, "reason": "no_btc_history"}
-        close = sub["close"]
-        ema200 = float(_ema(close, 200).iloc[-1])
-        price = float(close.iloc[-1])
-        ratio = price / ema200 if ema200 > 0 else 1
-        if not is_crypto:
-            return {"vote": 0, "confidence": 0.2, "reason": f"btc r={ratio:.2f}", "btc_ratio": ratio}
-        if ratio > 2.5:
-            return {"vote": -1, "confidence": 0.7, "reason": f"bubble r={ratio:.2f}", "btc_ratio": ratio}
-        elif ratio < 0.8:
-            return {"vote": -1, "confidence": 0.4, "reason": f"deep_bear r={ratio:.2f}", "btc_ratio": ratio}
-        elif ratio < 1.0:
-            return {"vote": 1, "confidence": 0.7, "reason": f"bottom_recover r={ratio:.2f}", "btc_ratio": ratio}
-        elif ratio <= 1.5:
-            return {"vote": 1, "confidence": 0.6, "reason": f"healthy r={ratio:.2f}", "btc_ratio": ratio}
-        else:
-            return {"vote": 0, "confidence": 0.3, "reason": f"extended r={ratio:.2f}", "btc_ratio": ratio}
-
-
 class TrendSignal:
     name = "trend"
 
@@ -299,16 +260,16 @@ class MultiSignalEngine:
                       "ADAUSD", "ADAUSDT", "DOGEUSDT", "DOTUSDT", "LINKUSDT",
                       "AVAXUSDT"}
 
-    def __init__(self, min_votes_to_buy=3):
+    def __init__(self, min_votes_to_buy=2):
         self.regime = RegimeSignal()
         self.sentiment = SentimentSignal()
-        self.onchain = OnchainSignal()
         self.trend = TrendSignal()
         self.setup = SetupSignal()
         self.min_votes = min_votes_to_buy
 
     def _is_crypto(self, symbol):
-        return symbol in self.CRYPTO_SYMBOLS or "USD" in symbol or "USDT" in symbol
+        # set exacto: antes 'USD' in symbol daba falsos positivos con ETFs
+        return symbol in self.CRYPTO_SYMBOLS
 
     def evaluate_macro(self, date):
         r = self.regime.evaluate(date)
@@ -321,8 +282,6 @@ class MultiSignalEngine:
         if sub is None or len(sub) < 25:
             return {"decision": "HOLD", "total": 0, "reason": "no_history", "votes": {}, "score": 0, "details": {}}
         setup_vote = self.setup.evaluate(sub)
-        is_crypto = self._is_crypto(symbol)
-        onchain_vote = self.onchain.evaluate(date, is_crypto=is_crypto)
         # Trend del ACTIVO (no macro): momentum EMA50/200 + Mom20
         closes = sub["close"]
         if len(closes) >= 60:
@@ -342,7 +301,6 @@ class MultiSignalEngine:
             "regime": macro_votes["regime"]["vote"],
             "sentiment": macro_votes["sentiment"]["vote"],
             "trend": trend_vote,
-            "onchain": onchain_vote["vote"],
             "setup": setup_vote["vote"],
         }
         total = sum(votes.values())
@@ -354,4 +312,4 @@ class MultiSignalEngine:
             decision = "SELL"
         else:
             decision = "HOLD"
-        return {"decision": decision, "total": total, "pos_votes": pos, "neg_votes": neg, "votes": votes, "details": {"regime": macro_votes["regime"], "sentiment": macro_votes["sentiment"], "trend": macro_votes["trend"], "onchain": onchain_vote, "setup": setup_vote}}
+        return {"decision": decision, "total": total, "pos_votes": pos, "neg_votes": neg, "votes": votes, "details": {"regime": macro_votes["regime"], "sentiment": macro_votes["sentiment"], "trend": macro_votes["trend"], "setup": setup_vote}}
