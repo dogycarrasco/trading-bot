@@ -8,13 +8,12 @@ Mejor version validada por grid search (17 iteraciones v13-v29):
   - DSR > 0.95 (edge estadisticamente real)
 
 Stack:
-  Capa 1: MultiSignalEngine - 5 capas votando
+  Capa 1: MultiSignalEngine - 4 capas votando
     - RegimeSignal: VIX + F&G + EMA200 + yield + FedFunds + momentum
     - SentimentSignal: Fear & Greed
-    - OnchainSignal: BTC vs EMA200 mensual (proxy MVRV)
     - TrendSignal: cross-asset SPY+VIX+sectors
     - SetupSignal: find_setups + score
-    Compra si >=3 de 5 capas votan +1
+    Compra si >=3 de 4 capas votan +1
 
   Risk management:
     - Triple Barrier ATR-based (PT=5x ATR, SL=5x ATR, max hold 63d)
@@ -201,7 +200,7 @@ class TradingBotV15:
         self.log("Modo: PAPER TRADING SIMULADO (sin broker real)")
         self.log(f"Capital inicial: ${self.state.get('cash', 500.0):.2f}")
         self.log(f"Posiciones actuales: {len(self.state.get('positions', {}))}")
-        self.log(f"Estrategia: 5 capas votando (Regime+Sentiment+Onchain+Trend+Setup)")
+        self.log(f"Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)")
         self.log(f"Compra si >= {self.MIN_VOTES} capas votan +1")
 
     # ---------- helpers ----------
@@ -502,7 +501,7 @@ class TradingBotV15:
                 except Exception:
                     self.news_headlines = []
 
-        """Busca setups con multi-signal voting (5 capas)."""
+        """Busca setups con multi-signal voting (4 capas)."""
         positions = self.state.get("positions", {})
         cash = self.state.get("cash", 0)
         if cash < self.MIN_TRADE_USD:
@@ -813,7 +812,7 @@ class TradingBotV15:
                     self.monthly_size_mult = min(1.5, self.monthly_size_mult + 0.10)
                 elif month_ret < -0.05:
                     self.monthly_size_mult = max(0.7, self.monthly_size_mult - 0.10)
-                elif self.last_month_check is None:
+        elif self.last_month_check is None:
             self.last_month_check = month_start
         # Vol targeting con inertia (gautierpetit)
         try:
@@ -823,14 +822,6 @@ class TradingBotV15:
                 vals = [s.get("total_value", 500) for s in snaps[-63:]]
                 rets = [(vals[i]/vals[i-1]-1) for i in range(1, len(vals)) if vals[i-1] > 0]
                 if rets:
-                    rv = float(np.std(rets) * np.sqrt(252))
-                    if rv > 0:
-                        raw = min(self.TARGET_VOL / rv, self.LEVERAGE_CAP)
-                        self.vol_scaling = self.VOL_INERTIA * self.prev_vol_scaling + (1-self.VOL_INERTIA) * raw
-                        self.prev_vol_scaling = self.vol_scaling
-                        self.log(f"  vol target: vol={rv*100:.1f}% scale={self.vol_scaling:.2f}x")
-        except Exception:
-            pass
                     rv = float(np.std(rets) * np.sqrt(252))
                     if rv > 0:
                         raw = min(self.TARGET_VOL / rv, self.LEVERAGE_CAP)
@@ -856,7 +847,7 @@ class TradingBotV15:
         self.check_exits()
         self.log("Paso 3/5: Circuit breaker check")
         self.update_circuit_breaker()
-        self.log("Paso 4/5: Escanear oportunidades (5 capas votando)")
+        self.log("Paso 4/5: Escanear oportunidades (4 capas votando)")
         self.scan_opportunities()
         self.log("Paso 5/5: Snapshot + reporte semanal")
         self.snapshot()
