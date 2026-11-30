@@ -4,7 +4,6 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap_external>", line 1133, in get_code
   File "<frozen importlib._bootstrap_external>", line 1063, in source_to_code
   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 821
-    try:
-    ^^^
-SyntaxError: expected 'except' or 'finally' block
+  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 817
+    self.last_month_check = month_start
+IndentationError: expected an indented block after 'elif' statement on line 816
