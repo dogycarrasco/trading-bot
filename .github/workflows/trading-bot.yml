@@ -116,7 +116,6 @@ jobs:
             trading_bot/results/backtest_config.json
             
       - name: Run bot
-        continue-on-error: true
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
