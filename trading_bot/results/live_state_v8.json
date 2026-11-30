@@ -1,8 +1,49 @@
 {
   "version": "v35_adaptive_ema9",
-  "cash": 500.0,
-  "positions": {},
-  "history": [],
+  "cash": 467.33,
+  "positions": {
+    "XLY": {
+      "qty": 0.2715936466152514,
+      "entry_price": 120.29000091552734,
+      "current_price": 120.29000091552734,
+      "peak_price": 120.29000091552734,
+      "value": 32.67,
+      "tags": [
+        "trend_cont"
+      ],
+      "entry_date": "2026-11-30T23:25:33.710336",
+      "barriers": {
+        "tp_price": 133.84981117860968,
+        "sl_price": 106.730190652445,
+        "max_hold": 63,
+        "atr": 2.711962052616467,
+        "tp_pct": 0.11272599683995854,
+        "sl_pct": -0.11272599683995854
+      },
+      "votes": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "onchain": 0,
+        "setup": 1
+      },
+      "total_votes": 2
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-30T23:25:33.710417",
+      "action": "BUY",
+      "symbol": "XLY",
+      "price": 120.29000091552734,
+      "qty": 0.2715936466152514,
+      "tags": [
+        "trend_cont"
+      ],
+      "total_votes": 2,
+      "size_pct": 0.06534000000000001
+    }
+  ],
   "daily_snapshots": [
     {
       "date": "2026-11-20T14:14:10.540449+00:00",
@@ -381,6 +422,20 @@
       "positions": {},
       "week_pnl": 0.0,
       "week_pct": 0.0
+    },
+    {
+      "date": "2026-11-30T23:25:33.757563",
+      "total_value": 500.0,
+      "cash": 467.33,
+      "positions_count": 1,
+      "positions": {
+        "XLY": {
+          "value": 32.67,
+          "pnl_pct": 0.0
+        }
+      },
+      "week_pnl": 0.0,
+      "week_pct": 0.0
     }
   ],
   "cooldowns": {},
@@ -398,6 +453,13 @@
       "current_value": 500.0,
       "current_pnl": 0.0,
       "current_pct": 0.0
+    },
+    {
+      "week": "2026-11-30",
+      "start_value": 500.0,
+      "current_value": 500.0,
+      "current_pnl": 0.0,
+      "current_pct": 0.0
     }
   ],
   "peak_equity": 500.0,
@@ -406,7 +468,7 @@
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.0,
   "total_value": 500.0,
-  "last_update": "2026-11-28T22:20:14.238300",
+  "last_update": "2026-11-30T23:25:33.757563",
   "current_week_pnl": 0.0,
   "current_week_pct": 0.0
 }

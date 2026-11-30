@@ -1,18 +1,62 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 899, in <module>
-    bot.run_cycle()
-  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 845, in run_cycle
-    self.update_positions_prices()
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'TradingBotV15' object has no attribute 'update_positions_prices'
-[2026-11-30 23:09:59 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-11-30 23:09:59 UTC] Capital inicial: $500.00
-[2026-11-30 23:09:59 UTC] Posiciones actuales: 0
-[2026-11-30 23:09:59 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-11-30 23:09:59 UTC] Compra si >= 2 capas votan +1
-[2026-11-30 23:09:59 UTC] ============================================================
-[2026-11-30 23:09:59 UTC] Ciclo bot v35 ADAPTIVE
-[2026-11-30 23:09:59 UTC] ============================================================
-[2026-11-30 23:09:59 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-11-30 23:25:30 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-11-30 23:25:30 UTC] Capital inicial: $500.00
+[2026-11-30 23:25:30 UTC] Posiciones actuales: 0
+[2026-11-30 23:25:30 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-11-30 23:25:30 UTC] Compra si >= 2 capas votan +1
+[2026-11-30 23:25:30 UTC] ============================================================
+[2026-11-30 23:25:30 UTC] Ciclo bot v35 ADAPTIVE
+[2026-11-30 23:25:30 UTC] ============================================================
+[2026-11-30 23:25:30 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-11-30 23:25:30 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-11-30 23:25:30 UTC] Paso 3/5: Circuit breaker check
+
+Cargando features macro...
+Alpaca debug: key='PKAZ5...' secret='BZ8tH...'
+Alpaca keys OK: paper $100,000
+Alpaca SPY: 1 bars OK
+[2026-11-30 23:25:30 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-11-30 23:25:32 UTC] finBERT: 0 headlines RSS cargados
+Alpaca SPY: 1 bars OK
+
+Cargando features macro...
+Alpaca SPY: 1 bars OK
+Alpaca SPY: 1 bars OK
+Alpaca XLK: 1 bars OK
+Alpaca XLF: 1 bars OK
+[2026-11-30 23:25:33 UTC]   Macro votes: regime=+0 sentiment=+0 trend=+1
+Alpaca SPY: 1 bars OK
+[2026-11-30 23:25:33 UTC]     SPY: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca QQQ: 1 bars OK
+[2026-11-30 23:25:33 UTC]     QQQ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLK: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLK: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLF: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLF: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLE: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLE: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLV: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLV: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLY: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLY: BUY votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'onchain': 0, 'setup': 1} setup_score=2
+Alpaca XLP: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLP: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca XLI: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLI: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'onchain': 0, 'setup': 1} setup_score=2
+Alpaca XLU: 1 bars OK
+[2026-11-30 23:25:33 UTC]     XLU: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 1} setup_score=2
+Alpaca GLD: 1 bars OK
+[2026-11-30 23:25:33 UTC]     GLD: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'onchain': 0, 'setup': 0} setup_score=0
+Alpaca USO: 1 bars OK
+[2026-11-30 23:25:33 UTC]     USO: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'onchain': 0, 'setup': 0} setup_score=0
+[2026-11-30 23:25:33 UTC]   Oportunidades: 1 (skip cooldown 0, no signal 11)
+Alpaca SPY: 1 bars OK
+Alpaca XLY: 1 bars OK
+[2026-11-30 23:25:33 UTC]   COMPRA XLY: votes +2 tags ['trend_cont'] @ $120.29 qty 0.271594 = $32.67
+[2026-11-30 23:25:33 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-11-30 23:25:33 UTC] Total portfolio value: $500.00 (cash $467.33, invertido $32.67)
+[2026-11-30 23:25:33 UTC]   Esta semana (desde 2026-11-30): +$0.00 (+0.00%)
+[2026-11-30 23:25:33 UTC]   >>> Semana POSITIVA
+[2026-11-30 23:25:33 UTC]   Historico semanal: 2 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-11-30 23:25:33 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-11-30 23:25:33 UTC]   v38 monthly size: 1.00x
+[2026-11-30 23:25:33 UTC] Ciclo completado
