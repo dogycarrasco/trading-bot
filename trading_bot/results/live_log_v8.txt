@@ -1,9 +1,18 @@
 Traceback (most recent call last):
-  File "<frozen runpy>", line 189, in _run_module_as_main
-  File "<frozen runpy>", line 159, in _get_module_details
-  File "<frozen importlib._bootstrap_external>", line 1133, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1063, in source_to_code
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 817
-    self.last_month_check = month_start
-IndentationError: expected an indented block after 'elif' statement on line 816
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 899, in <module>
+    bot.run_cycle()
+  File "/home/runner/work/trading-bot/trading-bot/trading_bot/bot/main.py", line 845, in run_cycle
+    self.update_positions_prices()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'TradingBotV15' object has no attribute 'update_positions_prices'
+[2026-11-30 23:09:59 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-11-30 23:09:59 UTC] Capital inicial: $500.00
+[2026-11-30 23:09:59 UTC] Posiciones actuales: 0
+[2026-11-30 23:09:59 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-11-30 23:09:59 UTC] Compra si >= 2 capas votan +1
+[2026-11-30 23:09:59 UTC] ============================================================
+[2026-11-30 23:09:59 UTC] Ciclo bot v35 ADAPTIVE
+[2026-11-30 23:09:59 UTC] ============================================================
+[2026-11-30 23:09:59 UTC] Paso 1/5: Actualizar precios de posiciones
