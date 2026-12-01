@@ -3,8 +3,8 @@ Descarga la historia macro que le falta al backtest fiel del bot live.
 
 load_macro_features() lee data/external/fred_{SID}.csv (columna "value",
 indice fecha) y data/external/fear_greed.csv. FRED se baja gratis via
-fredgraph.csv (sin API key). fear_greed (CNN) no tiene CSV bulk publico:
-se deja como gap documentado, no se inventa.
+fredgraph.csv (sin API key). fear_greed lo baja scripts/fetch_fear_greed.py
+desde el endpoint publico del grafico de CNN.
 
 Uso:
     python -m scripts.download_macro

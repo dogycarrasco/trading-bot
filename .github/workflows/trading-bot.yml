@@ -99,6 +99,18 @@ jobs:
               except Exception as e:
                   print(f'{csv_name}: ERROR {e}')
           "
+      - name: Download macro history (FRED)
+        continue-on-error: true
+        run: |
+          cd trading_bot
+          python -m scripts.download_macro
+
+      - name: Download Fear & Greed (CNN)
+        continue-on-error: true
+        run: |
+          cd trading_bot
+          python -m scripts.fetch_fear_greed
+
       - name: Generate trade log
         continue-on-error: true
         run: |
