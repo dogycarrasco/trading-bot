@@ -1,7 +1,10 @@
 name: Trading Bot v35
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    # GitHub corre los cron "best effort" y descarta corridas bajo carga; el
+    # minuto 0 es el mas congestionado. Cada hora en minuto 17 y el paso Gate
+    # evita ciclos repetidos: asi un hueco se rellena en la hora siguiente.
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,12 +23,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Si el ciclo anterior fue hace menos de 90 min, no repetir: la senal es
+      # de cierre diario y dos corridas seguidas no cambian decisiones.
+      - name: Gate (evitar ciclos repetidos)
+        id: gate
+        run: |
+          python3 -c "
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          run = True
+          p = 'trading_bot/results/live_state_v8.json'
+          try:
+              d = json.load(open(p))
+              t = datetime.fromisoformat(str(d.get('last_update', '')).replace('Z', '+00:00'))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=timezone.utc)
+              delta = (datetime.now(timezone.utc) - t).total_seconds()
+              run = delta > 5400 or delta < -600
+          except Exception as e:
+              print('gate: sin estado legible (%s), se corre igual' % e)
+          print('gate: %s' % ('RUN' if run else 'SKIP'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('run=%s\n' % ('true' if run else 'false'))
+          "
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install deps
+        if: steps.gate.outputs.run != 'false'
         run: |
           pip install --quiet -r trading_bot/requirements.txt
           pip install --quiet yfinance
@@ -39,6 +67,7 @@ jobs:
           restore-keys: bot-data-
 
       - name: Download data
+        if: steps.gate.outputs.run != 'false'
         continue-on-error: true
         run: |
           cd trading_bot
@@ -64,6 +93,7 @@ jobs:
           "
 
       - name: Download onchain data
+        if: steps.gate.outputs.run != 'false'
         continue-on-error: true
         run: |
           cd trading_bot
@@ -100,18 +130,21 @@ jobs:
                   print(f'{csv_name}: ERROR {e}')
           "
       - name: Download macro history (FRED)
+        if: steps.gate.outputs.run != 'false'
         continue-on-error: true
         run: |
           cd trading_bot
           python -m scripts.download_macro
 
       - name: Download Fear & Greed (CNN)
+        if: steps.gate.outputs.run != 'false'
         continue-on-error: true
         run: |
           cd trading_bot
           python -m scripts.fetch_fear_greed
 
       - name: Generate trade log
+        if: steps.gate.outputs.run != 'false'
         continue-on-error: true
         run: |
           cd trading_bot
@@ -119,7 +152,7 @@ jobs:
 
       - name: Upload trade analysis
         uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.gate.outputs.run != 'false'
         with:
           name: trade-analysis
           path: |
@@ -128,6 +161,7 @@ jobs:
             trading_bot/results/backtest_config.json
             
       - name: Run bot
+        if: steps.gate.outputs.run != 'false'
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -136,7 +170,7 @@ jobs:
           python -m bot.main --once 2>&1 | tee ../live_run.log
 
       - name: Fallback state
-        if: always()
+        if: always() && steps.gate.outputs.run != 'false'
         run: |
           mkdir -p trading_bot/results
           if [ ! -f trading_bot/results/live_state_v8.json ]; then
