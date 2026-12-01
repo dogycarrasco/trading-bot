@@ -75,24 +75,22 @@ def register_rules():
 
 
 def run_validation_step():
-    from backtest import validate
+    from backtest import live_engine_backtest as leb
 
-    out = validate.run_validation(verbose=False)
+    out = leb.run_grid(years=10, verbose=False)
     status = out.get("status")
     report = out.get("report") or {}
     exp_id = registry.register(
-        hypothesis=f"grid walk-forward vigente (status={status})",
+        hypothesis=f"grid live-engine walk-forward (status={status})",
         params=out.get("params") or {},
-        dataset_hash=out.get("data_hash"),
         status="passed" if status == "improved" else "failed",
         n_windows=report.get("n"),
         median_pct=report.get("median_pct"),
         worst_pct=report.get("worst_pct"),
-        worst_dd_pct=report.get("worst_dd_pct"),
         gate=status,
     )
     return {"status": status, "exp_id": exp_id, "report": report,
-            "params": out.get("params"), "data_hash": out.get("data_hash")}
+            "params": out.get("params")}
 
 
 def run_journal_step():

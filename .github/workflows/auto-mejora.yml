@@ -62,8 +62,10 @@ jobs:
           "
       - name: Download 10y history
         run: cd trading_bot && python -m scripts.download_history --years 10
-      - name: Run walk-forward validation
-        run: cd trading_bot && python -m backtest.validate
+      - name: Download macro history (FRED)
+        run: cd trading_bot && python -m scripts.download_macro
+      - name: Run walk-forward validation (live engine)
+        run: cd trading_bot && python -m backtest.live_engine_backtest
       - name: Validate OOS
         id: validate
         run: |

@@ -1,0 +1,462 @@
+"""
+Replay fiel del bot live (motor de 4 capas + triple barrier) sobre 10 anios.
+
+Este es el puente que faltaba: el grid anterior optimizaba select_v8 (momentum
+weighting), pero el bot live ejecuta MultiSignalEngine (regime + sentiment +
+trend + setup) con triple barrier ATR. Aca se replaya ESE motor, punto a punto,
+para que optimizar y aplicar sea la MISMA estrategia.
+
+Reglas de honestidad:
+- Todo es point-in-time: cada voto del dia d solo usa datos hasta d (rolling +
+  shift; nunca el futuro).
+- Capas no reconstruibles se neutralizan, no se inventan:
+    * FinBERT (noticias) y OptionsHedge -> no participan del backtest (overlays live-only).
+    * fear_greed / FRED (fed_funds, yields): si no hay historia, esa capa vota 0.
+- Costos: fee + slippage sobre el turnover real de cada entrada/salida.
+- La seleccion de parametros se hace en la primera mitad de ventanas; el reporte
+  en la segunda (anidado), igual que backtest/validate.py.
+
+Uso:
+    python -m backtest.live_engine_backtest            # grid walk-forward completo
+    python -m backtest.live_engine_backtest --years 5  # ventana corta (debug)
+"""
+import argparse
+import hashlib
+import itertools
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+
+from backtest.run_v8_hedge_fund import load_macro_features  # noqa: E402
+from features.triple_barrier import compute_barriers  # noqa: E402
+
+HIST_DIR = os.path.join(ROOT, "data", "hist")
+RESULTS_DIR = os.path.join(ROOT, "results")
+
+# Universo LIVE Alpaca (el que de verdad tradea el bot), sin crypto.
+UNIVERSE_LIVE = [
+    "SPY", "QQQ", "XLK", "XLF", "XLE", "XLV",
+    "XLY", "XLP", "XLI", "XLU", "GLD", "USO",
+]
+
+# Parametros que SI mueven la decision del bot live (los que el grid debe optimizar).
+GRID = {
+    "min_votes": [2, 3],
+    "pt_factor": [3.0, 5.0, 8.0],
+    "sl_factor": [3.0, 5.0, 8.0],
+    "max_hold_days": [21, 42, 63],
+    "trailing_trigger": [0.10],
+    "trailing_drop": [-0.05],
+}
+
+MAX_POSITIONS = 5
+FEE_BPS = 1.0          # 1 bps por lado (ETF fee tipico)
+SLIPPAGE_BPS = 5.0     # 5 bps por lado
+COST_BPS = FEE_BPS + SLIPPAGE_BPS
+
+TRAIN_BARS = 24
+TEST_BARS = 6
+HOLDOUT_FRAC = 0.20
+
+
+# ---------------------------------------------------------------- datos ----
+def load_daily(universe=None):
+    """dict sym -> df diario (index date, cols open/high/low/close/volume)."""
+    universe = universe or UNIVERSE_LIVE
+    out = {}
+    for sym in universe:
+        path = os.path.join(HIST_DIR, f"{sym}.csv")
+        if not os.path.exists(path):
+            continue
+        df = pd.read_csv(path, index_col=0, parse_dates=True)
+        df.index.name = "date"
+        for c in ["open", "high", "low", "close", "volume"]:
+            if c not in df.columns:
+                df[c] = np.nan
+        df = df.dropna(subset=["close"])
+        if len(df) > 100:
+            out[sym] = df[["open", "high", "low", "close", "volume"]]
+    return out
+
+
+def _ema(s, span):
+    return s.ewm(span=span, adjust=False).mean()
+
+
+def _rsi(close, period=14):
+    delta = close.diff()
+    gain = delta.clip(lower=0).ewm(alpha=1 / period, adjust=False).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1 / period, adjust=False).mean()
+    rs = gain / loss.replace(0, np.nan)
+    return (100 - 100 / (1 + rs)).fillna(50)
+
+
+# ------------------------------------------------- macro point-in-time -----
+def build_macro(daily):
+    """Series diarias de VIX/F&G/FedFunds/yields, alineadas al indice de SPY.
+
+    VIX sale de data/hist; F&G y FRED de data/external si existen (sino NaN,
+    y las capas que dependen de ellos votan 0). No se rellena hacia atras.
+    """
+    idx = daily["SPY"].index
+    cols = {}
+
+    vix_path = os.path.join(HIST_DIR, "VIX.csv")
+    if os.path.exists(vix_path):
+        vix = pd.read_csv(vix_path, index_col=0, parse_dates=True)["close"]
+        cols["vix"] = vix.reindex(idx).ffill()
+
+    macro = load_macro_features()
+    if macro is not None and not macro.empty:
+        # normalizar indice: naive, unico, ordenado (FRED/VIX pueden traer tz o duplicados)
+        if getattr(macro.index, "tz", None) is not None:
+            macro.index = macro.index.tz_convert(None)
+        macro = macro[~macro.index.duplicated()].sort_index()
+        for c in ["fear_greed", "fed_funds", "t10y", "t2y", "yield_spread"]:
+            if c in macro.columns:
+                cols[c] = macro[c].reindex(idx, method="ffill")
+
+    return pd.DataFrame(cols, index=idx)
+
+
+# ------------------------------------------------------------- votos --------
+def compute_macro_votes(macro, daily):
+    """Votos macro por dia: regime (market score), sentiment (F&G), trend macro."""
+    out = pd.DataFrame(index=macro.index)
+    spy = daily["SPY"]["close"]
+
+    # --- regime (espejo de RegimeSignal.evaluate) ---
+    ema200 = _ema(spy, 200)
+    above = spy > ema200
+    mom20 = (spy / spy.shift(21) - 1) * 100
+    mom50 = (spy / spy.shift(51) - 1) * 100
+    vix = macro.get("vix")
+    fg = macro.get("fear_greed")
+    ff = macro.get("fed_funds")
+    ysp = macro.get("yield_spread")
+
+    # compute_market_score(vix, fg, spy_above, yield_inverted, fed_funds, mom20, mom50)
+    from features.options_hedge import compute_market_score
+    score = pd.Series(np.nan, index=macro.index)
+    for i in macro.index:
+        v = float(vix.loc[i]) if vix is not None and pd.notna(vix.loc[i]) else None
+        f = float(fg.loc[i]) if fg is not None and pd.notna(fg.loc[i]) else None
+        fed = float(ff.loc[i]) if ff is not None and pd.notna(ff.loc[i]) else None
+        y = float(ysp.loc[i]) if ysp is not None and pd.notna(ysp.loc[i]) else None
+        inv = (y is not None and y < 0)
+        a = bool(above.loc[i]) if pd.notna(above.loc[i]) else False
+        m20 = float(mom20.loc[i]) if pd.notna(mom20.loc[i]) else 0.0
+        m50 = float(mom50.loc[i]) if pd.notna(mom50.loc[i]) else 0.0
+        score.loc[i] = compute_market_score(v, f, a, inv, fed, m20, m50)
+    out["regime"] = np.where(score >= 20, 1, np.where(score <= -20, -1, 0))
+
+    # --- sentiment (F&G) ---
+    if fg is not None:
+        out["sentiment"] = np.where(fg >= 60, 1, np.where(fg <= 25, -1, 0))
+    else:
+        out["sentiment"] = 0
+
+    # --- trend macro (SPY>EMA200, VIX<25, XLK/XLF>EMA50) ---
+    conds = pd.Series(0, index=macro.index)
+    conds += (spy > ema200).astype(int)
+    if vix is not None:
+        conds += (vix < 25).astype(int)
+    xlk = daily["XLK"]["close"]
+    xlf = daily["XLF"]["close"]
+    conds += ((xlk > _ema(xlk, 50)) | (xlf > _ema(xlf, 50))).astype(int)
+    out["trend_macro"] = np.where(conds >= 2, 1, np.where(conds == 0, -1, 0))
+
+    return out
+
+
+def compute_asset_votes(daily):
+    """Votos por activo por dia: trend (EMA50/200 + mom20) y setup (find_setups)."""
+    trend = {}
+    setup = {}
+    for sym, df in daily.items():
+        close = df["close"]
+        high = df["high"]
+        vol = df["volume"]
+        e50 = _ema(close, 50)
+        e200 = _ema(close, 200)
+        mom20 = close / close.shift(20) - 1
+
+        tv = pd.Series(0, index=df.index)
+        up = (close > e50) & (e50 > e200) & (mom20 > 0)
+        dn = (close < e50) & (e50 < e200)
+        tv[up] = 1
+        tv[dn] = -1
+        trend[sym] = tv
+
+        # --- setup (espejo de SetupSignal.find_setups/score) ---
+        last = close
+        hi_20 = high.rolling(20).max().shift(1)          # 20 barras antes de hoy
+        ma_20 = close.rolling(20).mean()
+        ma_20_prev = close.rolling(20).mean().shift(1)
+        run_10d = close.shift(6) / close.shift(16) - 1
+        rng5 = (close.rolling(5).max() - close.rolling(5).min()) / last
+        r = _rsi(close, 14)
+        r_prev = r.shift(1)
+        vol_avg = vol.rolling(20).mean()
+        vol_ratio = vol / vol_avg
+        ema9 = _ema(close, 9)
+
+        score = pd.Series(0.0, index=df.index)
+        score += ((last > hi_20) & (vol_ratio > 1.5) & (r >= 40) & (r <= 70)).astype(float) * 3
+        score += ((run_10d > 0.10) & (rng5 < 0.05)).astype(float) * 2
+        score += ((close.shift(1) < ma_20_prev) & (last > ma_20)).astype(float) * 2
+        score += (r < 30).astype(float) * 1
+        score += ((r_prev < 30) & (last > close.shift(1))).astype(float) * 2
+        score += ((last > ma_20) & (ma_20 > ma_20_prev) & (r >= 45) & (r <= 72) & (last > ema9)).astype(float) * 2
+        score += (vol_ratio > 2.0).astype(float) * 1
+        setup[sym] = (score >= 2).astype(int)
+
+    return trend, setup
+
+
+# ------------------------------------------------------------- replay -------
+def compute_atr_series(daily, period=14):
+    """ATR(14) diario por simbolo, vectorizado (point-in-time)."""
+    out = {}
+    for sym, df in daily.items():
+        high, low, close = df["high"], df["low"], df["close"]
+        pc = close.shift(1)
+        tr = pd.concat([(high - low), (high - pc).abs(), (low - pc).abs()], axis=1).max(axis=1)
+        out[sym] = tr.ewm(alpha=1 / period, adjust=False).mean()
+    return out
+
+
+def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
+    """Replay diario del motor. Devuelve serie diaria de retorno neto de equity."""
+    min_votes = params["min_votes"]
+    pt = params["pt_factor"]
+    sl = params["sl_factor"]
+    mhd = params["max_hold_days"]
+    trg = params["trailing_trigger"]
+    drp = params["trailing_drop"]
+
+    symbols = list(daily.keys())
+    idx = daily["SPY"].index
+    n_days = len(idx)
+    dates = idx.tolist()
+
+    # estado (equity normalizada a 1.0)
+    cash = 1.0
+    equity = np.ones(n_days)
+    positions = {}                 # sym -> dict(entry_date, entry_price, qty, peak, barriers)
+    daily_ret = np.zeros(n_days)
+
+    def _pos_value():
+        v = 0.0
+        for sym, pos in positions.items():
+            df = daily[sym]
+            if d in df.index:
+                v += pos["qty"] * float(df.loc[:d]["close"].iloc[-1])
+            else:
+                v += pos["qty"] * pos["entry_price"]
+        return v
+
+    def _close(sym, dd):
+        return float(daily[sym].loc[dd, "close"]) if dd in daily[sym].index else None
+
+    for t in range(n_days):
+        d = dates[t]
+
+        # 1) salidas incrementales (solo la barra de hoy): barrier + trailing
+        for sym in list(positions.keys()):
+            pos = positions[sym]
+            df = daily[sym]
+            if d not in df.index:
+                continue
+            row = df.loc[d]
+            px_today = float(row["close"])
+            pos["peak"] = max(pos.get("peak", pos["entry_price"]), float(row["high"]))
+            pos["hold_days"] = pos.get("hold_days", 0) + 1
+
+            tp = pos["barriers"]["tp_price"]
+            slp = pos["barriers"]["sl_price"]
+            exit_price = None
+            if float(row["low"]) <= slp:
+                exit_price = slp
+            elif float(row["high"]) >= tp:
+                exit_price = tp
+            elif pos["hold_days"] >= mhd:
+                exit_price = px_today
+            else:
+                gain = px_today / pos["entry_price"] - 1
+                if gain >= trg and px_today < pos["peak"] * (1 + drp):
+                    exit_price = px_today
+
+            if exit_price is not None:
+                proceeds = pos["qty"] * exit_price
+                cost = COST_BPS / 10000.0 * proceeds
+                cash += proceeds - cost
+                del positions[sym]
+
+        # 2) entradas (BUY si total>=min_votes y pos>=2)
+        slots = MAX_POSITIONS - len(positions)
+        if slots > 0:
+            for sym in symbols:
+                if slots <= 0:
+                    break
+                if sym in positions:
+                    continue
+                if d not in daily[sym].index or t < 60:
+                    continue
+                regime = int(macro_votes["regime"].loc[d]) if pd.notna(macro_votes["regime"].loc[d]) else 0
+                senti = int(macro_votes["sentiment"].loc[d]) if pd.notna(macro_votes["sentiment"].loc[d]) else 0
+                tr = int(asset_trend[sym].loc[d]) if pd.notna(asset_trend[sym].loc[d]) else 0
+                st = int(asset_setup[sym].loc[d]) if pd.notna(asset_setup[sym].loc[d]) else 0
+                votes = {"regime": regime, "sentiment": senti, "trend": tr, "setup": st}
+                total = sum(votes.values())
+                pos_votes = sum(1 for v in votes.values() if v == 1)
+                if not (total >= min_votes and pos_votes >= 2):
+                    continue
+
+                entry_price = float(daily[sym].loc[d, "close"])
+                atr = atr_series[sym].loc[d]
+                if pd.isna(atr) or atr <= 0 or entry_price <= 0:
+                    continue
+                barriers = compute_barriers(entry_price, float(atr), pt_factor=pt, sl_factor=sl, max_hold_days=mhd)
+                total_eq = cash + _pos_value()
+                qty = (1.0 / MAX_POSITIONS) * total_eq / entry_price
+                cost = COST_BPS / 10000.0 * qty * entry_price
+                cash -= qty * entry_price + cost
+                positions[sym] = {
+                    "entry_date": d, "entry_price": entry_price, "qty": qty,
+                    "peak": entry_price, "hold_days": 0, "barriers": barriers,
+                }
+                slots -= 1
+
+        # 3) equity = cash + valor de posiciones
+        equity[t] = cash + _pos_value()
+        if t > 0:
+            daily_ret[t] = equity[t] / equity[t - 1] - 1
+
+    return pd.Series(daily_ret, index=idx)
+
+
+def _atr(df, period=14):
+    if len(df) < period + 1:
+        return None
+    high, low, close = df["high"], df["low"], df["close"]
+    pc = close.shift(1)
+    tr = pd.concat([(high - low), (high - pc).abs(), (low - pc).abs()], axis=1).max(axis=1)
+    return float(tr.ewm(alpha=1 / period, adjust=False).mean().iloc[-1])
+
+
+# ------------------------------------------------------------- walk-forward --
+def build_windows(n_months):
+    holdout_start = int(n_months * (1 - HOLDOUT_FRAC))
+    wins, start = [], 0
+    while start + TRAIN_BARS + TEST_BARS <= holdout_start:
+        wins.append((start + TRAIN_BARS, min(start + TRAIN_BARS + TEST_BARS, holdout_start)))
+        start += TEST_BARS
+    return wins
+
+
+def window_total(net_ret, a, b):
+    return float((1 + net_ret.iloc[a:b]).prod() - 1) * 100
+
+
+def run_grid(years=10, verbose=True):
+    daily = load_daily()
+    if len(daily) < 5:
+        return {"status": "insufficient_data"}
+
+    # recorte temporal (para debug rapido)
+    if years and years < 10:
+        end = daily["SPY"].index.max()
+        start = end - pd.DateOffset(years=years)
+        for sym in list(daily):
+            daily[sym] = daily[sym].loc[daily[sym].index >= start]
+        daily = {s: d for s, d in daily.items() if len(d) > 100}
+
+    macro = build_macro(daily)
+    macro_votes = compute_macro_votes(macro, daily)
+    asset_trend, asset_setup = compute_asset_votes(daily)
+    atr_series = compute_atr_series(daily)
+
+    # serie mensual de equity para el walk-forward
+    keys = list(GRID.keys())
+    combos = list(itertools.product(*[GRID[k] for k in keys]))
+
+    # precalcular serie mensual de retornos por combo (replay completo -> mensual)
+    monthly_rets = {}
+    trials = []
+    for combo in combos:
+        params = dict(zip(keys, combo))
+        ret = replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params)
+        m = (1 + ret).resample("ME").prod() - 1
+        monthly_rets[combo] = m
+        trials.append({"params": params, "monthly": m})
+
+    n_months = len(monthly_rets[combos[0]])
+    wins = build_windows(n_months)
+    if len(wins) < 4:
+        return {"status": "insufficient_windows", "n": len(wins), "months": n_months}
+
+    k = len(wins) // 2
+    train_wins, test_wins = wins[:k], wins[k:]
+
+    def summ(win_list, m):
+        tots = [window_total(m, a, b) for a, b in win_list if b <= len(m)]
+        tots = [t for t in tots if t == t]
+        if not tots:
+            return {"n": 0}
+        return {
+            "n": len(tots), "median_pct": round(float(np.median(tots)), 2),
+            "worst_pct": round(float(min(tots)), 2), "best_pct": round(float(max(tots)), 2),
+            "neg": int(sum(t < 0 for t in tots)),
+        }
+
+    scored = []
+    for tr in trials:
+        tr["train"] = summ(train_wins, tr["monthly"])
+        tr["test"] = summ(test_wins, tr["monthly"])
+        scored.append(tr)
+
+    best = max(scored, key=lambda t: (t["train"].get("median_pct", -999), t["train"].get("worst_pct", -999)))
+    report = best["test"]
+
+    # gate (mismo criterio que validate.py, sin regimen porque aca es OOS diario)
+    status = "no_improvement"
+    if report.get("n", 0) >= 4 and report.get("median_pct", 0) > 0 and report.get("worst_pct", -999) >= -5:
+        status = "improved"
+
+    out = {
+        "status": status,
+        "engine": "live_engine_replay",
+        "params": best["params"],
+        "selection": best["train"],
+        "report": report,
+        "all": [{"params": t["params"], "train": t["train"], "test": t["test"]} for t in scored],
+        "n_combos": len(combos),
+        "months": n_months,
+        "n_windows": len(wins),
+        "cost_bps": COST_BPS,
+        "universe": UNIVERSE_LIVE,
+        "neutralized": ["finbert_news", "options_hedge", "adaptive_sizing", "vol_targeting"],
+        "missing_macro": [c for c in ["fear_greed", "fed_funds", "t10y", "t2y", "yield_spread"]
+                          if c not in macro.columns or macro[c].isna().all()],
+        "timestamp": pd.Timestamp.utcnow().isoformat(),
+    }
+    if verbose:
+        print(json.dumps({k: out[k] for k in ["status", "params", "selection", "report", "n_combos", "months", "n_windows", "missing_macro"]}, indent=2))
+    with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
+        json.dump(out, f, indent=2, default=str)
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--years", type=float, default=10)
+    args = ap.parse_args()
+    run_grid(args.years)

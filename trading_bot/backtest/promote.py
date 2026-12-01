@@ -2,9 +2,10 @@
 Promocion de una configuracion validada a la config viva.
 
 Regla dura: sin `status == "improved"` en optimized_config.json no se escribe
-nada. Y solo se propagan las claves que el bot vivo realmente consume;
-las de select_v8 (top_n_base, caps, bubble) NO existen en el bot live y se
-reportan como no mapeadas en lugar de fingir que se aplican.
+nada. Y solo se propagan las claves que el bot vivo realmente consume:
+min_votes, pt_factor, sl_factor, max_hold_days, trailing_trigger, trailing_drop.
+El optimizador (live_engine_backtest) mueve exactamente esas claves; las de
+select_v8 (top_n_base, caps, bubble) ya no alimentan este puente.
 
 Uso:
     python -m backtest.promote          # aplica si el gate paso
@@ -20,14 +21,24 @@ RESULTS = os.path.join(ROOT, "results")
 OPTIMIZED = os.path.join(RESULTS, "optimized_config.json")
 LIVE = os.path.join(RESULTS, "live_config.json")
 
-# Claves de optimized_config -> clave en live_config. Vacio hoy: el optimizador
-# actual mueve parametros de select_v8, que el motor live no usa.
-MAP = {}
+# Claves de optimized_config -> clave en live_config. El optimizador live_engine
+# mueve exactamente estos parametros, que son los que el bot vivo consume.
+MAP = {
+    "min_votes": "min_votes",
+    "pt_factor": "pt_factor",
+    "sl_factor": "sl_factor",
+    "max_hold_days": "max_hold_days",
+    "trailing_trigger": "trailing_trigger",
+    "trailing_drop": "trailing_drop",
+}
 
 LIMITS = {
     "min_votes": (1, 4),
-    "sl_factor": (1.0, 10.0),
+    "sl_factor": (1.0, 15.0),
     "pt_factor": (1.0, 15.0),
+    "max_hold_days": (1, 252),
+    "trailing_trigger": (0.0, 0.5),
+    "trailing_drop": (-0.5, -0.01),
     "circuit_breaker_dd": (-0.40, -0.02),
     "circuit_breaker_days": (1, 120),
     "circuit_breaker_size_mult": (0.0, 1.0),
