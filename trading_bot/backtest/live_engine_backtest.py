@@ -57,8 +57,11 @@ GRID = {
 }
 
 MAX_POSITIONS = 5
-FEE_BPS = 1.0          # 1 bps por lado (ETF fee tipico)
-SLIPPAGE_BPS = 5.0     # 5 bps por lado
+# Costos: 6 bps por lado (1 fee + 5 slippage), aplicados sobre entrada y salida.
+# Este es el modelo canonico del replay. (validate.py, el validador viejo de
+# select_v8, usaba 10 bps por turnover; esta superseded por este engine.)
+FEE_BPS = 1.0
+SLIPPAGE_BPS = 5.0
 COST_BPS = FEE_BPS + SLIPPAGE_BPS
 
 TRAIN_BARS = 24
@@ -135,8 +138,8 @@ def compute_macro_votes(macro, daily):
     # --- regime (espejo de RegimeSignal.evaluate) ---
     ema200 = _ema(spy, 200)
     above = spy > ema200
-    mom20 = (spy / spy.shift(21) - 1) * 100
-    mom50 = (spy / spy.shift(51) - 1) * 100
+    mom20 = (spy / spy.shift(20) - 1) * 100
+    mom50 = (spy / spy.shift(50) - 1) * 100
     vix = macro.get("vix")
     fg = macro.get("fear_greed")
     ff = macro.get("fed_funds")
@@ -186,7 +189,7 @@ def compute_asset_votes(daily):
         vol = df["volume"]
         e50 = _ema(close, 50)
         e200 = _ema(close, 200)
-        mom20 = close / close.shift(20) - 1
+        mom20 = close / close.shift(19) - 1
 
         tv = pd.Series(0, index=df.index)
         up = (close > e50) & (e50 > e200) & (mom20 > 0)
@@ -200,7 +203,7 @@ def compute_asset_votes(daily):
         hi_20 = high.rolling(20).max().shift(1)          # 20 barras antes de hoy
         ma_20 = close.rolling(20).mean()
         ma_20_prev = close.rolling(20).mean().shift(1)
-        run_10d = close.shift(6) / close.shift(16) - 1
+        run_10d = close.shift(5) / close.shift(15) - 1
         rng5 = (close.rolling(5).max() - close.rolling(5).min()) / last
         r = _rsi(close, 14)
         r_prev = r.shift(1)
@@ -326,7 +329,8 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
                     continue
                 barriers = compute_barriers(entry_price, float(atr), pt_factor=pt, sl_factor=sl, max_hold_days=mhd)
                 total_eq = cash + _pos_value()
-                qty = (1.0 / MAX_POSITIONS) * total_eq / entry_price
+                invest = min((1.0 / MAX_POSITIONS) * total_eq, cash)
+                qty = invest / entry_price
                 cost = COST_BPS / 10000.0 * qty * entry_price
                 cash -= qty * entry_price + cost
                 positions[sym] = {
@@ -426,10 +430,42 @@ def run_grid(years=10, verbose=True):
     best = max(scored, key=lambda t: (t["train"].get("median_pct", -999), t["train"].get("worst_pct", -999)))
     report = best["test"]
 
-    # gate (mismo criterio que validate.py, sin regimen porque aca es OOS diario)
+    # Regimen por ventana OOS (point-in-time, con SPY) y data_hash de evidencia.
+    spy_close = daily["SPY"]["close"]
+
+    def _regime_at(m, a):
+        d = m.index[a]
+        sub = spy_close.loc[:d]
+        if len(sub) < 200:
+            return "unknown"
+        ema200 = sub.ewm(span=200, adjust=False).mean().iloc[-1]
+        px = sub.iloc[-1]
+        peak = sub.loc[sub.index >= d - pd.Timedelta(days=365)].max()
+        dd = px / peak - 1 if peak > 0 else 0.0
+        return "bear" if (px < ema200 and dd <= -0.10) else "bull"
+
+    best_windows = []
+    for a, b in test_wins:
+        if b <= len(best["monthly"]):
+            best_windows.append({
+                "from": str(best["monthly"].index[a])[:7],
+                "to": str(best["monthly"].index[b - 1])[:7],
+                "net_total_pct": round(window_total(best["monthly"], a, b), 2),
+                "regime": _regime_at(best["monthly"], a),
+            })
+    bear_windows = [w for w in best_windows if w["regime"] == "bear"]
+
+    def _data_hash():
+        h = hashlib.sha256()
+        for sym in sorted(daily):
+            h.update(sym.encode())
+            h.update(daily[sym]["close"].values.tobytes())
+        return h.hexdigest()[:16]
+
+    # gate: ventanas suficientes, mediana y peor OOS sanas, y cobertura bear OOS.
     status = "no_improvement"
     if report.get("n", 0) >= 4 and report.get("median_pct", 0) > 0 and report.get("worst_pct", -999) >= -5:
-        status = "improved"
+        status = "insufficient_regime" if not bear_windows else "improved"
 
     out = {
         "status": status,
@@ -437,6 +473,9 @@ def run_grid(years=10, verbose=True):
         "params": best["params"],
         "selection": best["train"],
         "report": report,
+        "windows": best_windows,
+        "bear_windows": bear_windows,
+        "data_hash": _data_hash(),
         "all": [{"params": t["params"], "train": t["train"], "test": t["test"]} for t in scored],
         "n_combos": len(combos),
         "months": n_months,

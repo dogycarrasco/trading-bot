@@ -279,8 +279,10 @@ def run_validation(verbose=True):
     best = max(trials, key=lambda t: (t["train"].get("median_pct", -999), t["train"].get("worst_pct", -999)))
     # Reporte: solo ventanas del segundo tramo.
     report = best["test"]
-    # Cobertura de regimen solo cuenta ventanas OOS (las que no eligieron params).
-    bear_windows = [w for w in test_metrics if w["regime"] == "bear"]
+    # Cobertura de regimen solo cuenta ventanas OOS del GANADOR (antes usaba
+    # test_metrics de la ultima combinacion del loop, no de best).
+    best_test_win = best["all_windows"][k:]
+    bear_windows = [w for w in best_test_win if w["regime"] == "bear"]
     status = gate(report, bear_windows)
 
     print(f"\n  Mejor en train: {best['params']}")

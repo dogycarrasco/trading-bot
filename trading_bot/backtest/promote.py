@@ -94,6 +94,15 @@ def promote(dry=False):
         print(f"  evidencia: mediana {rep.get('median_pct')}% | peor {rep.get('worst_pct')}% "
               f"| dd {rep.get('worst_dd_pct')}% | ventanas {rep.get('n')}")
         return 0
+    # Re-verificar el gate con la evidencia guardada, no solo con el status.
+    rep = optimized.get("report") or {}
+    if not (rep.get("n", 0) >= 4 and rep.get("median_pct", 0) > 0 and rep.get("worst_pct", -999) >= -5):
+        print("rechazado: el report no pasa el gate al re-verificar.")
+        print(f"  mediana {rep.get('median_pct')}% peor {rep.get('worst_pct')}% n {rep.get('n')}")
+        return 0
+    if not optimized.get("data_hash"):
+        print("rechazado: sin data_hash en la evidencia.")
+        return 0
     live = build_live(optimized)
     if not live["params"]:
         print("rechazado: ninguna clave mapeable al motor live.")
