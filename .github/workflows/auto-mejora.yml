@@ -60,8 +60,10 @@ jobs:
                           break
           print(f'Datos: {ok}/{len(universe)} OK')
           "
-      - name: Run grid search walk-forward
-        run: cd trading_bot && python -m backtest.grid_search_optimize
+      - name: Download 10y history
+        run: cd trading_bot && python -m scripts.download_history --years 10
+      - name: Run walk-forward validation
+        run: cd trading_bot && python -m backtest.validate
       - name: Validate OOS
         id: validate
         run: |
@@ -70,16 +72,22 @@ jobs:
           import json, os
           path = 'results/optimized_config.json'
           if not os.path.exists(path):
-              print('skip: no output')
-              exit(0)
+              print('skip: no output'); raise SystemExit(0)
           cfg = json.load(open(path))
-          calmar = cfg.get('avg_oos_calmar', 0)
-          if calmar > 0.3:
-              print(f'::set-output name=improve::true')
-              print(f'OOS Calmar: {calmar}')
+          status = cfg.get('status')
+          print(f'status: {status}')
+          if status == 'improved':
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                  f.write('improve=true\n')
           else:
-              print(f'skip: OOS Calmar {calmar} <= 0.3')
+              rep = cfg.get('report', {})
+              print(f\"mediana {rep.get('median_pct')}% peor {rep.get('worst_pct')}% dd {rep.get('worst_dd_pct')}%\")
           "
+      - name: Promote validated config (never writes unless gate passed)
+        run: cd trading_bot && python -m backtest.promote
+      - name: Weekly learning cycle (research + journal)
+        continue-on-error: true
+        run: cd trading_bot && python -m research.weekly_cycle --skip-validate
       - name: Generate trade log (5y)
         continue-on-error: true
         run: |
@@ -101,12 +109,16 @@ jobs:
         uses: peter-evans/create-pull-request@v6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "Auto-mejora: params optimizados (OOS Calmar > 0.3)"
-          title: "Auto-mejora: configuracion optimizada"
+          commit-message: "Auto-mejora: config validada por walk-forward con regimenes"
+          title: "Auto-mejora: configuracion validada"
           body: |
-            Grid search walk-forward.
-            Parametros validados out-of-sample por Calmar.
+            Walk-forward con ventanas no solapadas, seleccion anidada y costos.
+            Gate: minimo 4 ventanas OOS, mediana > 0, peor ventana >= -5% y al
+            menos una ventana en regimen bajista dentro de los limites. El
+            detalle (ventanas, regimen, data_hash) esta en optimized_config.json.
+            No se mergea solo: requiere revision de Daniel.
           branch: auto-mejora/opt-${{ github.run_id }}
           delete-branch: true
           add-paths: |
             trading_bot/results/optimized_config.json
+            trading_bot/results/live_config.json

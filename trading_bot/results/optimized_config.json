@@ -1,15 +1,172 @@
 {
-  "status": "improved",
-  "avg_oos_calmar": 12.259,
-  "avg_oos_cagr_pct": 43.82,
-  "avg_oos_max_dd_pct": -3.57,
-  "n_windows": 1,
+  "status": "no_improvement",
   "params": {
-    "top_n_base": 4,
-    "max_crypto_weight": 0.2,
+    "top_n_base": 3,
+    "max_crypto_weight": 0.4,
     "max_single_asset": 0.3,
     "bubble_penalty": 0.3
   },
+  "selection": {
+    "n": 6,
+    "median_pct": 16.23,
+    "worst_pct": -21.36,
+    "best_pct": 95.01,
+    "neg": 2,
+    "worst_dd_pct": -18.38,
+    "by_regime": {
+      "bear": 31.46,
+      "bull": 14.49,
+      "high_vol": 34.39
+    }
+  },
+  "report": {
+    "n": 6,
+    "median_pct": 6.29,
+    "worst_pct": -9.78,
+    "best_pct": 19.35,
+    "neg": 2,
+    "worst_dd_pct": -10.35,
+    "by_regime": {
+      "bear": -5.13,
+      "bull": 11.7
+    }
+  },
+  "windows": [
+    {
+      "from": "2018-12",
+      "to": "2019-05",
+      "net_total_pct": 31.46,
+      "gross_total_pct": 32.01,
+      "max_dd_pct": -4.07,
+      "turnover": 3.1,
+      "regime": "bear"
+    },
+    {
+      "from": "2019-06",
+      "to": "2019-11",
+      "net_total_pct": 0.99,
+      "gross_total_pct": 1.36,
+      "max_dd_pct": -4.9,
+      "turnover": 2.3,
+      "regime": "bull"
+    },
+    {
+      "from": "2019-12",
+      "to": "2020-05",
+      "net_total_pct": -16.7,
+      "gross_total_pct": -16.28,
+      "max_dd_pct": -18.38,
+      "turnover": 4.14,
+      "regime": "bull"
+    },
+    {
+      "from": "2020-06",
+      "to": "2020-11",
+      "net_total_pct": 34.39,
+      "gross_total_pct": 34.77,
+      "max_dd_pct": -12.83,
+      "turnover": 2.57,
+      "regime": "high_vol"
+    },
+    {
+      "from": "2020-12",
+      "to": "2021-05",
+      "net_total_pct": 95.01,
+      "gross_total_pct": 95.36,
+      "max_dd_pct": -10.67,
+      "turnover": 1.66,
+      "regime": "bull"
+    },
+    {
+      "from": "2021-06",
+      "to": "2021-11",
+      "net_total_pct": -21.36,
+      "gross_total_pct": -20.92,
+      "max_dd_pct": -11.88,
+      "turnover": 4.2,
+      "regime": "bull"
+    },
+    {
+      "from": "2021-12",
+      "to": "2022-05",
+      "net_total_pct": 19.35,
+      "gross_total_pct": 19.84,
+      "max_dd_pct": -3.6,
+      "turnover": 2.4,
+      "regime": "bull"
+    },
+    {
+      "from": "2022-06",
+      "to": "2022-11",
+      "net_total_pct": -9.78,
+      "gross_total_pct": -9.61,
+      "max_dd_pct": -10.35,
+      "turnover": 1.8,
+      "regime": "bear"
+    },
+    {
+      "from": "2022-12",
+      "to": "2023-05",
+      "net_total_pct": -0.49,
+      "gross_total_pct": -0.18,
+      "max_dd_pct": -4.13,
+      "turnover": 2.4,
+      "regime": "bear"
+    },
+    {
+      "from": "2023-06",
+      "to": "2023-11",
+      "net_total_pct": 3.22,
+      "gross_total_pct": 3.62,
+      "max_dd_pct": -9.68,
+      "turnover": 2.8,
+      "regime": "bull"
+    },
+    {
+      "from": "2023-12",
+      "to": "2024-05",
+      "net_total_pct": 14.88,
+      "gross_total_pct": 15.36,
+      "max_dd_pct": -4.82,
+      "turnover": 3.8,
+      "regime": "bull"
+    },
+    {
+      "from": "2024-06",
+      "to": "2024-11",
+      "net_total_pct": 9.35,
+      "gross_total_pct": 9.76,
+      "max_dd_pct": -0.13,
+      "turnover": 3.0,
+      "regime": "bull"
+    }
+  ],
+  "bear_windows": [
+    {
+      "from": "2022-06",
+      "to": "2022-11",
+      "net_total_pct": -0.07,
+      "gross_total_pct": 0.26,
+      "max_dd_pct": -8.6,
+      "turnover": 2.7,
+      "regime": "bear"
+    },
+    {
+      "from": "2022-12",
+      "to": "2023-05",
+      "net_total_pct": -0.14,
+      "gross_total_pct": 0.31,
+      "max_dd_pct": -4.09,
+      "turnover": 3.5,
+      "regime": "bear"
+    }
+  ],
+  "n_trials": 81,
+  "n_combos": 81,
+  "distinct_weight_sets": 21,
+  "months": 121,
+  "data_hash": "4d1baa43bb6827d3",
+  "cost_bps": 10.0,
   "grid": {
     "top_n_base": [
       2,
@@ -32,6 +189,5 @@
       0.7
     ]
   },
-  "unique_calmars": 6,
-  "timestamp": "2026-11-29T15:34:43.363041+00:00"
+  "timestamp": "2026-12-01T00:12:39.799209+00:00"
 }

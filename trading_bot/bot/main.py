@@ -128,6 +128,34 @@ class TradingBotV15:
         self.log_path = os.path.join(ROOT, "results", "live_log_v8.txt")
         self.state_path = os.path.join(ROOT, "results", "live_state_v8.json")
         os.makedirs(os.path.dirname(self.log_path), exist_ok=True)
+
+        # Puente cero: solo se aplica una config que paso el gate y quedo
+        # escrita por backtest/promote.py. Si falta o no esta validada, se usa
+        # config.yaml tal cual. Nunca se lee el output crudo del optimizador.
+        self.live_config = {}
+        live_path = os.path.join(ROOT, "results", "live_config.json")
+        if os.path.exists(live_path):
+            try:
+                with open(live_path) as f:
+                    live = json.load(f)
+                if live.get("status") == "validated" and isinstance(live.get("params"), dict):
+                    self.live_config = live
+                    self.log(f"live_config aplicado: {live['params']} ({live.get('applied_at', 'sin fecha')})")
+                else:
+                    self.log(f"WARN live_config ignorado: status={live.get('status')}")
+            except Exception as e:
+                self.log(f"WARN live_config ilegible: {e}")
+        for key, attr, cast in (
+            ("min_votes", "MIN_VOTES", int),
+            ("sl_factor", "SL_FACTOR", float),
+            ("pt_factor", "PT_FACTOR", float),
+            ("circuit_breaker_dd", "CIRCUIT_BREAKER_DD", float),
+            ("circuit_breaker_days", "CIRCUIT_BREAKER_DAYS", int),
+            ("circuit_breaker_size_mult", "CIRCUIT_BREAKER_SIZE_MULT", float),
+        ):
+            if key in (self.live_config.get("params") or {}):
+                setattr(self, attr, cast(self.live_config["params"][key]))
+
         self.state = self._load_state()
         self.state.setdefault("version", "v38_predictive")
         self.state.setdefault("positions", {})

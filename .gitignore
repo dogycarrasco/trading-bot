@@ -21,3 +21,11 @@ trading_bot/results/*.png
 dead_code_audit_post.txt
 apply_fix*.py
 recover_fix456.py
+
+# Datos descargados (se regeneran en CI; no se versionan)
+trading_bot/data/hist/
+trading_bot/data/research/
+trading_bot/results/*.jsonl
+
+# Excepcion: config viva validada
+!trading_bot/results/live_config.json

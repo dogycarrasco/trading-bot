@@ -1,0 +1,20 @@
+# Fuentes de investigacion para el ciclo semanal.
+#
+# Regla: solo fuentes con metodologia publica y fecha. Nada de redes sociales
+# ni "ideas" sin autor. Cada entrada necesita id, tipo y url.
+sources:
+  - id: arxiv_qfin
+    type: arxiv
+    url: "http://export.arxiv.org/api/query?search_query=cat:q-fin.TR+OR+cat:q-fin.PM+OR+cat:q-fin.ST&sortBy=submittedDate&sortOrder=descending&max_results=50"
+  - id: quantpedia
+    type: rss
+    url: "https://quantpedia.com/feed/"
+  - id: alphaarchitect
+    type: rss
+    url: "https://alphaarchitect.com/feed/"
+  - id: robotwealth
+    type: rss
+    url: "https://robotwealth.com/feed/"
+  - id: mebfaber
+    type: rss
+    url: "https://mebfaber.com/feed/"
