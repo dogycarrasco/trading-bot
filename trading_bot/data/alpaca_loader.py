@@ -104,12 +104,17 @@ def alpaca_tradable(symbols):
                 r = requests.get(ASSETS_URL, auth=AUTH,
                                  params={"asset_class": "us_equity", "status": "active",
                                          "symbols": ",".join(chunk)},
-                                 timeout=15)
+                                 timeout=20)
                 if r.status_code != 200:
+                    print(f"Alpaca assets: HTTP {r.status_code} {r.text[:160]}")
                     continue
-                found = {a["symbol"]: bool(a.get("tradable")) for a in r.json()}
+                data = r.json()
+                print(f"Alpaca assets: {len(data)} activos devueltos para {len(chunk)} pedidos")
+                found = {a["symbol"]: bool(a.get("tradable")) for a in data}
                 for s in chunk:
                     _tradable_cache[s] = found.get(s, False)
-            except Exception:
+            except Exception as e:
+                print(f"Alpaca assets ERROR: {e}")
                 continue
-    return {s: _tradable_cache.get(s) for s in syms}
+    # Solo se devuelve lo que se pudo verificar; ausente = sin confirmar.
+    return {s: _tradable_cache[s] for s in syms if s in _tradable_cache}
