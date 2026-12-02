@@ -52,9 +52,12 @@ def fetch_alpaca_bars(symbol, limit=500):
         # un gap falso en trend/setup/ATR/barreras.
         end = datetime.date.today()
         start = end - datetime.timedelta(days=int(limit * 1.6) + 20)
+        # sort=desc: devuelve las `limit` barras MAS recientes (nuevas primero).
+        # Con sort=asc + limit se devuelven las mas viejas del rango y se
+        # pierde el presente. Luego sort_index() las deja cronologicas.
         params = {"timeframe": "1Day", "start": start.isoformat(),
                   "end": end.isoformat(), "limit": limit, "feed": "iex",
-                  "adjustment": "all", "sort": "asc"}
+                  "adjustment": "all", "sort": "desc"}
         response = requests.get(url, auth=AUTH, params=params, timeout=15)
         if response.status_code != 200:
             return pd.DataFrame()
@@ -65,6 +68,7 @@ def fetch_alpaca_bars(symbol, limit=500):
         df["date"] = pd.to_datetime(df["t"])
         df = df.set_index("date").rename(columns={"o":"open","h":"high","l":"low","c":"close","v":"volume"})
         df = df[["open","high","low","close","volume"]].dropna(subset=["close"])
+        df = df.sort_index()
         print(f"Alpaca {symbol}: {len(df)} bars OK")
         return df
     except Exception:
