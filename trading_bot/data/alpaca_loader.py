@@ -6,6 +6,7 @@ import pandas as pd
 API_KEY = os.environ.get("ALPACA_API_KEY", "")
 SECRET_KEY = os.environ.get("ALPACA_SECRET_KEY", "")
 DATA_URL = "https://data.alpaca.markets/v2/stocks"
+ASSETS_URL = "https://data.alpaca.markets/v2/assets"
 ACCOUNT_URL = "https://paper-api.alpaca.markets/v2/account"
 
 AUTH = (API_KEY, SECRET_KEY) if API_KEY and SECRET_KEY else None
@@ -40,7 +41,11 @@ def fetch_alpaca_bars(symbol, limit=500):
         return pd.DataFrame()
     try:
         url = f"{DATA_URL}/{symbol}/bars"
-        params = {"timeframe": "1Day", "limit": limit, "feed": "iex", "sort": "asc"}
+        # adjustment=all: split+dividendos ajustados, igual que el auto_adjust
+        # de yfinance. Antes iba raw y un split (URA/TAN/ARKK/XBI/IBIT) metia
+        # un gap falso en trend/setup/ATR/barreras.
+        params = {"timeframe": "1Day", "limit": limit, "feed": "iex",
+                  "adjustment": "all", "sort": "asc"}
         response = requests.get(url, auth=AUTH, params=params, timeout=15)
         if response.status_code != 200:
             return pd.DataFrame()
@@ -74,3 +79,37 @@ def load_via_alpaca(symbol, exchange=""):
     if not sym or not API_KEY or sym in _CRYPTO:
         return pd.DataFrame()
     return fetch_alpaca_bars(sym)
+
+
+_tradable_cache = {}  # symbol -> bool (True/False); ausente = no verificado
+
+
+def alpaca_tradable(symbols):
+    """{symbol: bool} — tradeable en Alpaca (us_equity activo).
+
+    Un simbolo puede existir en yfinance y NO ser operable en Alpaca. El
+    universo se arma con yfinance (ADV/historia) pero se ejecuta en Alpaca:
+    esta funcion cierra esa brecha. Cachea por simbolo; el que Alpaca no
+    devuelve cuenta como False.
+    """
+    global _tradable_cache
+    syms = [s.upper() for s in (symbols or []) if s and s.upper() not in _CRYPTO]
+    if not syms:
+        return {}
+    unknown = [s for s in syms if s not in _tradable_cache]
+    if unknown and verify_keys():
+        for i in range(0, len(unknown), 100):
+            chunk = unknown[i:i + 100]
+            try:
+                r = requests.get(ASSETS_URL, auth=AUTH,
+                                 params={"asset_class": "us_equity", "status": "active",
+                                         "symbols": ",".join(chunk)},
+                                 timeout=15)
+                if r.status_code != 200:
+                    continue
+                found = {a["symbol"]: bool(a.get("tradable")) for a in r.json()}
+                for s in chunk:
+                    _tradable_cache[s] = found.get(s, False)
+            except Exception:
+                continue
+    return {s: _tradable_cache.get(s) for s in syms}

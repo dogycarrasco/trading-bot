@@ -124,12 +124,26 @@ def avg_dollar_volume(symbol, exchange="", days=20):
 
 
 def tradeable(symbol, exchange="", cfg=None):
-    """(ok, motivo). Solo mira liquidez e historia; la senal es otra capa."""
+    """(ok, motivo). Liquidez + historia + operabilidad real en Alpaca.
+
+    Un ETF puede existir en yfinance y no en Alpaca; en ese caso no se puede
+    comprar cuando pases a vivo, asi que no cuenta como tradeable aunque tenga
+    cache y liquidez. La senal es otra capa, esta funcion es solo el gate.
+    """
     cfg = cfg or constraints()
+    sym = str(symbol).upper()
+    try:
+        from data import alpaca_loader
+        ta = alpaca_loader.alpaca_tradable([sym])
+    except Exception:
+        ta = {}
+    if ta.get(sym) is False:
+        return False, "no_tradeable_alpaca"
     df = cached_bars(symbol, exchange)
     if df.empty:
-        # Sin cache no se puede medir: Alpaca puede servir el simbolo igual.
-        return True, "sin_cache"
+        # Sin cache no se puede medir historia ni liquidez. Antes devolvia True
+        # ("sin_cache") y un ETF sin historia podia operarse a ciegas.
+        return False, "sin_historia"
     min_bars = int(cfg.get("min_bars_trade", 250))
     if len(df) < min_bars:
         return False, f"historia {len(df)}<{min_bars} (observacion)"

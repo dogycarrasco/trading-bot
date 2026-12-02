@@ -162,6 +162,15 @@ jobs:
             trading_bot/results/equity_curve.csv
             trading_bot/results/backtest_config.json
             
+      - name: Check Alpaca universe
+        if: steps.gate.outputs.run != 'false'
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          cd trading_bot
+          python -m scripts.check_alpaca_universe 2>&1 | tee ../alpaca_universe.log
+
       - name: Run bot
         if: steps.gate.outputs.run != 'false'
         env:
