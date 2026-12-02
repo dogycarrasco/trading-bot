@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 [2026-12-02 00:50:22 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
 [2026-12-02 00:50:22 UTC] Capital inicial: $467.33
 [2026-12-02 00:50:22 UTC] Posiciones actuales: 1
@@ -18,6 +19,28 @@ Cargando features macro...
 Alpaca SPY: 1 bars OK
 [2026-12-02 00:50:22 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
 [2026-12-02 00:50:25 UTC] finBERT: 0 headlines RSS cargados
+=======
+[2026-12-02 00:53:19 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-02 00:53:19 UTC] Capital inicial: $467.33
+[2026-12-02 00:53:19 UTC] Posiciones actuales: 1
+[2026-12-02 00:53:19 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-02 00:53:19 UTC] Compra si >= 2 capas votan +1
+[2026-12-02 00:53:19 UTC] ============================================================
+[2026-12-02 00:53:19 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-02 00:53:19 UTC] ============================================================
+[2026-12-02 00:53:19 UTC] Paso 1/5: Actualizar precios de posiciones
+Alpaca keys OK: paper $100,000
+Alpaca XLY: 1 bars OK
+[2026-12-02 00:53:19 UTC]   XLY: $121.41 x 0.271594 = $32.97 (P&L $+0.30, +0.93%)
+[2026-12-02 00:53:19 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+Alpaca XLY: 1 bars OK
+[2026-12-02 00:53:19 UTC] Paso 3/5: Circuit breaker check
+
+Cargando features macro...
+Alpaca SPY: 1 bars OK
+[2026-12-02 00:53:20 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-02 00:53:21 UTC] finBERT: 0 headlines RSS cargados
+>>>>>>> Stashed changes
 Alpaca SPY: 1 bars OK
 
 Cargando features macro...
@@ -25,6 +48,7 @@ Alpaca SPY: 1 bars OK
 Alpaca SPY: 1 bars OK
 Alpaca XLK: 1 bars OK
 Alpaca XLF: 1 bars OK
+<<<<<<< Updated upstream
 [2026-12-02 00:50:25 UTC]   Macro votes: regime=+0 sentiment=+0 trend=+1
 Alpaca SPY: 1 bars OK
 [2026-12-02 00:50:25 UTC]     SPY: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
@@ -59,3 +83,39 @@ Alpaca USO: 1 bars OK
 [2026-12-02 00:50:27 UTC]   vol target: vol=0.1% scale=1.20x
 [2026-12-02 00:50:27 UTC]   v38 monthly size: 1.00x
 [2026-12-02 00:50:27 UTC] Ciclo completado
+=======
+[2026-12-02 00:53:23 UTC]   Macro votes: regime=+0 sentiment=+0 trend=+1
+Alpaca SPY: 1 bars OK
+[2026-12-02 00:53:23 UTC]     SPY: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca QQQ: 1 bars OK
+[2026-12-02 00:53:24 UTC]     QQQ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca XLK: 1 bars OK
+[2026-12-02 00:53:24 UTC]     XLK: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca XLF: 1 bars OK
+[2026-12-02 00:53:24 UTC]     XLF: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
+Alpaca XLE: 1 bars OK
+[2026-12-02 00:53:24 UTC]     XLE: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca XLV: 1 bars OK
+[2026-12-02 00:53:25 UTC]     XLV: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
+Alpaca XLP: 1 bars OK
+[2026-12-02 00:53:25 UTC]     XLP: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 0} setup_score=0
+Alpaca XLI: 1 bars OK
+[2026-12-02 00:53:25 UTC]     XLI: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca XLU: 1 bars OK
+[2026-12-02 00:53:25 UTC]     XLU: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+Alpaca GLD: 1 bars OK
+[2026-12-02 00:53:25 UTC]     GLD: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
+Alpaca USO: 1 bars OK
+[2026-12-02 00:53:26 UTC]     USO: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
+[2026-12-02 00:53:26 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 11)
+[2026-12-02 00:53:26 UTC]   Sin oportunidades BUY
+[2026-12-02 00:53:26 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-02 00:53:26 UTC] Total portfolio value: $500.30 (cash $467.33, invertido $32.97)
+[2026-12-02 00:53:26 UTC]   Esta semana (desde 2026-11-30): +$0.30 (+0.06%)
+[2026-12-02 00:53:26 UTC]   >>> Semana POSITIVA
+[2026-12-02 00:53:26 UTC]   Historico semanal: 2 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-12-02 00:53:26 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-02 00:53:26 UTC]   vol target: vol=0.1% scale=1.20x
+[2026-12-02 00:53:26 UTC]   v38 monthly size: 1.00x
+[2026-12-02 00:53:26 UTC] Ciclo completado
+>>>>>>> Stashed changes

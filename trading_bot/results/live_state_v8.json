@@ -480,7 +480,11 @@
       "week_pct": 0.0
     },
     {
+<<<<<<< Updated upstream
       "date": "2026-12-02T00:50:27.167052",
+=======
+      "date": "2026-12-02T00:53:26.143883",
+>>>>>>> Stashed changes
       "total_value": 500.3041856301633,
       "cash": 467.33,
       "positions_count": 1,
@@ -524,7 +528,11 @@
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.2,
   "total_value": 500.3041856301633,
+<<<<<<< Updated upstream
   "last_update": "2026-12-02T00:50:27.167052",
+=======
+  "last_update": "2026-12-02T00:53:26.143883",
+>>>>>>> Stashed changes
   "current_week_pnl": 0.30418563016331746,
   "current_week_pct": 0.06083712603266456,
   "prev_vol_scaling": 1.2
