@@ -46,6 +46,13 @@ HEADERS = {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"}
 _last_request = [0.0]
 
 
+# Exchanges de acciones de EE.UU. en OpenFIGI (para no confundir ADRs/ADR
+# extranjeros con la accion comun local).
+US_EXCHANGES = {
+    "US", "NYS", "NAS", "NMS", "NCM", "NYQ", "ASE", "PCX", "BATS",
+    "ARCX", "BATY", "EDGA", "EDGX", "IEXG", "XCIS",
+}
+
 JINA_PREFIX = "https://r.jina.ai/"
 JINA_DELAY = 3.0   # el plan gratis de r.jina.ai limita ~20 req/min
 JINA_MARKER = "Markdown Content:"
@@ -101,15 +108,21 @@ def _via_jina(url, timeout):
     raise RuntimeError(f"jina no pudo bajar {url}")
 
 
-def _get(url, timeout=30):
-    """GET con rate limit SEC, cache en disco y fallback por proxy."""
+def _get(url, timeout=30, ttl=None):
+    """GET con rate limit SEC, cache en disco y fallback por proxy.
+
+    `ttl` en segundos vence la cache para endpoints mutables (submissions,
+    index.json de un filing). Sin ttl (None) la cache no vence: el documento
+    de un filing es inmutable.
+    """
     os.makedirs(CACHE_DIR, exist_ok=True)
     key = hashlib.sha256(url.encode()).hexdigest()[:20]
     path = os.path.join(CACHE_DIR, key)
     if os.path.exists(path):
-        with open(path, "rb") as f:
-            STATS["cached"] += 1
-            return f.read()
+        if ttl is None or time.time() - os.path.getmtime(path) < ttl:
+            with open(path, "rb") as f:
+                STATS["cached"] += 1
+                return f.read()
     try:
         raw = _direct(url, timeout)
         STATS["direct"] += 1
@@ -128,8 +141,8 @@ def _get(url, timeout=30):
     return raw
 
 
-def _json(url):
-    return json.loads(_get(url).decode("utf-8"))
+def _json(url, ttl=None):
+    return json.loads(_get(url, ttl=ttl).decode("utf-8"))
 
 
 def _local(tag):
@@ -165,8 +178,11 @@ def cik_padded(cik):
     return str(int(cik)).zfill(10)
 
 
+_SUBMISSIONS_TTL = 7 * 24 * 3600  # submissions cambia cada trimestre
+
+
 def submissions(cik):
-    return _json(SUBMISSIONS_URL.format(cik=cik_padded(cik)))
+    return _json(SUBMISSIONS_URL.format(cik=cik_padded(cik)), ttl=_SUBMISSIONS_TTL)
 
 
 def recent_filings(cik, form_prefix="13F", limit=10, exact=None):
@@ -199,7 +215,7 @@ def recent_filings(cik, form_prefix="13F", limit=10, exact=None):
 def filing_files(cik, accession):
     acc = accession.replace("-", "")
     url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc}/index.json"
-    data = _json(url)
+    data = _json(url, ttl=24 * 3600)  # el index crece cuando llegan enmiendas
     return [item["name"] for item in data.get("directory", {}).get("item", [])]
 
 
@@ -209,13 +225,15 @@ def filing_document(cik, accession, name):
     return _get(url)
 
 
-def parse_13f(xml_bytes):
+def parse_13f(xml_bytes, legacy=False):
     """Holdings de un infotable 13F.
 
     Desde el 3-ene-2023 la SEC exige el valor en dolares enteros, no en miles.
-    Multiplicar por 1000 (practica vieja) inflaba todo por mil.
+    Antes de esa fecha (`legacy=True`) el campo viene en miles y se multiplica
+    por 1000 para no mezclar unidades al comparar trimestres.
     """
     root = ET.fromstring(xml_bytes)
+    mult = 1000.0 if legacy else 1.0
     holdings = []
     for node in root.iter():
         if _local(node.tag) != "infoTable":
@@ -225,7 +243,7 @@ def parse_13f(xml_bytes):
             "issuer": _text(node, "nameOfIssuer"),
             "title": _text(node, "titleOfClass"),
             "cusip": _text(node, "cusip"),
-            "value_usd": _num(_text(node, "value")),
+            "value_usd": _num(_text(node, "value")) * mult,
             "shares": _num(_text(amount, "sshPrnamt")) if amount is not None else 0.0,
             "put_call": _text(node, "putCall") or None,
         })
@@ -233,16 +251,18 @@ def parse_13f(xml_bytes):
 
 
 def latest_13f(cik):
-    """(filing, holdings). Salta enmiendas 13F-HR/A y 13F-NT."""
+    """(filing, holdings) del 13F mas reciente, incluyendo enmiendas 13F-HR/A."""
     for filing in recent_filings(cik, "13F", limit=12):
-        if filing["form"] != "13F-HR":
+        if filing["form"] not in ("13F-HR", "13F-HR/A"):
             continue
+        legacy = filing["report_date"] < "2023-01-03"
         names = filing_files(cik, filing["accession"])
         for name in names:
             if not name.lower().endswith(".xml") or name == "primary_doc.xml":
                 continue
             try:
-                holdings = parse_13f(filing_document(cik, filing["accession"], name))
+                holdings = parse_13f(filing_document(cik, filing["accession"], name),
+                                     legacy=legacy)
             except Exception:
                 continue
             if holdings:
@@ -307,6 +327,7 @@ def form4_for_issuer(cik, days=30, max_filings=8):
     since = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
     out = []
     intentos = fallos = 0
+    seen = set()  # una 4/A re-reporta la misma transaccion que su 4 original
     for filing in recent_filings(cik, "4", limit=60, exact=("4", "4/A")):
         if filing["filing_date"] < since or intentos >= max_filings:
             break
@@ -319,6 +340,10 @@ def form4_for_issuer(cik, days=30, max_filings=8):
             fallos += 1
             continue
         for row in rows:
+            key = (row["symbol"], row["insider"], row["date"], row["code"])
+            if key in seen:
+                continue  # la 4/A (mas nueva, llega primero) ya reporto esto
+            seen.add(key)
             row["filed"] = filing["filing_date"]
             out.append(row)
     if intentos and fallos == intentos:
@@ -408,8 +433,14 @@ def openfigi_tickers(cusips, batch=10):
                 continue
             for cusip, item in zip(chunk, r.json()):
                 data = (item or {}).get("data") or []
-                if data:
-                    out[cusip] = data[0].get("ticker")
+                if not data:
+                    continue
+                # Preferir la accion comun de un exchange de EE.UU.: data[0]
+                # suele ser la primera coincidencia sin filtro (ADR, extranjero...).
+                us = next((d for d in data
+                           if d.get("exchCode") in US_EXCHANGES
+                           and d.get("securityType") == "Common Stock"), None)
+                out[cusip] = (us or data[0]).get("ticker")
         except Exception:
             continue
         time.sleep(0.3)
