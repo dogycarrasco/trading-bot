@@ -38,31 +38,19 @@ def main():
     if unknown:
         print(f"SIN_VERIFICAR ({len(unknown)}): {', '.join(sorted(unknown))}")
 
-    # Diagnostico: por que las barras pueden venir vacias.
-    print("\n=== Diagnostico bars SPY ===")
-    import requests as _rq
-    variants = [
-        ("minimal limit=5", {"timeframe": "1Day", "limit": 5}),
-        ("con fechas iex", {"timeframe": "1Day", "start": "2026-11-01", "end": "2026-12-02", "feed": "iex"}),
-        ("con fechas sip", {"timeframe": "1Day", "start": "2026-11-01", "end": "2026-12-02", "feed": "sip"}),
-    ]
-    for label, p in variants:
-        try:
-            r = _rq.get(f"{alpaca_loader.DATA_URL}/SPY/bars",
-                        auth=alpaca_loader.AUTH, params=p, timeout=20)
-            body = r.text[:200].replace("\n", " ")
-            print(f"  {label}: HTTP {r.status_code} {body}")
-        except Exception as e:
-            print(f"  {label}: ERROR {e}")
-
     # Profundidad de historia en Alpaca (solo los tradeable), para el min_bars.
     print("\n=== Barras diarias en Alpaca (feed iex, adjustment all) ===")
+    sin_barras = []
     for s in sorted(ok):
         df = alpaca_loader.fetch_alpaca_bars(s, limit=500)
         if df.empty:
-            print(f"  {s:<6} sin barras")
+            sin_barras.append(s)
         else:
             print(f"  {s:<6} {len(df)} barras  ultima {df.index[-1].date()}")
+    if sin_barras:
+        print(f"SIN_BARRAS ({len(sin_barras)}): {', '.join(sin_barras)}")
+    else:
+        print("SIN_BARRAS (0)")
 
     # Resumen accionable
     problem = [s for s in symbols if ta.get(s) is False]

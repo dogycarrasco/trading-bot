@@ -1,4 +1,5 @@
 """Alpaca data adapter via REST API con Basic Auth."""
+import datetime
 import os
 import requests
 import pandas as pd
@@ -43,15 +44,21 @@ def fetch_alpaca_bars(symbol, limit=500):
         return pd.DataFrame()
     try:
         url = f"{DATA_URL}/{symbol}/bars"
+        # OJO: sin start/end el feed IEX devuelve {"bars": null} (200 vacio).
+        # Hay que pedir un rango de fechas explicito. SIP da 403 en esta cuenta
+        # (sin suscripcion), asi que se queda en iex.
         # adjustment=all: split+dividendos ajustados, igual que el auto_adjust
         # de yfinance. Antes iba raw y un split (URA/TAN/ARKK/XBI/IBIT) metia
         # un gap falso en trend/setup/ATR/barreras.
-        params = {"timeframe": "1Day", "limit": limit, "feed": "iex",
+        end = datetime.date.today()
+        start = end - datetime.timedelta(days=int(limit * 1.6) + 20)
+        params = {"timeframe": "1Day", "start": start.isoformat(),
+                  "end": end.isoformat(), "limit": limit, "feed": "iex",
                   "adjustment": "all", "sort": "asc"}
         response = requests.get(url, auth=AUTH, params=params, timeout=15)
         if response.status_code != 200:
             return pd.DataFrame()
-        bars = response.json().get("bars", [])
+        bars = response.json().get("bars") or []
         if not bars:
             return pd.DataFrame()
         df = pd.DataFrame(bars)
