@@ -50,11 +50,34 @@ THEMES = re.compile(
     re.I,
 )
 # Apalancados e inversos: se excluyen por riesgo, no por tema.
+# Ojo: "\bultra\b" no atrapa "UltraShort" (no hay frontera entre las palabras),
+# por eso van las variantes pegadas.
 EXCLUDE = re.compile(
-    r"\b(2x|3x|2\.5x|-1x|-2x|-3x|ultra|inverse|short|bear|bull|"
-    r"daily target|leveraged|etn)\b",
+    r"\b(2x|3x|2\.5x|-1x|-2x|-3x|ultra|ultra\s*short|ultrapro|inverse|"
+    r"short|bear|bull|daily target|leveraged|etn)\b",
     re.I,
 )
+
+# Etiqueta para agrupar el reporte. No filtra: solo ordena.
+TAGS = [
+    ("crypto", r"bitcoin|crypto|digital asset|blockchain|ether|ethereum"),
+    ("semis", r"semiconductor|\bchip"),
+    ("ia_software", r"\bai\b|artificial intelligence|machine learning|software|cloud|cyber|quantum"),
+    ("defensa", r"defen[cs]e|aerospace|drone|space|satellite"),
+    ("salud", r"biotech|genomic|gene|obesity|health|pharma"),
+    ("energia_limpia", r"clean energy|solar|wind|hydrogen|uranium|nuclear|battery|lithium"),
+    ("materiales", r"copper|rare earth|mining|metals|steel|gold|silver"),
+    ("emergentes", r"emerging|china|india|brazil|asia|latam"),
+    ("consumo", r"consumer|retail|gaming|travel|airline|jets"),
+    ("infra", r"infrastructure|water|agricultur|robotic|autonomous|electric vehicle"),
+]
+
+
+def tag_of(name):
+    for tag, pattern in TAGS:
+        if re.search(pattern, name, re.I):
+            return tag
+    return "otros"
 
 
 def fetch_listing():
@@ -79,7 +102,8 @@ def fetch_listing():
         if not THEMES.search(name) or EXCLUDE.search(name):
             continue
         seen.add(sym)
-        out.append({"symbol": sym, "name": name, "exchange": (r.get("Exchange") or "").strip()})
+        out.append({"symbol": sym, "name": name, "tema": tag_of(name),
+                    "exchange": (r.get("Exchange") or "").strip()})
     return out
 
 
@@ -147,8 +171,13 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
     print(f"\n{len(good)} candidatos -> {OUT_PATH}")
-    for c in good[:15]:
-        print(f"  {c['symbol']:<6} ${c['adv20_musd']:>7.1f}M/dia  {c['name'][:60]}")
+    por_tema = {}
+    for c in good:
+        por_tema.setdefault(c.get("tema", "otros"), []).append(c)
+    for tema in sorted(por_tema, key=lambda t: -max(x["adv20_musd"] for x in por_tema[t])):
+        print(f"  [{tema}]")
+        for c in por_tema[tema][:6]:
+            print(f"    {c['symbol']:<6} ${c['adv20_musd']:>7.1f}M/dia  {c['name'][:58]}")
     return payload
 
 
