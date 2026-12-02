@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from backtest.run_v8_hedge_fund import UNIVERSE_V8  # noqa: E402
+from features.universe import backtest_universe  # noqa: E402
 
 HIST_DIR = os.path.join(ROOT, "data", "hist")
 
@@ -45,7 +45,7 @@ def download(years=10, retries=3):
     import yfinance as yf
 
     os.makedirs(HIST_DIR, exist_ok=True)
-    items = [(sym, yf_symbol(sym)) for sym, _, _ in UNIVERSE_V8]
+    items = [(sym, yf_symbol(sym)) for sym, _, _ in backtest_universe()]
     items += [(name, yf_sym) for name, yf_sym, _ in EXTRA]
     ok, failed = 0, []
     for sym, ysym in items:
@@ -75,7 +75,7 @@ def download(years=10, retries=3):
                 time.sleep(wait)
         if not got:
             failed.append(sym)
-    print(f"\nDescargados {ok}/{len(UNIVERSE_V8)}. Fallidos: {failed or 'ninguno'}")
+    print(f"\nDescargados {ok}/{len(items)}. Fallidos: {failed or 'ninguno'}")
     return ok, failed
 
 

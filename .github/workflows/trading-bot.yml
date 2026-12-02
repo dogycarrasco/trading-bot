@@ -72,12 +72,13 @@ jobs:
         run: |
           cd trading_bot
           python -c "
-          import os, pandas as pd, yfinance as yf
-          universe = [('SPY','AMEX'),('QQQ','NASDAQ'),('XLK','AMEX'),('XLF','AMEX'),('XLE','AMEX'),('XLV','AMEX'),('XLY','AMEX'),('XLP','AMEX'),('XLI','AMEX'),('XLU','AMEX'),('GLD','AMEX'),('USO','AMEX'),('BTCUSD','BINANCE'),('ETHUSD','BINANCE'),('SOLUSD','BINANCE'),('BNBUSD','BINANCE'),('XRPUSD','BINANCE'),('ADAUSD','BINANCE'),('VIX','CBOE')]
-          YF = {'SPY':'SPY','QQQ':'QQQ','XLK':'XLK','XLF':'XLF','XLE':'XLE','XLV':'XLV','XLY':'XLY','XLP':'XLP','XLI':'XLI','XLU':'XLU','GLD':'GLD','USO':'USO','BTCUSD':'BTC-USD','ETHUSD':'ETH-USD','SOLUSD':'SOL-USD','BNBUSD':'BNB-USD','XRPUSD':'XRP-USD','ADAUSD':'ADA-USD','VIX':'^VIX'}
+          import os, pandas as pd, yaml, yfinance as yf
+          cfg = yaml.safe_load(open('universe.yaml', encoding='utf-8'))
+          entries = cfg.get('core', []) + cfg.get('thematic', []) + cfg.get('crypto', [])
+          universe = [(e['symbol'], e['exchange'], e.get('yf', e['symbol'])) for e in entries]
+          universe.append(('VIX', 'CBOE', '^VIX'))
           os.makedirs('data/tv_cache', exist_ok=True)
-          for sym, exch in universe:
-              yf_t = YF.get(sym, sym)
+          for sym, exch, yf_t in universe:
               path = f'data/tv_cache/{sym}_{exch}.csv'
               try:
                   df = yf.download(yf_t, period='2y', interval='1d', progress=False, auto_adjust=True)
@@ -88,8 +89,9 @@ jobs:
                       df = df.dropna(subset=['close'])
                       if len(df) > 25:
                           df.to_csv(path)
-              except: pass
-          print('Datos OK')
+              except Exception as e:
+                  print(f'{sym}: ERROR {e}')
+          print(f'Datos OK: {len(universe)} simbolos')
           "
 
       - name: Download onchain data

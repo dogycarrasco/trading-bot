@@ -48,8 +48,12 @@ from backtest.run_v8_hedge_fund import (
     load_tv_data, load_macro_features,
 )
 
-# Universo LIVE Alpaca: 12 ETFs, sin crypto
-UNIVERSE_ALPACA = [
+from features.universe import (
+    live_universe, cluster_of, constraints as universe_constraints, tradeable,
+)
+
+# Fallback si universe.yaml no se puede leer. La fuente real es universe.yaml.
+_FALLBACK_UNIVERSE = [
     ('SPY','AMEX','S&P 500'),('QQQ','NASDAQ','Nasdaq 100'),
     ('XLK','AMEX','Technology'),('XLF','AMEX','Financials'),
     ('XLE','AMEX','Energy'),('XLV','AMEX','Healthcare'),
@@ -95,16 +99,6 @@ class TradingBotV15:
     CIRCUIT_BREAKER_DAYS = 30
     CIRCUIT_BREAKER_SIZE_MULT = 0.5
     BEAR_REGIME_THRESHOLD = -20
-    EXPANDED_UNIVERSE = [
-        ("BOTZ", "AMEX", "AI Robotics"),
-        ("ICLN", "AMEX", "Clean Energy"),
-        ("XBI", "AMEX", "Biotech"),
-        ("AVAXUSDT", "BINANCE", "Avalanche"),
-        ("DOTUSDT", "BINANCE", "Polkadot"),
-        ("LINKUSDT", "BINANCE", "Chainlink"),
-        ("SLV", "AMEX", "Silver"),
-        ("EEM", "AMEX", "Emerging Markets"),
-    ]
     TRAILING_TRIGGER = 0.10
     TRAILING_DROP = -0.05
 
@@ -171,6 +165,10 @@ class TradingBotV15:
         self.state.setdefault("weekly_stats", [])
 
         self.engine = MultiSignalEngine(min_votes_to_buy=self.MIN_VOTES)
+        # Universo: universe.yaml es la fuente unica. Si falta, 12 ETFs core.
+        self.universe = live_universe() or _FALLBACK_UNIVERSE
+        self.universe_constraints = universe_constraints()
+        self.cluster_cap = int(self.universe_constraints.get("max_positions_per_cluster", 2))
         self.boom_detector = BoomCrashDetector()
         self.gmm_crisis = GMMCrisis()
         self.pca_factor = PCAFactor()
@@ -581,13 +579,19 @@ class TradingBotV15:
         opportunities = []
         n_skipped_cooldown = 0
         n_no_signal = 0
-        for sym, _, _ in UNIVERSE_ALPACA + getattr(self, 'EXPANDED_UNIVERSE', []):
+        n_watch = 0
+        for sym, exch, _ in self.universe:
             if sym in positions:
                 continue
             if self._cooldown_active(sym):
                 n_skipped_cooldown += 1
                 continue
-            df = load_tv_data(sym, "")
+            ok, why = tradeable(sym, exch, self.universe_constraints)
+            if not ok:
+                n_watch += 1
+                self.log(f"    {sym}: observacion ({why})")
+                continue
+            df = load_tv_data(sym, exch)
             if df.empty or len(df) < 25:
                 continue
             try:
@@ -624,10 +628,15 @@ class TradingBotV15:
                 "votes": result["votes"],
                 "total": result["total"],
                 "tags": result["details"]["setup"].get("tags", []),
+                "cluster": cluster_of(sym),
+                # Antes sl_f/pt_f se calculaban por simbolo pero se usaban
+                # despues del loop: todos heredaban los del ultimo escaneado.
+                "sl_factor": sl_f, "pt_factor": pt_f,
             })
 
         self.log(f"  Oportunidades: {len(opportunities)} "
-                 f"(skip cooldown {n_skipped_cooldown}, no signal {n_no_signal})")
+                 f"(skip cooldown {n_skipped_cooldown}, no signal {n_no_signal}, "
+                 f"observacion {n_watch})")
 
         if not opportunities:
             self.log("  Sin oportunidades BUY")
@@ -660,7 +669,19 @@ class TradingBotV15:
 
         opportunities.sort(key=lambda x: -x["total"])
         slots = self.MAX_POSITIONS - len(positions)
-        for opp in opportunities[:slots]:
+        # Cap por cluster: 5 posiciones en semis/IA no son diversificacion.
+        cluster_counts = {}
+        for held in positions:
+            c = positions[held].get("cluster") or cluster_of(held)
+            cluster_counts[c] = cluster_counts.get(c, 0) + 1
+        for opp in opportunities:
+            if slots <= 0:
+                break
+            cl = opp["cluster"]
+            if cluster_counts.get(cl, 0) >= self.cluster_cap:
+                self.log(f"  SKIP {opp['symbol']}: cluster '{cl}' lleno "
+                         f"({cluster_counts.get(cl, 0)}/{self.cluster_cap})")
+                continue
             amount = min(self.state["cash"] * opp["size_pct"], self.state["cash"])
             if amount < self.MIN_TRADE_USD:
                 break
@@ -668,7 +689,7 @@ class TradingBotV15:
                                    pd.Timestamp(self._today()))
             barriers = compute_barriers(
                 opp["price"], atr_val,
-                pt_factor=pt_f if "pt_f" in dir() else self.PT_FACTOR, sl_factor=sl_f if "sl_f" in dir() else self.SL_FACTOR,
+                pt_factor=opp["pt_factor"], sl_factor=opp["sl_factor"],
                 max_hold_days=self.MAX_HOLD_DAYS,
             )
             qty = amount / opp["price"]
@@ -683,8 +704,11 @@ class TradingBotV15:
                 "barriers": barriers,
                 "votes": opp["votes"],
                 "total_votes": opp["total"],
+                "cluster": cl,
             }
             self.state["cash"] -= amount
+            cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
+            slots -= 1
             self.log(f"  COMPRA {opp['symbol']}: votes {opp['total']:+d} "
                      f"tags {opp['tags']} @ ${opp['price']:.2f} "
                      f"qty {qty:.6f} = ${amount:.2f}")

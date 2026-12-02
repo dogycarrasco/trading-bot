@@ -57,10 +57,20 @@ def fetch_alpaca_bars(symbol, limit=500):
         return pd.DataFrame()
 
 
+# Simbolos que no son acciones/ETF de EE.UU. y por tanto no existen en Alpaca.
+_CRYPTO = {"BTCUSD", "BTCUSDT", "ETHUSD", "ETHUSDT", "SOLUSD", "SOLUSDT",
+           "BNBUSD", "BNBUSDT", "XRPUSD", "XRPUSDT", "ADAUSD", "ADAUSDT",
+           "AVAXUSD", "AVAXUSDT", "DOTUSD", "DOTUSDT", "LINKUSD", "LINKUSDT"}
+
+
 def load_via_alpaca(symbol, exchange=""):
-    alpaca_map = {"SPY":"SPY","QQQ":"QQQ","XLK":"XLK","XLF":"XLF","XLE":"XLE","XLV":"XLV",
-        "XLY":"XLY","XLP":"XLP","XLI":"XLI","XLU":"XLU","GLD":"GLD","USO":"USO"}
-    sym = alpaca_map.get(symbol)
-    if sym is None or not API_KEY:
+    """Barras diarias de cualquier accion/ETF de EE.UU. en Alpaca.
+
+    Antes habia un mapa fijo de 12 ETFs: todo lo demas devolvia vacio y el
+    bot lo saltaba en silencio (asi murio EXPANDED_UNIVERSE). Ahora se pide
+    el simbolo tal cual; si Alpaca no lo tiene, el caller cae al cache CSV.
+    """
+    sym = str(symbol or "").upper()
+    if not sym or not API_KEY or sym in _CRYPTO:
         return pd.DataFrame()
     return fetch_alpaca_bars(sym)

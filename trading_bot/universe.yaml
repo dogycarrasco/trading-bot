@@ -1,0 +1,88 @@
+# Universo operativo del paper trading.
+#
+# Fuente unica: lo leen bot/main.py, scripts/download_history.py,
+# scripts/refresh_universe.py y el paso "Download data" del workflow.
+# Antes el universo estaba duplicado en 4 sitios y solo 12 ETFs llegaban
+# al bot; los demas se saltaban en silencio.
+#
+# Reglas:
+#   - cluster: limita concentracion (max_positions_per_cluster). Dos ETFs del
+#     mismo cluster pueden pedir BUY el mismo dia y no son diversificacion.
+#   - min_avg_dollar_volume_usd: liquidez minima (USD/dia, 20 sesiones).
+#   - min_bars_trade: historia minima para operar. Menos barras = solo
+#     observacion (una IPO no se opera el primer dia con este motor).
+#   - crypto: solo backtest (el paper actual es ETF-only).
+version: 2
+
+constraints:
+  min_avg_dollar_volume_usd: 20000000
+  min_bars_trade: 250
+  max_positions_per_cluster: 2
+  max_position_pct: 0.33
+
+core:
+  - {symbol: SPY, exchange: AMEX, name: "S&P 500", cluster: broad_us, yf: SPY}
+  - {symbol: QQQ, exchange: NASDAQ, name: "Nasdaq 100", cluster: broad_us, yf: QQQ}
+  - {symbol: XLK, exchange: AMEX, name: Technology, cluster: tech, yf: XLK}
+  - {symbol: XLF, exchange: AMEX, name: Financials, cluster: financials, yf: XLF}
+  - {symbol: XLE, exchange: AMEX, name: Energy, cluster: energy, yf: XLE}
+  - {symbol: XLV, exchange: AMEX, name: Healthcare, cluster: health, yf: XLV}
+  - {symbol: XLY, exchange: AMEX, name: "Consumer Disc.", cluster: consumer, yf: XLY}
+  - {symbol: XLP, exchange: AMEX, name: "Consumer Staples", cluster: staples, yf: XLP}
+  - {symbol: XLI, exchange: AMEX, name: Industrials, cluster: industrials, yf: XLI}
+  - {symbol: XLU, exchange: AMEX, name: Utilities, cluster: utilities, yf: XLU}
+  - {symbol: GLD, exchange: AMEX, name: Gold, cluster: metals, yf: GLD}
+  - {symbol: USO, exchange: AMEX, name: "Oil ETF", cluster: energy, yf: USO}
+
+# Tematicos con liquidez verificada (ADV 20d >= USD 20M) e historia >= 1 anio.
+# No son "lo clasico": semis, IA, ciber, biotech, uranio, cobre, defensa,
+# emergentes, tasas, credito, inmobiliario, cripto-ETF.
+thematic:
+  - {symbol: SMH, exchange: AMEX, name: Semiconductors, cluster: tech, yf: SMH}
+  - {symbol: AIQ, exchange: AMEX, name: "AI & Big Data", cluster: tech, yf: AIQ}
+  - {symbol: IGV, exchange: AMEX, name: Software, cluster: tech, yf: IGV}
+  - {symbol: CIBR, exchange: AMEX, name: Cybersecurity, cluster: tech, yf: CIBR}
+  - {symbol: ARKK, exchange: AMEX, name: "ARK Innovation", cluster: tech, yf: ARKK}
+  - {symbol: XLC, exchange: AMEX, name: Communication, cluster: tech, yf: XLC}
+  - {symbol: XBI, exchange: AMEX, name: Biotech, cluster: health, yf: XBI}
+  - {symbol: IBB, exchange: AMEX, name: "Biotech (IBB)", cluster: health, yf: IBB}
+  - {symbol: IHI, exchange: AMEX, name: "Medical Devices", cluster: health, yf: IHI}
+  - {symbol: ARKG, exchange: AMEX, name: Genomics, cluster: health, yf: ARKG}
+  - {symbol: XOP, exchange: AMEX, name: "Oil & Gas E&P", cluster: energy, yf: XOP}
+  - {symbol: OIH, exchange: AMEX, name: "Oil Services", cluster: energy, yf: OIH}
+  - {symbol: URA, exchange: AMEX, name: Uranium, cluster: materials, yf: URA}
+  - {symbol: NLR, exchange: AMEX, name: Nuclear, cluster: materials, yf: NLR}
+  - {symbol: COPX, exchange: AMEX, name: Copper Miners, cluster: materials, yf: COPX}
+  - {symbol: REMX, exchange: AMEX, name: "Rare Earth", cluster: materials, yf: REMX}
+  - {symbol: GDX, exchange: AMEX, name: "Gold Miners", cluster: metals, yf: GDX}
+  - {symbol: GDXJ, exchange: AMEX, name: "Junior Gold", cluster: metals, yf: GDXJ}
+  - {symbol: SLV, exchange: AMEX, name: Silver, cluster: metals, yf: SLV}
+  - {symbol: TAN, exchange: AMEX, name: Solar, cluster: clean, yf: TAN}
+  - {symbol: ICLN, exchange: AMEX, name: "Clean Energy", cluster: clean, yf: ICLN}
+  - {symbol: ITA, exchange: AMEX, name: "Aerospace & Defense", cluster: defense, yf: ITA}
+  - {symbol: XAR, exchange: AMEX, name: "Defense (XAR)", cluster: defense, yf: XAR}
+  - {symbol: PAVE, exchange: AMEX, name: Infrastructure, cluster: industrials, yf: PAVE}
+  - {symbol: JETS, exchange: AMEX, name: Airlines, cluster: industrials, yf: JETS}
+  - {symbol: EEM, exchange: AMEX, name: "Emerging Markets", cluster: intl, yf: EEM}
+  - {symbol: INDA, exchange: AMEX, name: India, cluster: intl, yf: INDA}
+  - {symbol: FXI, exchange: AMEX, name: China Large Cap, cluster: intl, yf: FXI}
+  - {symbol: EWZ, exchange: AMEX, name: Brazil, cluster: intl, yf: EWZ}
+  - {symbol: KWEB, exchange: AMEX, name: "China Internet", cluster: intl, yf: KWEB}
+  - {symbol: TLT, exchange: NASDAQ, name: "20y Treasuries", cluster: rates, yf: TLT}
+  - {symbol: LQD, exchange: AMEX, name: "IG Credit", cluster: rates, yf: LQD}
+  - {symbol: HYG, exchange: AMEX, name: "High Yield", cluster: credit, yf: HYG}
+  - {symbol: IYR, exchange: AMEX, name: "US Real Estate", cluster: realestate, yf: IYR}
+  - {symbol: VNQ, exchange: AMEX, name: REITs, cluster: realestate, yf: VNQ}
+  - {symbol: XRT, exchange: AMEX, name: Retail, cluster: consumer, yf: XRT}
+  - {symbol: XHB, exchange: AMEX, name: Homebuilders, cluster: consumer, yf: XHB}
+  - {symbol: IBIT, exchange: NASDAQ, name: "Bitcoin ETF", cluster: crypto_etf, yf: IBIT}
+  - {symbol: FBTC, exchange: AMEX, name: "Bitcoin ETF (FBTC)", cluster: crypto_etf, yf: FBTC}
+
+# Solo backtest. No se escanean en el paper (el bot live es ETF-only).
+crypto:
+  - {symbol: BTCUSD, exchange: BINANCE, name: Bitcoin, cluster: crypto, yf: BTC-USD}
+  - {symbol: ETHUSD, exchange: BINANCE, name: Ethereum, cluster: crypto, yf: ETH-USD}
+  - {symbol: SOLUSD, exchange: BINANCE, name: Solana, cluster: crypto, yf: SOL-USD}
+  - {symbol: BNBUSD, exchange: BINANCE, name: BNB, cluster: crypto, yf: BNB-USD}
+  - {symbol: XRPUSD, exchange: BINANCE, name: Ripple, cluster: crypto, yf: XRP-USD}
+  - {symbol: ADAUSD, exchange: BINANCE, name: Cardano, cluster: crypto, yf: ADA-USD}

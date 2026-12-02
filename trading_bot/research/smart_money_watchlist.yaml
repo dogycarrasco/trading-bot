@@ -1,0 +1,56 @@
+# Fondos cuyo 13F se sigue. CIK verificado contra data.sec.gov (dic-2026).
+#
+# weight: 1 = fundamental (se lee conviccion), 0 = cuantitativo (el cambio
+# trimestral es ruido de modelo, no una tesis). Los cuant siguen en el reporte
+# para ver tamano y rotacion, pero no suman al ranking de conviccion.
+#
+# Scion (1649339) y Greenlight (1079114) se sacaron: su ultimo 13F-HR es de
+# 2025-11 y 2024-02. Pershing Square (1336528) presenta 13F-NT, no holdings.
+
+funds:
+  - {name: Berkshire Hathaway, cik: "0001067983", weight: 1}
+  - {name: Baupost Group, cik: "0001061768", weight: 1}
+  - {name: Appaloosa, cik: "0001656456", weight: 1}
+  - {name: Third Point, cik: "0001040273", weight: 1}
+  - {name: Lone Pine Capital, cik: "0001061165", weight: 1}
+  - {name: Viking Global, cik: "0001103804", weight: 1}
+  - {name: Tiger Global, cik: "0001167483", weight: 1}
+  - {name: ARK Investment, cik: "0001697748", weight: 1}
+  - {name: Bridgewater, cik: "0001350694", weight: 0}
+  - {name: Renaissance Technologies, cik: "0001037389", weight: 0}
+  - {name: Two Sigma, cik: "0001179392", weight: 0}
+  - {name: Citadel Advisors, cik: "0001423053", weight: 0}
+
+# Form 4 (compras de insiders). Solo se miran compras codigo P; un cluster
+# de 2+ insiders en 30 dias es la senal que historicamente tiene contenido.
+insider_tickers:
+  - NVDA
+  - MSFT
+  - GOOGL
+  - AMZN
+  - META
+  - AVGO
+  - AMD
+  - TSLA
+  - PLTR
+  - CRWD
+  - NOW
+  - UBER
+  - COIN
+  - LLY
+  - ISRG
+  - VRTX
+  - XOM
+  - CAT
+  - GE
+  - RTX
+  - JPM
+  - GS
+  - V
+  - MA
+  - UNH
+  - TSM
+  - MU
+  - ARM
+  - CEG
+  - RKLB
