@@ -1,38 +1,37 @@
 {
-  "version": "v35_adaptive_ema9",
-  "cash": 467.33,
+  "version": "v38_predictive",
   "positions": {
     "XLY": {
       "qty": 0.2715936466152514,
       "entry_price": 120.29000091552734,
-      "current_price": 121.41000366210938,
-      "peak_price": 121.41000366210938,
-      "value": 32.97418563016331,
+      "current_price": 120.29000091552734,
+      "peak_price": 120.29000091552734,
+      "value": 32.67,
       "tags": [
         "trend_cont"
       ],
-      "entry_date": "2026-11-30T23:25:33.710336",
+      "entry_date": "2026-12-02T01:51:18.282440",
       "barriers": {
-        "tp_price": 133.84981117860968,
-        "sl_price": 106.730190652445,
+        "tp_price": 133.84802644524612,
+        "sl_price": 106.73197538580857,
         "max_hold": 63,
-        "atr": 2.711962052616467,
-        "tp_pct": 0.11272599683995854,
-        "sl_pct": -0.11272599683995854
+        "atr": 2.7116051059437547,
+        "tp_pct": 0.1127111599179369,
+        "sl_pct": -0.1127111599179369
       },
       "votes": {
         "regime": 0,
         "sentiment": 0,
         "trend": 1,
-        "onchain": 0,
         "setup": 1
       },
       "total_votes": 2
     }
   },
+  "cash": 467.33,
   "history": [
     {
-      "date": "2026-11-30T23:25:33.710417",
+      "date": "2026-12-02T01:51:18.282541",
       "action": "BUY",
       "symbol": "XLY",
       "price": 120.29000091552734,
@@ -46,385 +45,7 @@
   ],
   "daily_snapshots": [
     {
-      "date": "2026-11-20T14:14:10.540449+00:00",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-20T14:17:16.228560",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-20T18:26:38.344457",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-21T01:11:12.586596",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-21T09:22:21.930493",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-21T17:12:39.325533",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-21T22:55:05.723835",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-22T05:41:10.147416",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-22T14:16:58.351627",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-22T21:38:26.164257",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-23T02:23:45.895218",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-23T14:11:11.960545",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T00:05:11.847194",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T00:21:21.837262",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T00:28:25.215851",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T01:23:13.571629",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T07:10:55.719049",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T11:53:46.957968",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T12:03:02.821170",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T12:09:14.329261",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-24T22:18:08.980662",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T02:30:53.528348",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T08:10:01.522122",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T12:36:35.966544",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T12:52:04.804148",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T19:54:29.768037",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-25T23:50:36.529570",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-26T02:46:26.984495",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-26T13:45:55.393002",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-26T22:57:16.172986",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-27T03:02:21.047051",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-27T03:14:08.097812",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-27T13:21:08.869301",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-27T22:28:11.964606",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T01:21:27.552489",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T01:31:30.394468",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T01:39:13.377022",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T01:42:29.447183",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T02:51:15.150488",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T05:30:13.585614",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T14:46:19.928110",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-28T22:20:14.238300",
-      "total_value": 500.0,
-      "cash": 500.0,
-      "positions_count": 0,
-      "positions": {},
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-30T23:25:33.757563",
+      "date": "2026-12-02T01:51:18.282854",
       "total_value": 500.0,
       "cash": 467.33,
       "positions_count": 1,
@@ -436,104 +57,26 @@
       },
       "week_pnl": 0.0,
       "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-30T23:40:39.717019",
-      "total_value": 500.0,
-      "cash": 467.33,
-      "positions_count": 1,
-      "positions": {
-        "XLY": {
-          "value": 32.67,
-          "pnl_pct": 0.0
-        }
-      },
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-11-30T23:50:15.484321",
-      "total_value": 500.0,
-      "cash": 467.33,
-      "positions_count": 1,
-      "positions": {
-        "XLY": {
-          "value": 32.67,
-          "pnl_pct": 0.0
-        }
-      },
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-      "date": "2026-12-01T08:07:33.266445",
-      "total_value": 500.0,
-      "cash": 467.33,
-      "positions_count": 1,
-      "positions": {
-        "XLY": {
-          "value": 32.67,
-          "pnl_pct": 0.0
-        }
-      },
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
-    {
-<<<<<<< Updated upstream
-      "date": "2026-12-02T00:50:27.167052",
-=======
-      "date": "2026-12-02T00:53:26.143883",
->>>>>>> Stashed changes
-      "total_value": 500.3041856301633,
-      "cash": 467.33,
-      "positions_count": 1,
-      "positions": {
-        "XLY": {
-          "value": 32.97418563016331,
-          "pnl_pct": 0.9310854917762734
-        }
-      },
-      "week_pnl": 0.30418563016331746,
-      "week_pct": 0.06083712603266456
     }
   ],
-  "cooldowns": {},
+  "cooldowns": [],
+  "peak_equity": 500.0,
+  "circuit_breaker_until": null,
   "weekly_stats": [
-    {
-      "week": "2026-11-16",
-      "start_value": 500.0,
-      "current_value": 500.0,
-      "current_pnl": 0.0,
-      "current_pct": 0.0
-    },
-    {
-      "week": "2026-11-23",
-      "start_value": 500.0,
-      "current_value": 500.0,
-      "current_pnl": 0.0,
-      "current_pct": 0.0
-    },
     {
       "week": "2026-11-30",
       "start_value": 500.0,
-      "current_value": 500.3041856301633,
-      "current_pnl": 0.30418563016331746,
-      "current_pct": 0.06083712603266456
+      "current_value": 500.0,
+      "current_pnl": 0.0,
+      "current_pct": 0.0
     }
   ],
-  "peak_equity": 500.3041856301633,
-  "circuit_breaker_until": null,
+  "total_value": 500.0,
   "dividends_collected": 0.0,
   "monthly_size_mult": 1.0,
-  "vol_scaling": 1.2,
-  "total_value": 500.3041856301633,
-<<<<<<< Updated upstream
-  "last_update": "2026-12-02T00:50:27.167052",
-=======
-  "last_update": "2026-12-02T00:53:26.143883",
->>>>>>> Stashed changes
-  "current_week_pnl": 0.30418563016331746,
-  "current_week_pct": 0.06083712603266456,
-  "prev_vol_scaling": 1.2
+  "vol_scaling": 1.0,
+  "prev_vol_scaling": 1.0,
+  "last_update": "2026-12-02T01:51:18.282854",
+  "current_week_pnl": 0.0,
+  "current_week_pct": 0.0
 }
