@@ -6,7 +6,9 @@ import pandas as pd
 API_KEY = os.environ.get("ALPACA_API_KEY", "")
 SECRET_KEY = os.environ.get("ALPACA_SECRET_KEY", "")
 DATA_URL = "https://data.alpaca.markets/v2/stocks"
-ASSETS_URL = "https://data.alpaca.markets/v2/assets"
+# El endpoint de assets vive en la API de trading (paper), no en data.
+# data.alpaca.markets/v2/assets devuelve 404.
+ASSETS_URL = "https://paper-api.alpaca.markets/v2/assets"
 ACCOUNT_URL = "https://paper-api.alpaca.markets/v2/account"
 
 AUTH = (API_KEY, SECRET_KEY) if API_KEY and SECRET_KEY else None
