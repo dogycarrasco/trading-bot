@@ -4,9 +4,9 @@
     "XLY": {
       "qty": 0.2715936466152514,
       "entry_price": 120.29000091552734,
-      "current_price": 120.29000091552734,
-      "peak_price": 120.29000091552734,
-      "value": 32.67,
+      "current_price": 121.41000366210938,
+      "peak_price": 121.41000366210938,
+      "value": 32.97418563016331,
       "tags": [
         "trend_cont"
       ],
@@ -57,26 +57,40 @@
       },
       "week_pnl": 0.0,
       "week_pct": 0.0
+    },
+    {
+      "date": "2026-12-02T02:51:35.843866",
+      "total_value": 500.3041856301633,
+      "cash": 467.33,
+      "positions_count": 1,
+      "positions": {
+        "XLY": {
+          "value": 32.97418563016331,
+          "pnl_pct": 0.9310854917762734
+        }
+      },
+      "week_pnl": 0.0,
+      "week_pct": 0.0
     }
   ],
   "cooldowns": [],
-  "peak_equity": 500.0,
+  "peak_equity": 500.3041856301633,
   "circuit_breaker_until": null,
   "weekly_stats": [
     {
       "week": "2026-11-30",
       "start_value": 500.0,
-      "current_value": 500.0,
+      "current_value": 500.3041856301633,
       "current_pnl": 0.0,
       "current_pct": 0.0
     }
   ],
-  "total_value": 500.0,
+  "total_value": 500.3041856301633,
   "dividends_collected": 0.0,
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.0,
   "prev_vol_scaling": 1.0,
-  "last_update": "2026-12-02T01:51:18.282854",
+  "last_update": "2026-12-02T02:51:35.843866",
   "current_week_pnl": 0.0,
   "current_week_pct": 0.0
 }
