@@ -34,25 +34,25 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arrays/datetimes.py", line 784, in _assert_tzawareness_compat
     raise TypeError(
 TypeError: Cannot compare tz-naive and tz-aware datetime-like objects
-[2026-12-02 19:53:06 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-02 19:53:06 UTC] Capital inicial: $356.65
-[2026-12-02 19:53:06 UTC] Posiciones actuales: 5
-[2026-12-02 19:53:06 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-02 19:53:06 UTC] Compra si >= 2 capas votan +1
-[2026-12-02 19:53:06 UTC] ============================================================
-[2026-12-02 19:53:06 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-02 19:53:06 UTC] ============================================================
-[2026-12-02 19:53:06 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-02 20:53:17 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-02 20:53:17 UTC] Capital inicial: $356.65
+[2026-12-02 20:53:17 UTC] Posiciones actuales: 5
+[2026-12-02 20:53:17 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-02 20:53:17 UTC] Compra si >= 2 capas votan +1
+[2026-12-02 20:53:17 UTC] ============================================================
+[2026-12-02 20:53:17 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-02 20:53:17 UTC] ============================================================
+[2026-12-02 20:53:17 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
 Alpaca XLY: 500 bars OK
-[2026-12-02 19:53:07 UTC]   XLY: $121.48 x 0.271594 = $32.99 (P&L $+0.32, +0.99%)
+[2026-12-02 20:53:17 UTC]   XLY: $121.47 x 0.271594 = $32.99 (P&L $+0.32, +0.98%)
 Alpaca CIBR: 500 bars OK
-[2026-12-02 19:53:07 UTC]   CIBR: $101.79 x 0.301405 = $30.68 (P&L $+0.14, +0.47%)
+[2026-12-02 20:53:18 UTC]   CIBR: $102.35 x 0.301405 = $30.85 (P&L $+0.31, +1.03%)
 Alpaca XBI: 500 bars OK
-[2026-12-02 19:53:07 UTC]   XBI: $164.13 x 0.177976 = $29.21 (P&L $+0.67, +2.35%)
+[2026-12-02 20:53:18 UTC]   XBI: $164.41 x 0.177976 = $29.26 (P&L $+0.72, +2.53%)
 Alpaca IBB: 500 bars OK
-[2026-12-02 19:53:07 UTC]   IBB: $226.36 x 0.121522 = $27.51 (P&L $+0.83, +3.12%)
+[2026-12-02 20:53:18 UTC]   IBB: $226.46 x 0.121522 = $27.52 (P&L $+0.84, +3.17%)
 Alpaca INDA: 500 bars OK
-[2026-12-02 19:53:08 UTC]   INDA: $52.79 x 0.470689 = $24.85 (P&L $-0.08, -0.34%)
-[2026-12-02 19:53:08 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-02 20:53:18 UTC]   INDA: $52.84 x 0.470689 = $24.87 (P&L $-0.06, -0.25%)
+[2026-12-02 20:53:18 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
 Alpaca XLY: 500 bars OK
