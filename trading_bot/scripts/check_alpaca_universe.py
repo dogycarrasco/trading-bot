@@ -38,6 +38,21 @@ def main():
     if unknown:
         print(f"SIN_VERIFICAR ({len(unknown)}): {', '.join(sorted(unknown))}")
 
+    # Diagnostico: por que las barras pueden venir vacias.
+    print("\n=== Diagnostico bars SPY ===")
+    import requests as _rq
+    for adj in ("all", "raw"):
+        try:
+            r = _rq.get(f"{alpaca_loader.DATA_URL}/SPY/bars",
+                        auth=alpaca_loader.AUTH,
+                        params={"timeframe": "1Day", "limit": 500, "feed": "iex",
+                                "adjustment": adj, "sort": "asc"},
+                        timeout=15)
+            n = len(r.json().get("bars", [])) if r.status_code == 200 else 0
+            print(f"  SPY adjustment={adj}: HTTP {r.status_code} {n} barras")
+        except Exception as e:
+            print(f"  SPY adjustment={adj}: ERROR {e}")
+
     # Profundidad de historia en Alpaca (solo los tradeable), para el min_bars.
     print("\n=== Barras diarias en Alpaca (feed iex, adjustment all) ===")
     for s in sorted(ok):
