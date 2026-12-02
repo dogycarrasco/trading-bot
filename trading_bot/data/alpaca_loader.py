@@ -98,8 +98,10 @@ def alpaca_tradable(symbols):
         return {}
     unknown = [s for s in syms if s not in _tradable_cache]
     if unknown and verify_keys():
-        for i in range(0, len(unknown), 100):
-            chunk = unknown[i:i + 100]
+        # lotes chicos: el filtro symbols tiene limite practico y un lote
+        # gigante devuelve vacio sin error claro.
+        for i in range(0, len(unknown), 20):
+            chunk = unknown[i:i + 20]
             try:
                 r = requests.get(ASSETS_URL, auth=AUTH,
                                  params={"asset_class": "us_equity", "status": "active",

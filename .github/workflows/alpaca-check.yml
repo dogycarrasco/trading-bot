@@ -1,0 +1,33 @@
+name: Alpaca universe check
+
+# Verificacion bajo demanda (sin gate): cruza el universo core+thematic
+# contra /v2/assets de Alpaca para confirmar que cada ETF es operable cuando
+# se pase a vivo. Read-only: no toca estado ni hace pedidos.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install --quiet requests pyyaml pandas
+
+      - name: Check universe
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          cd trading_bot
+          python -m scripts.check_alpaca_universe
