@@ -1,0 +1,228 @@
+{
+  "as_of": "2026-12-02T11:58:22+00:00",
+  "sources": [
+    "SEC EDGAR 13F-HR",
+    "SEC EDGAR Form 4",
+    "OpenFIGI (CUSIP->ticker)"
+  ],
+  "lags": {
+    "13F": "~45 dias, trimestral",
+    "Form4": "~2 dias"
+  },
+  "funds": [
+    {
+      "name": "Berkshire Hathaway",
+      "cik": "0001067983",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/index.json"
+    },
+    {
+      "name": "Baupost Group",
+      "cik": "0001061768",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1061768/000106176826000015/index.json"
+    },
+    {
+      "name": "Appaloosa",
+      "cik": "0001656456",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/index.json"
+    },
+    {
+      "name": "Third Point",
+      "cik": "0001040273",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/index.json"
+    },
+    {
+      "name": "Lone Pine Capital",
+      "cik": "0001061165",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1061165/000091957426008115/index.json"
+    },
+    {
+      "name": "Viking Global",
+      "cik": "0001103804",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1103804/000110380426000010/index.json"
+    },
+    {
+      "name": "Tiger Global",
+      "cik": "0001167483",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/index.json"
+    },
+    {
+      "name": "ARK Investment",
+      "cik": "0001697748",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/index.json"
+    },
+    {
+      "name": "Bridgewater",
+      "cik": "0001350694",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/index.json"
+    },
+    {
+      "name": "Renaissance Technologies",
+      "cik": "0001037389",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/index.json"
+    },
+    {
+      "name": "Two Sigma",
+      "cik": "0001179392",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1179392/000089914026001341/index.json"
+    },
+    {
+      "name": "Citadel Advisors",
+      "cik": "0001423053",
+      "status": "error: HTTP 403 en https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/index.json"
+    }
+  ],
+  "conviction": [],
+  "insiders": [
+    {
+      "symbol": "NVDA",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "MSFT",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "GOOGL",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "AMZN",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "META",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "AVGO",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "AMD",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "TSLA",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "PLTR",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "CRWD",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "NOW",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "UBER",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "COIN",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "LLY",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "ISRG",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "VRTX",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "XOM",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "CAT",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "GE",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "RTX",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "JPM",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "GS",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "V",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "MA",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "UNH",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "TSM",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "MU",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "ARM",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "CEG",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    },
+    {
+      "symbol": "RKLB",
+      "status": "sin_compras",
+      "n_transacciones": 0
+    }
+  ],
+  "nota": "13F muestra posiciones de fondos, no de 'traders de IBKR'. Ninguna senal de este reporte esta backtesteada ni entra al bot."
+}
