@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Si el ciclo anterior fue hace menos de 90 min, no repetir: la senal es
+      # Si el ciclo anterior fue hace menos de 50 min, no repetir: la senal es
       # de cierre diario y dos corridas seguidas no cambian decisiones.
       - name: Gate (evitar ciclos repetidos)
         id: gate
@@ -39,7 +39,7 @@ jobs:
               if t.tzinfo is None:
                   t = t.replace(tzinfo=timezone.utc)
               delta = (datetime.now(timezone.utc) - t).total_seconds()
-              run = delta > 5400 or delta < -600
+              run = delta > 3000 or delta < -600
           except Exception as e:
               print('gate: sin estado legible (%s), se corre igual' % e)
           print('gate: %s' % ('RUN' if run else 'SKIP'))
