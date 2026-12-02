@@ -48,8 +48,8 @@ def main():
                         params={"timeframe": "1Day", "limit": 500, "feed": "iex",
                                 "adjustment": adj, "sort": "asc"},
                         timeout=15)
-            n = len(r.json().get("bars", [])) if r.status_code == 200 else 0
-            print(f"  SPY adjustment={adj}: HTTP {r.status_code} {n} barras")
+            body = r.text[:300].replace("\n", " ")
+            print(f"  SPY adjustment={adj}: HTTP {r.status_code} body={body}")
         except Exception as e:
             print(f"  SPY adjustment={adj}: ERROR {e}")
 
