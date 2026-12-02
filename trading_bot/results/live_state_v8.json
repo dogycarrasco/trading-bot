@@ -26,9 +26,117 @@
         "setup": 1
       },
       "total_votes": 2
+    },
+    "CIBR": {
+      "qty": 0.3014050235500159,
+      "entry_price": 101.30999755859375,
+      "current_price": 101.30999755859375,
+      "peak_price": 101.30999755859375,
+      "value": 30.535342200000002,
+      "tags": [
+        "trend_cont"
+      ],
+      "entry_date": "2026-12-02T11:46:18.869851",
+      "barriers": {
+        "tp_price": 127.11410906924843,
+        "sl_price": 75.50588604793907,
+        "max_hold": 63,
+        "atr": 3.68630164437924,
+        "tp_pct": 0.2547044924735151,
+        "sl_pct": -0.2547044924735151
+      },
+      "votes": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "setup": 1
+      },
+      "total_votes": 2,
+      "cluster": "tech"
+    },
+    "XBI": {
+      "qty": 0.17797557266166333,
+      "entry_price": 160.36000061035156,
+      "current_price": 160.36000061035156,
+      "peak_price": 160.36000061035156,
+      "value": 28.540162940652003,
+      "tags": [
+        "trend_cont"
+      ],
+      "entry_date": "2026-12-02T11:46:18.902735",
+      "barriers": {
+        "tp_price": 196.14984670211825,
+        "sl_price": 124.57015451858487,
+        "max_hold": 63,
+        "atr": 5.112835155966671,
+        "tp_pct": 0.22318437238429634,
+        "sl_pct": -0.22318437238429634
+      },
+      "votes": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "setup": 1
+      },
+      "total_votes": 2,
+      "cluster": "health"
+    },
+    "IBB": {
+      "qty": 0.1215222512033687,
+      "entry_price": 219.50999450683594,
+      "current_price": 219.50999450683594,
+      "peak_price": 219.50999450683594,
+      "value": 26.6753486941098,
+      "tags": [
+        "trend_cont"
+      ],
+      "entry_date": "2026-12-02T11:46:18.926842",
+      "barriers": {
+        "tp_price": 259.0755699532678,
+        "sl_price": 179.94441906040407,
+        "max_hold": 63,
+        "atr": 5.652225063775982,
+        "tp_pct": 0.18024498399411026,
+        "sl_pct": -0.18024498399411026
+      },
+      "votes": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "setup": 1
+      },
+      "total_votes": 2,
+      "cluster": "health"
+    },
+    "INDA": {
+      "qty": 0.470688707492269,
+      "entry_price": 52.970001220703125,
+      "current_price": 52.970001220703125,
+      "peak_price": 52.970001220703125,
+      "value": 24.932381410436665,
+      "tags": [
+        "trend_cont"
+      ],
+      "entry_date": "2026-12-02T11:46:18.954161",
+      "barriers": {
+        "tp_price": 56.213112617116444,
+        "sl_price": 49.726889824289806,
+        "max_hold": 63,
+        "atr": 0.6486222792826641,
+        "tp_pct": 0.061225435561171215,
+        "sl_pct": -0.061225435561171215
+      },
+      "votes": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "setup": 1
+      },
+      "total_votes": 2,
+      "cluster": "intl"
     }
   },
-  "cash": 467.33,
+  "cash": 356.6467647548015,
   "history": [
     {
       "date": "2026-12-02T01:51:18.282541",
@@ -36,6 +144,54 @@
       "symbol": "XLY",
       "price": 120.29000091552734,
       "qty": 0.2715936466152514,
+      "tags": [
+        "trend_cont"
+      ],
+      "total_votes": 2,
+      "size_pct": 0.06534000000000001
+    },
+    {
+      "date": "2026-12-02T11:46:18.869933",
+      "action": "BUY",
+      "symbol": "CIBR",
+      "price": 101.30999755859375,
+      "qty": 0.3014050235500159,
+      "tags": [
+        "trend_cont"
+      ],
+      "total_votes": 2,
+      "size_pct": 0.06534000000000001
+    },
+    {
+      "date": "2026-12-02T11:46:18.902835",
+      "action": "BUY",
+      "symbol": "XBI",
+      "price": 160.36000061035156,
+      "qty": 0.17797557266166333,
+      "tags": [
+        "trend_cont"
+      ],
+      "total_votes": 2,
+      "size_pct": 0.06534000000000001
+    },
+    {
+      "date": "2026-12-02T11:46:18.926918",
+      "action": "BUY",
+      "symbol": "IBB",
+      "price": 219.50999450683594,
+      "qty": 0.1215222512033687,
+      "tags": [
+        "trend_cont"
+      ],
+      "total_votes": 2,
+      "size_pct": 0.06534000000000001
+    },
+    {
+      "date": "2026-12-02T11:46:18.954234",
+      "action": "BUY",
+      "symbol": "INDA",
+      "price": 52.970001220703125,
+      "qty": 0.470688707492269,
       "tags": [
         "trend_cont"
       ],
@@ -183,6 +339,36 @@
       },
       "week_pnl": 0.0,
       "week_pct": 0.0
+    },
+    {
+      "date": "2026-12-02T11:46:18.955131",
+      "total_value": 500.30418563016326,
+      "cash": 356.6467647548015,
+      "positions_count": 5,
+      "positions": {
+        "XLY": {
+          "value": 32.97418563016331,
+          "pnl_pct": 0.9310854917762734
+        },
+        "CIBR": {
+          "value": 30.535342200000002,
+          "pnl_pct": 0.0
+        },
+        "XBI": {
+          "value": 28.540162940652003,
+          "pnl_pct": 0.0
+        },
+        "IBB": {
+          "value": 26.6753486941098,
+          "pnl_pct": 0.0
+        },
+        "INDA": {
+          "value": 24.932381410436665,
+          "pnl_pct": 0.0
+        }
+      },
+      "week_pnl": -5.684341886080802e-14,
+      "week_pct": -1.1102230246251565e-14
     }
   ],
   "cooldowns": [],
@@ -192,17 +378,17 @@
     {
       "week": "2026-11-30",
       "start_value": 500.0,
-      "current_value": 500.3041856301633,
-      "current_pnl": 0.0,
-      "current_pct": 0.0
+      "current_value": 500.30418563016326,
+      "current_pnl": -5.684341886080802e-14,
+      "current_pct": -1.1102230246251565e-14
     }
   ],
-  "total_value": 500.3041856301633,
+  "total_value": 500.30418563016326,
   "dividends_collected": 0.0,
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.0,
   "prev_vol_scaling": 1.0,
-  "last_update": "2026-12-02T10:51:48.352397",
-  "current_week_pnl": 0.0,
-  "current_week_pct": 0.0
+  "last_update": "2026-12-02T11:46:18.955131",
+  "current_week_pnl": -5.684341886080802e-14,
+  "current_week_pct": -1.1102230246251565e-14
 }
