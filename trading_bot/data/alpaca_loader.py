@@ -125,9 +125,12 @@ def alpaca_tradable(symbols):
                     continue
                 data = r.json()
                 print(f"Alpaca assets: {len(data)} activos devueltos para {len(chunk)} pedidos")
-                found = {a["symbol"]: bool(a.get("tradable")) for a in data}
+                # El endpoint ignora el filtro symbols y devuelve TODO el
+                # catalogo: se cachea entero para no repetir 51 descargas.
+                for a in data:
+                    _tradable_cache[a["symbol"]] = bool(a.get("tradable"))
                 for s in chunk:
-                    _tradable_cache[s] = found.get(s, False)
+                    _tradable_cache.setdefault(s, False)
             except Exception as e:
                 print(f"Alpaca assets ERROR: {e}")
                 continue
