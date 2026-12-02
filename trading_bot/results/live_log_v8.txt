@@ -1,82 +1,29 @@
-[2026-12-02 11:46:14 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-02 11:46:14 UTC] Capital inicial: $467.33
-[2026-12-02 11:46:14 UTC] Posiciones actuales: 1
-[2026-12-02 11:46:14 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-02 11:46:14 UTC] Compra si >= 2 capas votan +1
-[2026-12-02 11:46:14 UTC] ============================================================
-[2026-12-02 11:46:14 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-02 11:46:14 UTC] ============================================================
-[2026-12-02 11:46:14 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-02 12:40:50 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-02 12:40:50 UTC] Capital inicial: $356.65
+[2026-12-02 12:40:50 UTC] Posiciones actuales: 5
+[2026-12-02 12:40:50 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-02 12:40:50 UTC] Compra si >= 2 capas votan +1
+[2026-12-02 12:40:50 UTC] ============================================================
+[2026-12-02 12:40:50 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-02 12:40:50 UTC] ============================================================
+[2026-12-02 12:40:50 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
-[2026-12-02 11:46:14 UTC]   XLY: $121.41 x 0.271594 = $32.97 (P&L $+0.30, +0.93%)
-[2026-12-02 11:46:14 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
-[2026-12-02 11:46:14 UTC] Paso 3/5: Circuit breaker check
+[2026-12-02 12:40:50 UTC]   XLY: $121.41 x 0.271594 = $32.97 (P&L $+0.30, +0.93%)
+[2026-12-02 12:40:51 UTC]   CIBR: $101.31 x 0.301405 = $30.54 (P&L $+0.00, +0.00%)
+[2026-12-02 12:40:51 UTC]   XBI: $160.36 x 0.177976 = $28.54 (P&L $+0.00, +0.00%)
+[2026-12-02 12:40:51 UTC]   IBB: $219.51 x 0.121522 = $26.68 (P&L $+0.00, +0.00%)
+[2026-12-02 12:40:51 UTC]   INDA: $52.97 x 0.470689 = $24.93 (P&L $+0.00, +0.00%)
+[2026-12-02 12:40:51 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-02 12:40:52 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
-[2026-12-02 11:46:15 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-02 11:46:16 UTC] finBERT: 0 headlines RSS cargados
-
-Cargando features macro...
-[2026-12-02 11:46:17 UTC]   Macro votes: regime=+0 sentiment=+0 trend=+1
-[2026-12-02 11:46:17 UTC]     SPY: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     QQQ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XLK: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XLF: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     XLE: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XLV: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     XLP: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     XLI: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XLU: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     GLD: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     USO: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     SMH: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     AIQ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     IGV: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     CIBR: BUY votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     ARKK: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XLC: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XBI: BUY votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     IBB: BUY votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     IHI: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     ARKG: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     XOP: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:17 UTC]     OIH: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     URA: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:17 UTC]     NLR: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     COPX: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     REMX: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     GDX: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     GDXJ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     SLV: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     TAN: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     ICLN: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     ITA: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     XAR: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     PAVE: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     JETS: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     EEM: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     INDA: BUY votes={'regime': 0, 'sentiment': 0, 'trend': 1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     FXI: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     EWZ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     KWEB: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     TLT: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     LQD: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     HYG: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     IYR: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     VNQ: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     XRT: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     XHB: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': 0, 'setup': 0} setup_score=0
-[2026-12-02 11:46:18 UTC]     IBIT: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]     FBTC: HOLD votes={'regime': 0, 'sentiment': 0, 'trend': -1, 'setup': 1} setup_score=2
-[2026-12-02 11:46:18 UTC]   Oportunidades: 4 (skip cooldown 0, no signal 46, observacion 0)
-[2026-12-02 11:46:18 UTC]   COMPRA CIBR: votes +2 tags ['trend_cont'] @ $101.31 qty 0.301405 = $30.54
-[2026-12-02 11:46:18 UTC]   COMPRA XBI: votes +2 tags ['trend_cont'] @ $160.36 qty 0.177976 = $28.54
-[2026-12-02 11:46:18 UTC]   COMPRA IBB: votes +2 tags ['trend_cont'] @ $219.51 qty 0.121522 = $26.68
-[2026-12-02 11:46:18 UTC]   COMPRA INDA: votes +2 tags ['trend_cont'] @ $52.97 qty 0.470689 = $24.93
-[2026-12-02 11:46:18 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-02 11:46:18 UTC] Total portfolio value: $500.30 (cash $356.65, invertido $143.66)
-[2026-12-02 11:46:18 UTC]   Esta semana (desde 2026-11-30): $-0.00 (-0.00%)
-[2026-12-02 11:46:18 UTC]   >>> Semana NEGATIVA
-[2026-12-02 11:46:18 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-02 11:46:18 UTC]   v38 monthly size: 1.00x
-[2026-12-02 11:46:18 UTC] Ciclo completado
+[2026-12-02 12:40:52 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-02 12:40:54 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-02 12:40:54 UTC]   5 posiciones = max 5. No se compra.
+[2026-12-02 12:40:54 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-02 12:40:54 UTC] Total portfolio value: $500.30 (cash $356.65, invertido $143.66)
+[2026-12-02 12:40:54 UTC]   Esta semana (desde 2026-11-30): $-0.00 (-0.00%)
+[2026-12-02 12:40:54 UTC]   >>> Semana NEGATIVA
+[2026-12-02 12:40:54 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-02 12:40:54 UTC]   v38 monthly size: 1.00x
+[2026-12-02 12:40:54 UTC] Ciclo completado
