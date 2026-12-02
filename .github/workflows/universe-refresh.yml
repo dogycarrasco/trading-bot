@@ -32,6 +32,13 @@ jobs:
       - name: Install deps
         run: pip install --quiet requests pyyaml pandas yfinance
 
+      # Los XML de la SEC nunca cambian: con cache, solo se bajan los nuevos.
+      - uses: actions/cache@v4
+        with:
+          path: trading_bot/data/external/sec_cache
+          key: sec-cache-${{ github.run_id }}
+          restore-keys: sec-cache-
+
       - name: Descubrir ETFs
         continue-on-error: true
         run: |

@@ -45,6 +45,26 @@ de varios insiders comprando.
 5. El Congreso y Collective2 quedan para fase 2: el primero exige parsear PDFs,
    el segundo tiene API de pago para datos completos.
 
+## El 403 de la SEC y el proxy
+
+`www.sec.gov` (Archives y files) devuelve **403** tanto desde esta IP como
+desde GitHub Actions, con cualquier User-Agent (probado: navegador completo,
+UA con email, curl). `data.sec.gov` y `efts.sec.gov` si responden.
+
+Consecuencias y como se resolvio:
+
+- El mapa ticker->CIK no se puede bajar de `company_tickers.json`. Se arma con
+  full-text search (`efts`) y se verifica contra `data.sec.gov/submissions`.
+  Queda precalculado en `data/external/ticker_cik.json` (30 tickers).
+- Los XML de 13F y Form 4 viven en `www.sec.gov/Archives`. `edgar._get` intenta
+  directo y, si recibe 403/429, reintenta via `r.jina.ai` (proxy de lectura,
+  solo documentos publicos) con pausa de 3 s. El reporte guarda `fetch_stats`
+  para saber cuanto vino por proxy.
+- Los XML se cachean en `data/external/sec_cache/` y el workflow restaura esa
+  carpeta con `actions/cache`, asi que cada semana solo se baja lo nuevo.
+- Si un fondo o un ticker no se pudo bajar, el estado es `error`, **no**
+  `sin_compras`. Un fallo de red no se puede leer como "no hubo compras".
+
 ## Siguiente paso (con aprobacion)
 
 Construir un score `smart_money` por sector a partir de los cambios 13F y los

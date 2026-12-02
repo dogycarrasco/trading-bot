@@ -91,16 +91,21 @@ def last_two_13f(cik):
 
 
 def _holdings_for(cik, filing):
+    intentos = fallos = 0
     for name in edgar.filing_files(cik, filing["accession"]):
         low = name.lower()
         if not low.endswith(".xml") or low.startswith("xsl") or low == "primary_doc.xml":
             continue
+        intentos += 1
         try:
             holdings = edgar.parse_13f(edgar.filing_document(cik, filing["accession"], name))
         except Exception:
+            fallos += 1
             continue
         if holdings:
             return holdings
+    if intentos and fallos == intentos:
+        raise RuntimeError(f"no se pudo bajar el infotable 13F de {filing['accession']}")
     return []
 
 
@@ -208,6 +213,7 @@ def run(tickers=None, days=30, enrich=True, write=True):
         "funds": funds,
         "conviction": top,
         "insiders": insiders,
+        "fetch_stats": dict(edgar.STATS),
         "nota": ("13F muestra posiciones de fondos, no de 'traders de IBKR'. "
                  "Ninguna senal de este reporte esta backtesteada ni entra al bot."),
     }

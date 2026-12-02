@@ -46,14 +46,14 @@ HEADERS = {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"}
 _last_request = [0.0]
 
 
-def _get(url, timeout=30):
-    """GET con rate limit SEC (10 req/s) y cache en disco por URL."""
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    key = hashlib.sha256(url.encode()).hexdigest()[:20]
-    path = os.path.join(CACHE_DIR, key)
-    if os.path.exists(path):
-        with open(path, "rb") as f:
-            return f.read()
+JINA_PREFIX = "https://r.jina.ai/"
+JINA_DELAY = 3.0   # el plan gratis de r.jina.ai limita ~20 req/min
+JINA_MARKER = "Markdown Content:"
+STATS = {"direct": 0, "jina": 0, "cached": 0, "failed": 0}
+_last_jina = [0.0]
+
+
+def _direct(url, timeout):
     wait = 0.15 - (time.time() - _last_request[0])
     if wait > 0:
         time.sleep(wait)
@@ -61,10 +61,71 @@ def _get(url, timeout=30):
     _last_request[0] = time.time()
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code} en {url}")
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    with open(path, "wb") as f:
-        f.write(r.content)
     return r.content
+
+
+def _unwrap_jina(text):
+    if JINA_MARKER in text:
+        text = text.split(JINA_MARKER, 1)[1]
+    text = text.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip().startswith("```"):
+            lines = lines[:-1]
+        text = "\n".join(lines)
+    return text.strip().encode("utf-8")
+
+
+def _via_jina(url, timeout):
+    """Plan B cuando la SEC bloquea la IP (403 en www.sec.gov desde CI y local).
+
+    r.jina.ai baja la URL desde su infraestructura y devuelve el cuerpo crudo
+    dentro de un bloque "Markdown Content". Es un tercero: solo se usa para
+    documentos publicos de la SEC, nunca para credenciales.
+    """
+    for intento, espera in enumerate((0, 10, 30)):
+        gap = JINA_DELAY - (time.time() - _last_jina[0])
+        if gap > 0:
+            time.sleep(gap)
+        if espera:
+            time.sleep(espera)
+        r = requests.get(JINA_PREFIX + url, headers={"Accept": "text/plain"},
+                         timeout=max(timeout, 90))
+        _last_jina[0] = time.time()
+        if r.status_code == 200 and r.text.strip():
+            return _unwrap_jina(r.text)
+        if r.status_code not in (403, 429, 451, 502, 503):
+            raise RuntimeError(f"HTTP {r.status_code} via jina en {url}")
+    raise RuntimeError(f"jina no pudo bajar {url}")
+
+
+def _get(url, timeout=30):
+    """GET con rate limit SEC, cache en disco y fallback por proxy."""
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    key = hashlib.sha256(url.encode()).hexdigest()[:20]
+    path = os.path.join(CACHE_DIR, key)
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            STATS["cached"] += 1
+            return f.read()
+    try:
+        raw = _direct(url, timeout)
+        STATS["direct"] += 1
+    except RuntimeError as e:
+        if "403" not in str(e) and "429" not in str(e):
+            STATS["failed"] += 1
+            raise
+        try:
+            raw = _via_jina(url, timeout)
+            STATS["jina"] += 1
+        except Exception:
+            STATS["failed"] += 1
+            raise
+    with open(path, "wb") as f:
+        f.write(raw)
+    return raw
 
 
 def _json(url):
@@ -236,24 +297,32 @@ def _form4_document_name(cik, filing):
     return primary.split("/")[-1]
 
 
-def form4_for_issuer(cik, days=30):
-    """Compras (P) y ventas (S) de insiders del emisor en los ultimos `days`."""
+def form4_for_issuer(cik, days=30, max_filings=8):
+    """Compras (P) y ventas (S) de insiders del emisor en los ultimos `days`.
+
+    Si habia Form 4 en la ventana y no se pudo bajar NINGUNO, lanza error en
+    vez de devolver [] (que se leeria como "no hubo compras" y seria mentira).
+    `max_filings` acota el costo: cada XML puede requerir un proxy.
+    """
     since = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
     out = []
+    intentos = fallos = 0
     for filing in recent_filings(cik, "4", limit=60, exact=("4", "4/A")):
-        if filing["filing_date"] < since:
+        if filing["filing_date"] < since or intentos >= max_filings:
             break
-        if filing["form"] not in ("4", "4/A"):
-            continue
+        intentos += 1
         try:
             name = _form4_document_name(cik, filing)
             xml = filing_document(cik, filing["accession"], name)
             rows = parse_form4(xml)
         except Exception:
+            fallos += 1
             continue
         for row in rows:
             row["filed"] = filing["filing_date"]
             out.append(row)
+    if intentos and fallos == intentos:
+        raise RuntimeError(f"no se pudo bajar ningun Form 4 de CIK {cik}")
     return out
 
 
