@@ -42,11 +42,9 @@ def main():
     print("\n=== Diagnostico bars SPY ===")
     import requests as _rq
     variants = [
-        ("original(sin adj)", {"timeframe": "1Day", "limit": 500, "feed": "iex", "sort": "asc"}),
-        ("sin feed", {"timeframe": "1Day", "limit": 500, "sort": "asc"}),
-        ("adj=raw", {"timeframe": "1Day", "limit": 500, "feed": "iex", "adjustment": "raw", "sort": "asc"}),
-        ("adj=all", {"timeframe": "1Day", "limit": 500, "feed": "iex", "adjustment": "all", "sort": "asc"}),
-        ("limit=100 adj=all", {"timeframe": "1Day", "limit": 100, "feed": "iex", "adjustment": "all", "sort": "asc"}),
+        ("minimal limit=5", {"timeframe": "1Day", "limit": 5}),
+        ("con fechas iex", {"timeframe": "1Day", "start": "2026-11-01", "end": "2026-12-02", "feed": "iex"}),
+        ("con fechas sip", {"timeframe": "1Day", "start": "2026-11-01", "end": "2026-12-02", "feed": "sip"}),
     ]
     for label, p in variants:
         try:
