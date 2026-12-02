@@ -169,6 +169,20 @@
       },
       "week_pnl": 0.0,
       "week_pct": 0.0
+    },
+    {
+      "date": "2026-12-02T10:51:48.352397",
+      "total_value": 500.3041856301633,
+      "cash": 467.33,
+      "positions_count": 1,
+      "positions": {
+        "XLY": {
+          "value": 32.97418563016331,
+          "pnl_pct": 0.9310854917762734
+        }
+      },
+      "week_pnl": 0.0,
+      "week_pct": 0.0
     }
   ],
   "cooldowns": [],
@@ -188,7 +202,7 @@
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.0,
   "prev_vol_scaling": 1.0,
-  "last_update": "2026-12-02T09:51:53.492697",
+  "last_update": "2026-12-02T10:51:48.352397",
   "current_week_pnl": 0.0,
   "current_week_pct": 0.0
 }
