@@ -26,6 +26,7 @@ recover_fix456.py
 trading_bot/data/hist/
 trading_bot/data/research/
 trading_bot/data/external/*.csv
+trading_bot/data/external/sec_cache/
 trading_bot/results/*.jsonl
 live_run.log
 

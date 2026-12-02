@@ -149,7 +149,7 @@ def conviction(funds):
 
 
 def insider_scan(tickers, days=30):
-    tmap = edgar.ticker_map()
+    tmap = edgar.ticker_map(tickers)
     out = []
     for ticker in tickers:
         cik = tmap.get(ticker.upper())
@@ -196,7 +196,11 @@ def run(tickers=None, days=30, enrich=True, write=True):
                 t["ticker"] = mapping.get(t["cusip"])
         except Exception:
             pass
-    insiders = insider_scan(tickers or default_tickers, days=days)
+    try:
+        insiders = insider_scan(tickers or default_tickers, days=days)
+    except Exception as e:
+        # Un fallo en Form 4 no debe tirar el 13F que ya se calculo.
+        insiders = [{"symbol": "*", "status": f"error: {e}"}]
     report = {
         "as_of": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources": ["SEC EDGAR 13F-HR", "SEC EDGAR Form 4", "OpenFIGI (CUSIP->ticker)"],
