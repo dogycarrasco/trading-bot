@@ -4,9 +4,9 @@
     "XLY": {
       "qty": 0.2715936466152514,
       "entry_price": 120.29000091552734,
-      "current_price": 121.36000061035156,
+      "current_price": 121.315,
       "peak_price": 121.41000366210938,
-      "value": 32.96060511899452,
+      "value": 32.94838323912923,
       "tags": [
         "trend_cont"
       ],
@@ -30,9 +30,9 @@
     "CIBR": {
       "qty": 0.3014050235500159,
       "entry_price": 101.30999755859375,
-      "current_price": 102.22000122070312,
+      "current_price": 102.13,
       "peak_price": 102.22000122070312,
-      "value": 30.80962187520868,
+      "value": 30.782495055163125,
       "tags": [
         "trend_cont"
       ],
@@ -57,9 +57,9 @@
     "XBI": {
       "qty": 0.17797557266166333,
       "entry_price": 160.36000061035156,
-      "current_price": 164.2899932861328,
+      "current_price": 164.225,
       "peak_price": 164.2899932861328,
-      "value": 29.239605637680313,
+      "value": 29.22803842036166,
       "tags": [
         "trend_cont"
       ],
@@ -84,9 +84,9 @@
     "IBB": {
       "qty": 0.1215222512033687,
       "entry_price": 219.50999450683594,
-      "current_price": 226.33999633789062,
+      "current_price": 226.31,
       "peak_price": 226.33999633789062,
-      "value": 27.505345892342696,
+      "value": 27.50170066983437,
       "tags": [
         "trend_cont"
       ],
@@ -111,9 +111,9 @@
     "INDA": {
       "qty": 0.470688707492269,
       "entry_price": 52.970001220703125,
-      "current_price": 52.79999923706055,
+      "current_price": 52.79,
       "peak_price": 52.970001220703125,
-      "value": 24.85236339648482,
+      "value": 24.84765686851688,
       "tags": [
         "trend_cont"
       ],
@@ -429,6 +429,36 @@
       },
       "week_pnl": 0.0,
       "week_pct": 0.0
+    },
+    {
+      "date": "2026-12-03T11:38:17.635312",
+      "total_value": 501.95503900780676,
+      "cash": 356.6467647548015,
+      "positions_count": 5,
+      "positions": {
+        "XLY": {
+          "value": 32.94838323912923,
+          "pnl_pct": 0.8521066395140053
+        },
+        "CIBR": {
+          "value": 30.782495055163125,
+          "pnl_pct": 0.8093993299447044
+        },
+        "XBI": {
+          "value": 29.22803842036166,
+          "pnl_pct": 2.410201655610966
+        },
+        "IBB": {
+          "value": 27.50170066983437,
+          "pnl_pct": 3.097811335853451
+        },
+        "INDA": {
+          "value": 24.84765686851688,
+          "pnl_pct": -0.33981728630350094
+        }
+      },
+      "week_pnl": -0.05926766770579661,
+      "week_pct": -0.01180597184535781
     }
   ],
   "cooldowns": [],
@@ -438,17 +468,17 @@
     {
       "week": "2026-11-30",
       "start_value": 500.0,
-      "current_value": 502.01430667551256,
-      "current_pnl": 0.0,
-      "current_pct": 0.0
+      "current_value": 501.95503900780676,
+      "current_pnl": -0.05926766770579661,
+      "current_pct": -0.01180597184535781
     }
   ],
-  "total_value": 502.01430667551256,
+  "total_value": 501.95503900780676,
   "dividends_collected": 0.0,
   "monthly_size_mult": 1.0,
   "vol_scaling": 1.0,
   "prev_vol_scaling": 1.0,
-  "last_update": "2026-12-03T02:56:42.844553",
-  "current_week_pnl": 0.0,
-  "current_week_pct": 0.0
+  "last_update": "2026-12-03T11:38:17.635312",
+  "current_week_pnl": -0.05926766770579661,
+  "current_week_pct": -0.01180597184535781
 }
