@@ -300,7 +300,7 @@ table tr:hover { background: rgba(88, 166, 255, 0.05); }
 </div>
 
 <div class="refresh-info">
-  Actualizado cada 2 horas automáticamente. Último update: <code id="last-update">cargando...</code><br>
+  Actualizado cada hora automáticamente (cron :05 y :35 UTC). Último update: <code id="last-update">cargando...</code><br>
   Próximo ciclo: <code id="next-run">cargando...</code>
 </div>
 
@@ -541,11 +541,17 @@ function renderDashboard(state) {
   // Último update: del estado del bot
   const lastUpdate = state.last_update || state.daily_snapshots?.slice(-1)[0]?.date;
   document.getElementById("last-update").textContent = formatDate(lastUpdate);
-  // Próximo ciclo: calcular en UTC (cron corre a horas pares UTC), mostrar en local
+  // Próximo ciclo: el cron corre cada hora en :05 y :35 UTC; mostrar en hora local
   const now = new Date();
-  const twoHours = 2 * 60 * 60 * 1000;
-  const currentPeriod = Math.floor(now.getTime() / twoHours) * twoHours;
-  const nextUTC = new Date(currentPeriod + twoHours);
+  const candidates = [];
+  for (const h of [0, 1]) {
+    for (const m of [5, 35]) {
+      candidates.push(new Date(Date.UTC(
+        now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+        now.getUTCHours() + h, m, 0, 0)));
+    }
+  }
+  const nextUTC = candidates.find(d => d > now) || candidates[candidates.length - 1];
   document.getElementById("next-run").textContent = nextUTC.toLocaleString("es-EC", {dateStyle: "short", timeStyle: "short"});
   // Alerta si el último update es >3h atrás
   if (lastUpdate) {
