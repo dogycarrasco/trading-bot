@@ -541,17 +541,26 @@ function renderDashboard(state) {
   // Último update: del estado del bot
   const lastUpdate = state.last_update || state.daily_snapshots?.slice(-1)[0]?.date;
   document.getElementById("last-update").textContent = formatDate(lastUpdate);
-  // Próximo ciclo: el cron corre cada hora en :05 y :35 UTC; mostrar en hora local
+  // Próximo ciclo: cron cada hora en :05 y :35 UTC. El gate de 50 min salta
+  // el ciclo si el estado se actualizó hace menos, así que mostramos el
+  // primer slot que realmente va a correr.
   const now = new Date();
   const candidates = [];
-  for (const h of [0, 1]) {
+  for (const h of [0, 1, 2]) {
     for (const m of [5, 35]) {
       candidates.push(new Date(Date.UTC(
         now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
         now.getUTCHours() + h, m, 0, 0)));
     }
   }
-  const nextUTC = candidates.find(d => d > now) || candidates[candidates.length - 1];
+  let lastTs = null;
+  if (lastUpdate) {
+    const fixed = (lastUpdate.endsWith("Z") || lastUpdate.includes("+")) ? lastUpdate : lastUpdate + "Z";
+    lastTs = new Date(fixed);
+  }
+  const gateMs = 50 * 60 * 1000;
+  const nextUTC = candidates.find(d => d > now && (!lastTs || isNaN(lastTs) || (d - lastTs) > gateMs))
+    || candidates[candidates.length - 1];
   document.getElementById("next-run").textContent = nextUTC.toLocaleString("es-EC", {dateStyle: "short", timeStyle: "short"});
   // Alerta si el último update es >3h atrás
   if (lastUpdate) {
