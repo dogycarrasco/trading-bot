@@ -207,13 +207,18 @@ jobs:
           python -m bot.main --once 2>&1 | tee ../live_run.log
 
       - name: Fallback state
-        if: always() && steps.gate.outputs.run != 'false'
+        if: always()
         run: |
           mkdir -p trading_bot/results
           if [ ! -f trading_bot/results/live_state_v8.json ]; then
             echo "{\"cash\":500.0,\"positions\":{},\"history\":[]}" > trading_bot/results/live_state_v8.json
           fi
-          cp live_run.log trading_bot/results/live_log_v8.txt 2>/dev/null || echo "Sin log" > trading_bot/results/live_log_v8.txt
+          # Ciclo saltado por el gate: no hay live_run.log, conservar el ultimo bueno.
+          if [ -f live_run.log ]; then
+            cp live_run.log trading_bot/results/live_log_v8.txt
+          elif [ ! -f trading_bot/results/live_log_v8.txt ]; then
+            echo "Sin log" > trading_bot/results/live_log_v8.txt
+          fi
 
       - name: Prepare site
         if: always()
