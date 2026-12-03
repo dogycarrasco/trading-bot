@@ -1,11 +1,17 @@
 name: Trading Bot v35
 on:
   schedule:
-    # GitHub corre los cron "best effort" y descarta corridas bajo carga; el
-    # minuto 0 es el mas congestionado. Cada hora en minuto 19 y el paso Gate
-    # evita ciclos repetidos: asi un hueco se rellena en la hora siguiente.
+    # GitHub corre los cron "best effort" y descarta corridas bajo carga.
+    # Dos cron por hora (min 19 y min 49) para que, si uno se salta, el otro
+    # cubra el hueco. El Gate (50 min) evita ciclos repetidos: si el de :19
+    # corrio bien, el de :49 se salta; si el de :19 fallo o GitHub lo dejo de
+    # lado, el de :49 corre igual. Backup externo: cron-job.org dispara
+    # workflow_dispatch cada hora en :49 para cubrir cuando GitHub falla.
     - cron: '19 * * * *'
+    - cron: '49 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [run-bot]
 permissions:
   contents: write
   pages: write
