@@ -260,6 +260,19 @@ class TradingBotV15:
         except Exception:
             return df
 
+    def _data_as_of(self):
+        """Fecha del ultimo dato de mercado usado (barra diaria de SPY)."""
+        try:
+            df = load_tv_data("SPY", "")
+            if df is not None and not df.empty:
+                idx = df.index
+                if getattr(idx, "tz", None) is not None:
+                    idx = idx.tz_convert(None)
+                return pd.Timestamp(idx[-1]).date().isoformat()
+        except Exception as e:
+            self.log(f"  WARN data_as_of: {type(e).__name__}: {e}")
+        return None
+
     def _cooldown_active(self, symbol):
         cd = self.state.get("cooldowns", {})
         until_iso = cd.get(symbol) if isinstance(cd, dict) else None
@@ -918,12 +931,22 @@ class TradingBotV15:
         self.state["prev_vol_scaling"] = self.prev_vol_scaling
         self.log(f"  v38 monthly size: {self.monthly_size_mult:.2f}x")
         self.state["last_update"] = today.isoformat()
+        self.state["last_success"] = today.isoformat()
+        self.state["last_trigger"] = os.environ.get("GITHUB_EVENT_NAME", "manual")
+        self.state["data_as_of"] = self._data_as_of()
+        self.state["cycle_status"] = "ok"
+        self.state.pop("last_error", None)
         self.state["current_week_pnl"] = week_pnl
         self.state["current_week_pct"] = week_pct
         self._save_state()
 
     # ---------- ciclo principal ----------
     def run_cycle(self):
+        # Heartbeat: si el ciclo muere, queda 'running' y el siguiente
+        # disparo (GitHub o respaldo) lo reintenta sin esperar otra hora.
+        self.state["last_attempt"] = self._today().isoformat()
+        self.state["cycle_status"] = "running"
+        self._save_state()
         self.log("=" * 60)
         self.log("Ciclo bot v35 ADAPTIVE")
         self.log("=" * 60)
@@ -982,7 +1005,13 @@ if __name__ == "__main__":
     bot = TradingBotV15()
     bot.connect_brokers()
     if "--once" in sys.argv:
-        bot.run_cycle()
+        try:
+            bot.run_cycle()
+        except Exception as e:
+            bot.state["cycle_status"] = "error"
+            bot.state["last_error"] = f"{type(e).__name__}: {e}"
+            bot._save_state()
+            raise
     elif "--scan" in sys.argv:
         bot.update_positions_prices()
         bot.scan_opportunities()
