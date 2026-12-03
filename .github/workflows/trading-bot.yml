@@ -2,7 +2,7 @@ name: Trading Bot v35
 on:
   schedule:
     # GitHub corre los cron "best effort" y descarta corridas bajo carga.
-    # Dos cron por hora (min 19 y min 49) para que, si uno se salta, el otro
+    # Cron reactivado 2026-12-03. Dos cron por hora (min 19 y min 49) para que, si uno se salta, el otro
     # cubra el hueco. El Gate (50 min) evita ciclos repetidos: si el de :19
     # corrio bien, el de :49 se salta; si el de :19 fallo o GitHub lo dejo de
     # lado, el de :49 corre igual. Backup externo: cron-job.org dispara
