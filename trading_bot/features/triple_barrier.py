@@ -69,13 +69,26 @@ def compute_barriers(entry_price, atr_value, pt_factor=5.0, sl_factor=5.0,
 
 def evaluate_trade_outcome(df, entry_date, entry_price, barriers,
                            max_hold_days=None):
-    if df is None or df.empty or entry_date not in df.index:
+    if df is None or df.empty:
         return None
     if max_hold_days is None:
         max_hold_days = barriers.get("max_hold", 63)
     tp = barriers["tp_price"]
     sl = barriers["sl_price"]
-    entry_idx = df.index.get_loc(entry_date)
+    # El estado guarda entry_date naive y con hora; los datos vienen
+    # tz-aware (Alpaca) y a medianoche. Comparamos por dia, no por timestamp.
+    idx = df.index
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_convert(None)
+    idx = idx.normalize()
+    entry_day = pd.Timestamp(entry_date)
+    if entry_day.tzinfo is not None:
+        entry_day = entry_day.tz_convert(None)
+    entry_day = entry_day.normalize()
+    matches = np.where(idx == entry_day)[0]
+    if len(matches) == 0:
+        return None
+    entry_idx = int(matches[0])
     future = df.iloc[entry_idx + 1: entry_idx + 1 + max_hold_days]
     if future.empty:
         return {"outcome": 0, "exit_date": entry_date, "exit_price": entry_price, "pnl_pct": 0.0, "hold_days": 0}
@@ -100,7 +113,13 @@ def evaluate_trade_outcome(df, entry_date, entry_price, barriers,
         exit_date = future.index[-1]
         exit_price = float(future["close"].iloc[-1])
     pnl_pct = (exit_price / entry_price - 1) if entry_price > 0 else 0
-    hold_days = (pd.Timestamp(exit_date) - pd.Timestamp(entry_date)).days
+    exit_ts = pd.Timestamp(exit_date)
+    entry_ts = pd.Timestamp(entry_date)
+    if exit_ts.tzinfo is not None:
+        exit_ts = exit_ts.tz_convert(None)
+    if entry_ts.tzinfo is not None:
+        entry_ts = entry_ts.tz_convert(None)
+    hold_days = (exit_ts - entry_ts).days
     return {"outcome": outcome, "exit_date": exit_date, "exit_price": exit_price, "pnl_pct": pnl_pct, "hold_days": hold_days}
 
 
