@@ -239,6 +239,27 @@ class TradingBotV15:
     def _today(self):
         return datetime.now(timezone.utc).replace(tzinfo=None)
 
+    @staticmethod
+    def _align_ts(df, ts):
+        """Alinea un timestamp con la zona horaria del indice de df.
+
+        Alpaca devuelve indices tz-aware (UTC) y los CSV naive. Sin alinear,
+        df.loc[:ts] lanza TypeError y el ciclo completo muere.
+        """
+        idx = df.index
+        t = pd.Timestamp(ts)
+        tz = getattr(idx, "tz", None)
+        if tz is not None:
+            return t.tz_localize("UTC").tz_convert(tz) if t.tzinfo is None else t.tz_convert(tz)
+        return t.tz_localize(None) if t.tzinfo is not None else t
+
+    def _asof(self, df, ts):
+        """df hasta ts con zona horaria alineada; devuelve df si falla."""
+        try:
+            return df.loc[:self._align_ts(df, ts)]
+        except Exception:
+            return df
+
     def _cooldown_active(self, symbol):
         cd = self.state.get("cooldowns", {})
         until_iso = cd.get(symbol) if isinstance(cd, dict) else None
@@ -348,7 +369,7 @@ class TradingBotV15:
                 prev_high = pos.get("prev_high", px)
                 wr2 = -50  # neutral: no forzar salida por W%R sin datos
             else:
-                sub_w = df_w.loc[:today_ts] if today_ts in df_w.index else df_w
+                sub_w = self._asof(df_w, today_ts)
                 if len(sub_w) < 2:
                     continue
                 prev_high = pos.get("prev_high", float(sub_w["high"].iloc[-2]))
@@ -390,8 +411,9 @@ class TradingBotV15:
             if not barriers:
                 continue
 
+            ts_aligned = self._align_ts(df, today_ts)
             outcome = evaluate_trade_outcome(
-                df.loc[:today_ts], entry_date, pos["entry_price"], barriers,
+                df.loc[:ts_aligned], entry_date, pos["entry_price"], barriers,
                 max_hold_days=self.MAX_HOLD_DAYS,
             )
             if outcome is None:
@@ -420,7 +442,7 @@ class TradingBotV15:
                 if vix_current >= 25:
                     # Alta volatilidad: trailing = 2×ATR% (más protector)
                     try:
-                        atr_val = atr_at_date(df, today_ts)
+                        atr_val = atr_at_date(df, ts_aligned)
                         atr_pct = (atr_val / price_today) if atr_val and price_today > 0 else 0.03
                         trail_drop = -max(0.04, min(0.15, atr_pct * 2))
                     except Exception:
