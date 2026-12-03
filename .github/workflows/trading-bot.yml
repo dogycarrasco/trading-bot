@@ -185,6 +185,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
+          set -o pipefail
           cd trading_bot
           python -m bot.main --once 2>&1 | tee ../live_run.log
 
