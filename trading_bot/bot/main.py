@@ -304,8 +304,11 @@ class TradingBotV15:
         positions = self.state.get("positions", {})
         if not positions:
             return
+        # Mapeo symbol -> exchange para leer el cache correcto
+        exch_map = {sym: exch for sym, exch, _ in self.universe}
         for sym, pos in positions.items():
-            df = load_tv_data(sym, "")
+            exch = exch_map.get(sym, "")
+            df = load_tv_data(sym, exch)
             if df.empty:
                 # FIX: sin datos -> mantener ultimo precio conocido, no saltar
                 pos["current_price"] = pos.get("current_price", pos.get("entry_price", 0))
