@@ -300,8 +300,10 @@ table tr:hover { background: rgba(88, 166, 255, 0.05); }
 </div>
 
 <div class="refresh-info">
-  Actualizado cada hora automáticamente (cron :05 y :35 UTC). Último update: <code id="last-update">cargando...</code><br>
-  Próximo ciclo: <code id="next-run">cargando...</code>
+  Actualización automática cada hora · GitHub Actions con respaldo externo.<br>
+  Última actualización: <code id="last-update">cargando...</code> · <span id="freshness">cargando...</span><br>
+  Precios de mercado hasta: <code id="data-as-of">cargando...</code><br>
+  Próximo ciclo: <code id="next-run">cargando...</code> · Último disparo: <code id="last-trigger">cargando...</code>
 </div>
 
 <script>
@@ -348,6 +350,18 @@ function formatDate(iso) {
   } catch {
     return iso;
   }
+}
+
+function ensureUtc(iso) {
+  if (!iso) return iso;
+  return (iso.endsWith("Z") || iso.includes("+")) ? iso : iso + "Z";
+}
+
+function formatDay(iso) {
+  if (!iso) return "n/d";
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${+m[3]}/${+m[2]}/${m[1].slice(2)}`;
+  return iso;
 }
 
 function renderDashboard(state) {
@@ -537,14 +551,34 @@ function renderDashboard(state) {
     renderEquityChart(snapshots);
   }
 
-  // Last update
-  // Último update: del estado del bot
-  const lastUpdate = state.last_update || state.daily_snapshots?.slice(-1)[0]?.date;
+  const now = new Date();
+  // Última actualización = último ciclo COMPLETADO (no el intento en curso)
+  const lastUpdate = state.last_success || state.last_update || state.daily_snapshots?.slice(-1)[0]?.date;
   document.getElementById("last-update").textContent = formatDate(lastUpdate);
+  // Estado del sistema: un solo ciclo automático, con respaldo si GitHub falla
+  const ageMs = lastUpdate ? (now.getTime() - new Date(ensureUtc(lastUpdate)).getTime()) : Infinity;
+  const cycle = state.cycle_status || "ok";
+  let statusTxt, statusColor;
+  if (cycle === "error") {
+    statusTxt = "último ciclo falló"; statusColor = "#f85149";
+  } else if (cycle === "running" && ageMs > 15 * 60 * 1000) {
+    statusTxt = "ciclo anterior sin terminar"; statusColor = "#d29922";
+  } else if (ageMs > 75 * 60 * 1000) {
+    statusTxt = "datos retrasados"; statusColor = "#f85149";
+  } else {
+    statusTxt = "datos al día"; statusColor = "#3fb950";
+  }
+  const freshEl = document.getElementById("freshness");
+  freshEl.textContent = statusTxt;
+  freshEl.style.color = statusColor;
+  // Fecha del dato de mercado, no la hora en que corrió el ciclo
+  document.getElementById("data-as-of").textContent = formatDay(state.data_as_of);
+  const trig = state.last_trigger || "";
+  document.getElementById("last-trigger").textContent =
+    trig === "schedule" ? "GitHub cron" : (trig ? "respaldo externo" : "n/d");
   // Próximo ciclo: cron cada hora en :05 y :35 UTC. El gate de 50 min salta
   // el ciclo si el estado se actualizó hace menos, así que mostramos el
   // primer slot que realmente va a correr.
-  const now = new Date();
   const candidates = [];
   for (const h of [0, 1, 2]) {
     for (const m of [5, 35]) {
@@ -555,21 +589,12 @@ function renderDashboard(state) {
   }
   let lastTs = null;
   if (lastUpdate) {
-    const fixed = (lastUpdate.endsWith("Z") || lastUpdate.includes("+")) ? lastUpdate : lastUpdate + "Z";
-    lastTs = new Date(fixed);
+    lastTs = new Date(ensureUtc(lastUpdate));
   }
   const gateMs = 50 * 60 * 1000;
   const nextUTC = candidates.find(d => d > now && (!lastTs || isNaN(lastTs) || (d - lastTs) > gateMs))
     || candidates[candidates.length - 1];
   document.getElementById("next-run").textContent = nextUTC.toLocaleString("es-EC", {dateStyle: "short", timeStyle: "short"});
-  // Alerta si el último update es >3h atrás
-  if (lastUpdate) {
-    const ageMs = now.getTime() - new Date(lastUpdate).getTime();
-    if (ageMs > 3 * 60 * 60 * 1000) {
-      document.getElementById("last-update").style.color = "#ef4444";
-      document.getElementById("last-update").textContent += " (posible retraso)";
-    }
-  }
 }
 
 function renderEquityChart(snapshots) {
