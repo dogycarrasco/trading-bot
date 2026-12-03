@@ -7,9 +7,7 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
-    paths:
-      - 'trading_bot/results/live_state_v8.json'
-      - 'trading_bot/results/live_log_v8.txt'
+  workflow_dispatch:
 
 permissions:
   contents: read
