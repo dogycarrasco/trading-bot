@@ -12,6 +12,11 @@ on:
     - cron: '5 * * * *'
     - cron: '35 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Forzar un ciclo (ignorar el gate)"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [run-bot]
 permissions:
@@ -35,6 +40,8 @@ jobs:
       # de cierre diario y dos corridas seguidas no cambian decisiones.
       - name: Gate (evitar ciclos repetidos)
         id: gate
+        env:
+          FORCE_RUN: ${{ inputs.force }}
         run: |
           python3 -c "
           import json, os
@@ -43,13 +50,23 @@ jobs:
           p = 'trading_bot/results/live_state_v8.json'
           try:
               d = json.load(open(p))
-              t = datetime.fromisoformat(str(d.get('last_update', '')).replace('Z', '+00:00'))
+              status = str(d.get('cycle_status') or '')
+              raw = str(d.get('last_success') or d.get('last_update') or '')
+              t = datetime.fromisoformat(raw.replace('Z', '+00:00'))
               if t.tzinfo is None:
                   t = t.replace(tzinfo=timezone.utc)
               delta = (datetime.now(timezone.utc) - t).total_seconds()
-              run = delta > 3000 or delta < -600
+              # Un solo sistema: correr si el intento previo quedo a medias o
+              # fallo, si el ultimo exito tiene mas de 50 min, o si el estado
+              # aun no registra last_success (migracion).
+              run = (status in ('running', 'error') or not d.get('last_success')
+                     or delta > 3000 or delta < -600)
+              print('gate: status=%s age=%.0fs' % (status or 'ok', delta))
           except Exception as e:
               print('gate: sin estado legible (%s), se corre igual' % e)
+          if str(os.environ.get('FORCE_RUN', '')).lower() == 'true':
+              run = True
+              print('gate: forzado')
           print('gate: %s' % ('RUN' if run else 'SKIP'))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('run=%s\n' % ('true' if run else 'false'))
