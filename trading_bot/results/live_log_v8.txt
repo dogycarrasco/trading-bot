@@ -1,42 +1,42 @@
-[2026-12-04 19:39:02 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-04 19:39:02 UTC] Capital inicial: $356.65
-[2026-12-04 19:39:02 UTC] Posiciones actuales: 5
-[2026-12-04 19:39:02 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-04 19:39:02 UTC] Compra si >= 2 capas votan +1
-[2026-12-04 19:39:02 UTC] ============================================================
-[2026-12-04 19:39:02 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-04 19:39:02 UTC] ============================================================
-[2026-12-04 19:39:02 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-04 20:38:15 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-04 20:38:15 UTC] Capital inicial: $356.65
+[2026-12-04 20:38:15 UTC] Posiciones actuales: 5
+[2026-12-04 20:38:15 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-04 20:38:15 UTC] Compra si >= 2 capas votan +1
+[2026-12-04 20:38:15 UTC] ============================================================
+[2026-12-04 20:38:15 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-04 20:38:15 UTC] ============================================================
+[2026-12-04 20:38:15 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
 Alpaca XLY: 500 bars OK
-[2026-12-04 19:39:02 UTC]   XLY: $120.07 x 0.271594 = $32.61 (P&L $-0.06, -0.18%)
+[2026-12-04 20:38:15 UTC]   XLY: $119.91 x 0.271594 = $32.57 (P&L $-0.10, -0.32%)
 Alpaca CIBR: 500 bars OK
-[2026-12-04 19:39:02 UTC]   CIBR: $110.84 x 0.301405 = $33.41 (P&L $+2.87, +9.41%)
+[2026-12-04 20:38:16 UTC]   CIBR: $111.50 x 0.301405 = $33.61 (P&L $+3.07, +10.06%)
 Alpaca XBI: 500 bars OK
-[2026-12-04 19:39:03 UTC]   XBI: $164.84 x 0.177976 = $29.34 (P&L $+0.80, +2.79%)
+[2026-12-04 20:38:16 UTC]   XBI: $164.98 x 0.177976 = $29.36 (P&L $+0.82, +2.88%)
 Alpaca IBB: 500 bars OK
-[2026-12-04 19:39:03 UTC]   IBB: $228.16 x 0.121522 = $27.73 (P&L $+1.05, +3.94%)
+[2026-12-04 20:38:16 UTC]   IBB: $228.71 x 0.121522 = $27.79 (P&L $+1.12, +4.19%)
 Alpaca INDA: 500 bars OK
-[2026-12-04 19:39:03 UTC]   INDA: $52.66 x 0.470689 = $24.79 (P&L $-0.14, -0.58%)
-[2026-12-04 19:39:03 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-04 20:38:16 UTC]   INDA: $52.66 x 0.470689 = $24.79 (P&L $-0.15, -0.59%)
+[2026-12-04 20:38:16 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
 Alpaca XLY: 500 bars OK
 Alpaca CIBR: 500 bars OK
 Alpaca XBI: 500 bars OK
 Alpaca IBB: 500 bars OK
 Alpaca INDA: 500 bars OK
-[2026-12-04 19:39:05 UTC] Paso 3/5: Circuit breaker check
+[2026-12-04 20:38:17 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
-[2026-12-04 19:39:05 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-04 19:39:07 UTC] finBERT: 0 headlines RSS cargados
-[2026-12-04 19:39:07 UTC]   5 posiciones = max 5. No se compra.
-[2026-12-04 19:39:07 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-04 19:39:07 UTC] Total portfolio value: $504.52 (cash $356.65, invertido $147.87)
-[2026-12-04 19:39:07 UTC]   Esta semana (desde 2026-11-30): $-0.81 (-0.16%)
-[2026-12-04 19:39:07 UTC]   >>> Semana NEGATIVA
-[2026-12-04 19:39:07 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-04 19:39:07 UTC]   vol target: vol=1.4% scale=2.37x
-[2026-12-04 19:39:07 UTC]   v38 monthly size: 1.00x
+[2026-12-04 20:38:17 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-04 20:38:19 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-04 20:38:19 UTC]   5 posiciones = max 5. No se compra.
+[2026-12-04 20:38:19 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-04 20:38:19 UTC] Total portfolio value: $504.76 (cash $356.65, invertido $148.12)
+[2026-12-04 20:38:19 UTC]   Esta semana (desde 2026-11-30): $-0.57 (-0.11%)
+[2026-12-04 20:38:19 UTC]   >>> Semana NEGATIVA
+[2026-12-04 20:38:19 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-04 20:38:19 UTC]   vol target: vol=1.4% scale=2.44x
+[2026-12-04 20:38:19 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-[2026-12-04 19:39:07 UTC] Ciclo completado
+[2026-12-04 20:38:20 UTC] Ciclo completado
