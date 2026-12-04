@@ -35,6 +35,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       # Si el ciclo anterior fue hace menos de 50 min, no repetir: la senal es
       # de cierre diario y dos corridas seguidas no cambian decisiones.
@@ -207,7 +209,7 @@ jobs:
           python -m bot.main --once 2>&1 | tee ../live_run.log
 
       - name: Fallback state
-        if: always()
+        if: always() && steps.gate.outputs.run != 'false'
         run: |
           mkdir -p trading_bot/results
           if [ ! -f trading_bot/results/live_state_v8.json ]; then
@@ -254,21 +256,33 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Commit state
-        if: always()
+        if: always() && steps.gate.outputs.run != 'false'
         run: |
           git config user.name "Trading Bot"
           git config user.email "bot@users.noreply.github.com"
-          echo "=== STATE FILE CHECK ==="
-          ls -la trading_bot/results/live_state_v8.json
-          md5sum trading_bot/results/live_state_v8.json
-          git show HEAD:trading_bot/results/live_state_v8.json 2>/dev/null | md5sum || echo "NOT IN HEAD"
-          echo "=== BOT LOG TAIL ==="
-          tail -5 live_run.log 2>/dev/null || echo "no live_run.log"
-          echo "=== END CHECK ==="
-          git stash || true
-          git pull --rebase origin main || echo "pull fail (continuo)"
-          git stash pop || true
+          # Nunca commitear un estado corrupto (marcadores de conflicto, HTML, JSON roto).
+          if ! python3 -c "import json; json.load(open('trading_bot/results/live_state_v8.json'))"; then
+            echo "ESTADO INVALIDO: no se commitea; se conserva el de origin/main"
+            git reset -q -- trading_bot/results/live_state_v8.json || true
+            git checkout -- trading_bot/results/live_state_v8.json || true
+          fi
           git add -f trading_bot/results/live_state_v8.json trading_bot/results/live_log_v8.txt
+          git add -f trading_bot/results/live_state_v8.json.bak 2>/dev/null || true
           git add -f trading_bot/results/trade_memory.json 2>/dev/null || true
-          git commit -m "Estado bot: $(date -u '+%Y-%m-%d %H:%M')" || echo "nada"
-          git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} HEAD:main || echo "push fail"
+          if git diff --cached --quiet; then
+            echo "nada que commitear"
+            exit 0
+          fi
+          git commit -m "Estado bot: $(date -u '+%Y-%m-%d %H:%M')"
+          # Sin stash: commit primero, push y si falla rebase de nuestro commit.
+          for i in 1 2 3 4 5; do
+            if git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} HEAD:main; then
+              echo "push ok"
+              exit 0
+            fi
+            echo "push fallo, sincronizando (intento $i)"
+            git pull --rebase origin main || git rebase --abort || true
+            sleep 3
+          done
+          echo "push fallo tras reintentos"
+          exit 1
