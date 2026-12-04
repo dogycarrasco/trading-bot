@@ -1,138 +1,42 @@
-[2026-12-04 10:37:26 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-04 10:37:26 UTC] Capital inicial: $500.00
-[2026-12-04 10:37:26 UTC] Posiciones actuales: 0
-[2026-12-04 10:37:26 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-04 10:37:26 UTC] Compra si >= 2 capas votan +1
-[2026-12-04 10:37:26 UTC] ============================================================
-[2026-12-04 10:37:26 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-04 10:37:26 UTC] ============================================================
-[2026-12-04 10:37:26 UTC] Paso 1/5: Actualizar precios de posiciones
-[2026-12-04 10:37:26 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
-[2026-12-04 10:37:26 UTC] Paso 3/5: Circuit breaker check
-
-Cargando features macro...
+[2026-12-04 04:07:51 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-04 04:07:51 UTC] Capital inicial: $356.65
+[2026-12-04 04:07:51 UTC] Posiciones actuales: 5
+[2026-12-04 04:07:51 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-04 04:07:51 UTC] Compra si >= 2 capas votan +1
+[2026-12-04 04:07:51 UTC] ============================================================
+[2026-12-04 04:07:51 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-04 04:07:51 UTC] ============================================================
+[2026-12-04 04:07:51 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
-Alpaca SPY: 500 bars OK
-[2026-12-04 10:37:26 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-04 10:37:28 UTC] finBERT: 0 headlines RSS cargados
-Alpaca SPY: 500 bars OK
+Alpaca XLY: 500 bars OK
+[2026-12-04 04:07:52 UTC]   XLY: $120.74 x 0.271594 = $32.79 (P&L $+0.12, +0.37%)
+Alpaca CIBR: 500 bars OK
+[2026-12-04 04:07:52 UTC]   CIBR: $110.74 x 0.301405 = $33.38 (P&L $+2.84, +9.31%)
+Alpaca XBI: 500 bars OK
+[2026-12-04 04:07:52 UTC]   XBI: $164.63 x 0.177976 = $29.30 (P&L $+0.76, +2.66%)
+Alpaca IBB: 500 bars OK
+[2026-12-04 04:07:53 UTC]   IBB: $226.85 x 0.121522 = $27.57 (P&L $+0.89, +3.34%)
+Alpaca INDA: 500 bars OK
+[2026-12-04 04:07:53 UTC]   INDA: $52.48 x 0.470689 = $24.70 (P&L $-0.23, -0.93%)
+[2026-12-04 04:07:53 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+Alpaca XLY: 500 bars OK
+Alpaca CIBR: 500 bars OK
+Alpaca XBI: 500 bars OK
+Alpaca IBB: 500 bars OK
+Alpaca INDA: 500 bars OK
+[2026-12-04 04:07:55 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
+[2026-12-04 04:07:55 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-04 04:07:57 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-04 04:07:57 UTC]   5 posiciones = max 5. No se compra.
+[2026-12-04 04:07:57 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-04 04:07:57 UTC] Total portfolio value: $504.39 (cash $356.65, invertido $147.74)
+[2026-12-04 04:07:57 UTC]   Esta semana (desde 2026-11-30): $-0.39 (-0.08%)
+[2026-12-04 04:07:57 UTC]   >>> Semana NEGATIVA
+[2026-12-04 04:07:57 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-04 04:07:57 UTC]   vol target: vol=1.4% scale=1.38x
+[2026-12-04 04:07:57 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-Alpaca XLK: 500 bars OK
-Alpaca XLF: 500 bars OK
-[2026-12-04 10:37:28 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
-Alpaca assets: 14460 activos devueltos para 1 pedidos
-Alpaca SPY: 500 bars OK
-[2026-12-04 10:37:28 UTC]     SPY: HOLD votes={} setup_score=0
-Alpaca QQQ: 500 bars OK
-[2026-12-04 10:37:28 UTC]     QQQ: HOLD votes={} setup_score=0
-Alpaca XLK: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLK: HOLD votes={} setup_score=0
-Alpaca XLF: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLF: HOLD votes={} setup_score=0
-Alpaca XLE: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLE: HOLD votes={} setup_score=0
-Alpaca XLV: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLV: HOLD votes={} setup_score=0
-Alpaca XLY: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLY: HOLD votes={} setup_score=0
-Alpaca XLP: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLP: HOLD votes={} setup_score=0
-Alpaca XLI: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLI: HOLD votes={} setup_score=0
-Alpaca XLU: 500 bars OK
-[2026-12-04 10:37:28 UTC]     XLU: HOLD votes={} setup_score=0
-Alpaca GLD: 500 bars OK
-[2026-12-04 10:37:28 UTC]     GLD: HOLD votes={} setup_score=0
-Alpaca USO: 500 bars OK
-[2026-12-04 10:37:28 UTC]     USO: HOLD votes={} setup_score=0
-Alpaca SMH: 500 bars OK
-[2026-12-04 10:37:29 UTC]     SMH: HOLD votes={} setup_score=0
-Alpaca AIQ: 500 bars OK
-[2026-12-04 10:37:29 UTC]     AIQ: HOLD votes={} setup_score=0
-Alpaca IGV: 500 bars OK
-[2026-12-04 10:37:29 UTC]     IGV: HOLD votes={} setup_score=0
-Alpaca CIBR: 500 bars OK
-[2026-12-04 10:37:29 UTC]     CIBR: HOLD votes={} setup_score=0
-Alpaca ARKK: 500 bars OK
-[2026-12-04 10:37:29 UTC]     ARKK: HOLD votes={} setup_score=0
-Alpaca XLC: 500 bars OK
-[2026-12-04 10:37:29 UTC]     XLC: HOLD votes={} setup_score=0
-Alpaca XBI: 500 bars OK
-[2026-12-04 10:37:29 UTC]     XBI: HOLD votes={} setup_score=0
-Alpaca IBB: 500 bars OK
-[2026-12-04 10:37:29 UTC]     IBB: HOLD votes={} setup_score=0
-Alpaca IHI: 500 bars OK
-[2026-12-04 10:37:29 UTC]     IHI: HOLD votes={} setup_score=0
-Alpaca ARKG: 500 bars OK
-[2026-12-04 10:37:29 UTC]     ARKG: HOLD votes={} setup_score=0
-Alpaca XOP: 500 bars OK
-[2026-12-04 10:37:29 UTC]     XOP: HOLD votes={} setup_score=0
-Alpaca OIH: 500 bars OK
-[2026-12-04 10:37:29 UTC]     OIH: HOLD votes={} setup_score=0
-Alpaca URA: 500 bars OK
-[2026-12-04 10:37:29 UTC]     URA: HOLD votes={} setup_score=0
-Alpaca NLR: 500 bars OK
-[2026-12-04 10:37:29 UTC]     NLR: HOLD votes={} setup_score=0
-Alpaca COPX: 500 bars OK
-[2026-12-04 10:37:29 UTC]     COPX: HOLD votes={} setup_score=0
-Alpaca REMX: 500 bars OK
-[2026-12-04 10:37:29 UTC]     REMX: HOLD votes={} setup_score=0
-Alpaca GDX: 500 bars OK
-[2026-12-04 10:37:29 UTC]     GDX: HOLD votes={} setup_score=0
-Alpaca GDXJ: 500 bars OK
-[2026-12-04 10:37:29 UTC]     GDXJ: HOLD votes={} setup_score=0
-Alpaca SLV: 500 bars OK
-[2026-12-04 10:37:29 UTC]     SLV: HOLD votes={} setup_score=0
-Alpaca TAN: 500 bars OK
-[2026-12-04 10:37:29 UTC]     TAN: HOLD votes={} setup_score=0
-Alpaca ICLN: 500 bars OK
-[2026-12-04 10:37:29 UTC]     ICLN: HOLD votes={} setup_score=0
-Alpaca ITA: 500 bars OK
-[2026-12-04 10:37:29 UTC]     ITA: HOLD votes={} setup_score=0
-Alpaca XAR: 500 bars OK
-[2026-12-04 10:37:29 UTC]     XAR: HOLD votes={} setup_score=0
-Alpaca PAVE: 500 bars OK
-[2026-12-04 10:37:29 UTC]     PAVE: HOLD votes={} setup_score=0
-Alpaca JETS: 500 bars OK
-[2026-12-04 10:37:29 UTC]     JETS: HOLD votes={} setup_score=0
-Alpaca EEM: 500 bars OK
-[2026-12-04 10:37:29 UTC]     EEM: HOLD votes={} setup_score=0
-Alpaca INDA: 500 bars OK
-[2026-12-04 10:37:29 UTC]     INDA: HOLD votes={} setup_score=0
-Alpaca FXI: 500 bars OK
-[2026-12-04 10:37:29 UTC]     FXI: HOLD votes={} setup_score=0
-Alpaca EWZ: 500 bars OK
-[2026-12-04 10:37:30 UTC]     EWZ: HOLD votes={} setup_score=0
-Alpaca KWEB: 500 bars OK
-[2026-12-04 10:37:30 UTC]     KWEB: HOLD votes={} setup_score=0
-Alpaca TLT: 500 bars OK
-[2026-12-04 10:37:30 UTC]     TLT: HOLD votes={} setup_score=0
-Alpaca LQD: 500 bars OK
-[2026-12-04 10:37:30 UTC]     LQD: HOLD votes={} setup_score=0
-Alpaca HYG: 500 bars OK
-[2026-12-04 10:37:30 UTC]     HYG: HOLD votes={} setup_score=0
-Alpaca IYR: 500 bars OK
-[2026-12-04 10:37:30 UTC]     IYR: HOLD votes={} setup_score=0
-Alpaca VNQ: 500 bars OK
-[2026-12-04 10:37:30 UTC]     VNQ: HOLD votes={} setup_score=0
-Alpaca XRT: 500 bars OK
-[2026-12-04 10:37:30 UTC]     XRT: HOLD votes={} setup_score=0
-Alpaca XHB: 500 bars OK
-[2026-12-04 10:37:30 UTC]     XHB: HOLD votes={} setup_score=0
-Alpaca IBIT: 500 bars OK
-[2026-12-04 10:37:30 UTC]     IBIT: HOLD votes={} setup_score=0
-Alpaca FBTC: 500 bars OK
-[2026-12-04 10:37:30 UTC]     FBTC: HOLD votes={} setup_score=0
-[2026-12-04 10:37:30 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 51, observacion 0)
-[2026-12-04 10:37:30 UTC]   Sin oportunidades BUY
-[2026-12-04 10:37:30 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-04 10:37:30 UTC] Total portfolio value: $500.00 (cash $500.00, invertido $0.00)
-[2026-12-04 10:37:30 UTC]   Esta semana (desde 2026-11-30): +$0.00 (+0.00%)
-[2026-12-04 10:37:30 UTC]   >>> Semana POSITIVA
-[2026-12-04 10:37:30 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-04 10:37:30 UTC]   v38 monthly size: 1.00x
-Alpaca SPY: 500 bars OK
-[2026-12-04 10:37:30 UTC] Ciclo completado
+[2026-12-04 04:07:57 UTC] Ciclo completado
