@@ -1,20 +1,20 @@
-[2026-12-04 08:37:41 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-04 08:37:41 UTC] Capital inicial: $500.00
-[2026-12-04 08:37:41 UTC] Posiciones actuales: 0
-[2026-12-04 08:37:41 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-04 08:37:41 UTC] Compra si >= 2 capas votan +1
-[2026-12-04 08:37:41 UTC] ============================================================
-[2026-12-04 08:37:41 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-04 08:37:41 UTC] ============================================================
-[2026-12-04 08:37:41 UTC] Paso 1/5: Actualizar precios de posiciones
-[2026-12-04 08:37:41 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
-[2026-12-04 08:37:41 UTC] Paso 3/5: Circuit breaker check
+[2026-12-04 09:37:42 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-04 09:37:42 UTC] Capital inicial: $500.00
+[2026-12-04 09:37:42 UTC] Posiciones actuales: 0
+[2026-12-04 09:37:42 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-04 09:37:42 UTC] Compra si >= 2 capas votan +1
+[2026-12-04 09:37:42 UTC] ============================================================
+[2026-12-04 09:37:42 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-04 09:37:42 UTC] ============================================================
+[2026-12-04 09:37:42 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-04 09:37:42 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-04 09:37:42 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca keys OK: paper $100,000
 Alpaca SPY: 500 bars OK
-[2026-12-04 08:37:41 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-04 08:37:43 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-04 09:37:42 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-04 09:37:44 UTC] finBERT: 0 headlines RSS cargados
 Alpaca SPY: 500 bars OK
 
 Cargando features macro...
@@ -22,117 +22,117 @@ Alpaca SPY: 500 bars OK
 Alpaca SPY: 500 bars OK
 Alpaca XLK: 500 bars OK
 Alpaca XLF: 500 bars OK
-[2026-12-04 08:37:44 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
+[2026-12-04 09:37:44 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
 Alpaca assets: 14460 activos devueltos para 1 pedidos
 Alpaca SPY: 500 bars OK
-[2026-12-04 08:37:44 UTC]     SPY: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     SPY: HOLD votes={} setup_score=0
 Alpaca QQQ: 500 bars OK
-[2026-12-04 08:37:44 UTC]     QQQ: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     QQQ: HOLD votes={} setup_score=0
 Alpaca XLK: 500 bars OK
-[2026-12-04 08:37:44 UTC]     XLK: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLK: HOLD votes={} setup_score=0
 Alpaca XLF: 500 bars OK
-[2026-12-04 08:37:44 UTC]     XLF: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLF: HOLD votes={} setup_score=0
 Alpaca XLE: 500 bars OK
-[2026-12-04 08:37:44 UTC]     XLE: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLE: HOLD votes={} setup_score=0
 Alpaca XLV: 500 bars OK
-[2026-12-04 08:37:44 UTC]     XLV: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLV: HOLD votes={} setup_score=0
 Alpaca XLY: 500 bars OK
-[2026-12-04 08:37:45 UTC]     XLY: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLY: HOLD votes={} setup_score=0
 Alpaca XLP: 500 bars OK
-[2026-12-04 08:37:45 UTC]     XLP: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLP: HOLD votes={} setup_score=0
 Alpaca XLI: 500 bars OK
-[2026-12-04 08:37:45 UTC]     XLI: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLI: HOLD votes={} setup_score=0
 Alpaca XLU: 500 bars OK
-[2026-12-04 08:37:45 UTC]     XLU: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     XLU: HOLD votes={} setup_score=0
 Alpaca GLD: 500 bars OK
-[2026-12-04 08:37:45 UTC]     GLD: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     GLD: HOLD votes={} setup_score=0
 Alpaca USO: 500 bars OK
-[2026-12-04 08:37:45 UTC]     USO: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     USO: HOLD votes={} setup_score=0
 Alpaca SMH: 500 bars OK
-[2026-12-04 08:37:45 UTC]     SMH: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     SMH: HOLD votes={} setup_score=0
 Alpaca AIQ: 500 bars OK
-[2026-12-04 08:37:45 UTC]     AIQ: HOLD votes={} setup_score=0
+[2026-12-04 09:37:45 UTC]     AIQ: HOLD votes={} setup_score=0
 Alpaca IGV: 500 bars OK
-[2026-12-04 08:37:45 UTC]     IGV: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     IGV: HOLD votes={} setup_score=0
 Alpaca CIBR: 500 bars OK
-[2026-12-04 08:37:46 UTC]     CIBR: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     CIBR: HOLD votes={} setup_score=0
 Alpaca ARKK: 500 bars OK
-[2026-12-04 08:37:46 UTC]     ARKK: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     ARKK: HOLD votes={} setup_score=0
 Alpaca XLC: 500 bars OK
-[2026-12-04 08:37:46 UTC]     XLC: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     XLC: HOLD votes={} setup_score=0
 Alpaca XBI: 500 bars OK
-[2026-12-04 08:37:46 UTC]     XBI: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     XBI: HOLD votes={} setup_score=0
 Alpaca IBB: 500 bars OK
-[2026-12-04 08:37:46 UTC]     IBB: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     IBB: HOLD votes={} setup_score=0
 Alpaca IHI: 500 bars OK
-[2026-12-04 08:37:46 UTC]     IHI: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     IHI: HOLD votes={} setup_score=0
 Alpaca ARKG: 500 bars OK
-[2026-12-04 08:37:46 UTC]     ARKG: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     ARKG: HOLD votes={} setup_score=0
 Alpaca XOP: 500 bars OK
-[2026-12-04 08:37:46 UTC]     XOP: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     XOP: HOLD votes={} setup_score=0
 Alpaca OIH: 500 bars OK
-[2026-12-04 08:37:46 UTC]     OIH: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     OIH: HOLD votes={} setup_score=0
 Alpaca URA: 500 bars OK
-[2026-12-04 08:37:46 UTC]     URA: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     URA: HOLD votes={} setup_score=0
 Alpaca NLR: 500 bars OK
-[2026-12-04 08:37:47 UTC]     NLR: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     NLR: HOLD votes={} setup_score=0
 Alpaca COPX: 500 bars OK
-[2026-12-04 08:37:47 UTC]     COPX: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     COPX: HOLD votes={} setup_score=0
 Alpaca REMX: 500 bars OK
-[2026-12-04 08:37:47 UTC]     REMX: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     REMX: HOLD votes={} setup_score=0
 Alpaca GDX: 500 bars OK
-[2026-12-04 08:37:47 UTC]     GDX: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     GDX: HOLD votes={} setup_score=0
 Alpaca GDXJ: 500 bars OK
-[2026-12-04 08:37:47 UTC]     GDXJ: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     GDXJ: HOLD votes={} setup_score=0
 Alpaca SLV: 500 bars OK
-[2026-12-04 08:37:47 UTC]     SLV: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     SLV: HOLD votes={} setup_score=0
 Alpaca TAN: 500 bars OK
-[2026-12-04 08:37:47 UTC]     TAN: HOLD votes={} setup_score=0
+[2026-12-04 09:37:46 UTC]     TAN: HOLD votes={} setup_score=0
 Alpaca ICLN: 500 bars OK
-[2026-12-04 08:37:47 UTC]     ICLN: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     ICLN: HOLD votes={} setup_score=0
 Alpaca ITA: 500 bars OK
-[2026-12-04 08:37:47 UTC]     ITA: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     ITA: HOLD votes={} setup_score=0
 Alpaca XAR: 500 bars OK
-[2026-12-04 08:37:47 UTC]     XAR: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     XAR: HOLD votes={} setup_score=0
 Alpaca PAVE: 500 bars OK
-[2026-12-04 08:37:47 UTC]     PAVE: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     PAVE: HOLD votes={} setup_score=0
 Alpaca JETS: 500 bars OK
-[2026-12-04 08:37:48 UTC]     JETS: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     JETS: HOLD votes={} setup_score=0
 Alpaca EEM: 500 bars OK
-[2026-12-04 08:37:48 UTC]     EEM: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     EEM: HOLD votes={} setup_score=0
 Alpaca INDA: 500 bars OK
-[2026-12-04 08:37:48 UTC]     INDA: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     INDA: HOLD votes={} setup_score=0
 Alpaca FXI: 500 bars OK
-[2026-12-04 08:37:48 UTC]     FXI: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     FXI: HOLD votes={} setup_score=0
 Alpaca EWZ: 500 bars OK
-[2026-12-04 08:37:48 UTC]     EWZ: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     EWZ: HOLD votes={} setup_score=0
 Alpaca KWEB: 500 bars OK
-[2026-12-04 08:37:48 UTC]     KWEB: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     KWEB: HOLD votes={} setup_score=0
 Alpaca TLT: 500 bars OK
-[2026-12-04 08:37:48 UTC]     TLT: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     TLT: HOLD votes={} setup_score=0
 Alpaca LQD: 500 bars OK
-[2026-12-04 08:37:48 UTC]     LQD: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     LQD: HOLD votes={} setup_score=0
 Alpaca HYG: 500 bars OK
-[2026-12-04 08:37:48 UTC]     HYG: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     HYG: HOLD votes={} setup_score=0
 Alpaca IYR: 500 bars OK
-[2026-12-04 08:37:48 UTC]     IYR: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     IYR: HOLD votes={} setup_score=0
 Alpaca VNQ: 500 bars OK
-[2026-12-04 08:37:49 UTC]     VNQ: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     VNQ: HOLD votes={} setup_score=0
 Alpaca XRT: 500 bars OK
-[2026-12-04 08:37:49 UTC]     XRT: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     XRT: HOLD votes={} setup_score=0
 Alpaca XHB: 500 bars OK
-[2026-12-04 08:37:49 UTC]     XHB: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     XHB: HOLD votes={} setup_score=0
 Alpaca IBIT: 500 bars OK
-[2026-12-04 08:37:49 UTC]     IBIT: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]     IBIT: HOLD votes={} setup_score=0
 Alpaca FBTC: 500 bars OK
-[2026-12-04 08:37:49 UTC]     FBTC: HOLD votes={} setup_score=0
-[2026-12-04 08:37:49 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 51, observacion 0)
-[2026-12-04 08:37:49 UTC]   Sin oportunidades BUY
-[2026-12-04 08:37:49 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-04 08:37:49 UTC] Total portfolio value: $500.00 (cash $500.00, invertido $0.00)
-[2026-12-04 08:37:49 UTC]   Esta semana (desde 2026-11-30): +$0.00 (+0.00%)
-[2026-12-04 08:37:49 UTC]   >>> Semana POSITIVA
-[2026-12-04 08:37:49 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-04 08:37:49 UTC]   v38 monthly size: 1.00x
+[2026-12-04 09:37:47 UTC]     FBTC: HOLD votes={} setup_score=0
+[2026-12-04 09:37:47 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 51, observacion 0)
+[2026-12-04 09:37:47 UTC]   Sin oportunidades BUY
+[2026-12-04 09:37:47 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-04 09:37:47 UTC] Total portfolio value: $500.00 (cash $500.00, invertido $0.00)
+[2026-12-04 09:37:47 UTC]   Esta semana (desde 2026-11-30): +$0.00 (+0.00%)
+[2026-12-04 09:37:47 UTC]   >>> Semana POSITIVA
+[2026-12-04 09:37:47 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-04 09:37:47 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-[2026-12-04 08:37:49 UTC] Ciclo completado
+[2026-12-04 09:37:48 UTC] Ciclo completado
