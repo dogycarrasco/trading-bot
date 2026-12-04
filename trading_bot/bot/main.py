@@ -215,7 +215,18 @@ class TradingBotV15:
                 with open(self.state_path) as f:
                     return json.load(f)
             except Exception as e:
-                self.log(f"  WARN state ilegible en {self.state_path}: {type(e).__name__}: {e} -> arrancando con estado por defecto")
+                # Nunca arrancar de cero por un JSON corrupto: eso borra el
+                # historial. Intentar el backup y, si no hay, fallar en rojo.
+                bak = self.state_path + ".bak"
+                if os.path.exists(bak):
+                    try:
+                        with open(bak) as f:
+                            st = json.load(f)
+                        self.log(f"  WARN state corrupto ({type(e).__name__}: {e}); restaurado desde {bak}")
+                        return st
+                    except Exception as e2:
+                        self.log(f"  ERROR backup tambien corrupto: {type(e2).__name__}: {e2}")
+                raise RuntimeError(f"state corrupto y sin backup valido ({self.state_path}): {e}")
         return {"version": "v38_predictive",
                 "positions": {}, "cash": 500.0,
                 "history": [], "daily_snapshots": [],
@@ -224,8 +235,20 @@ class TradingBotV15:
                 "weekly_stats": []}
 
     def _save_state(self):
-        with open(self.state_path, "w") as f:
+        # Backup del ultimo estado valido antes de sobrescribir.
+        bak = self.state_path + ".bak"
+        if os.path.exists(self.state_path):
+            try:
+                with open(self.state_path) as f:
+                    json.load(f)
+                with open(self.state_path) as src, open(bak, "w") as dst:
+                    dst.write(src.read())
+            except Exception:
+                pass
+        tmp = self.state_path + ".tmp"
+        with open(tmp, "w") as f:
             json.dump(self.state, f, indent=2, default=str)
+        os.replace(tmp, self.state_path)
 
     # ---------- conexion ----------
     def connect_brokers(self):
