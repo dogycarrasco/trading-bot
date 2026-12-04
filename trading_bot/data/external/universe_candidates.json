@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-02T12:05:23+00:00",
+  "as_of": "2026-12-02T11:31:54+00:00",
   "source": "nasdaqtrader.com SymDir (ETF=Y) + yfinance 1y",
   "filters": {
-    "min_adv20_musd": 20.0,
+    "min_adv20_musd": 50.0,
     "min_bars": 120,
     "min_price": 5,
     "exclude": "leveraged/inverse/ETN",
@@ -67,24 +67,8 @@
     "XRPUSD",
     "XRT"
   ],
-  "count": 39,
+  "count": 5,
   "candidates": [
-    {
-      "symbol": "IEMG",
-      "name": "iShares Core MSCI Emerging Markets ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 73.59,
-      "adv20_musd": 1198.9
-    },
-    {
-      "symbol": "VWO",
-      "name": "Vanguard FTSE Emerging Markets ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 55.45,
-      "adv20_musd": 720.3
-    },
     {
       "symbol": "BITO",
       "name": "ProShares Bitcoin ETF",
@@ -102,108 +86,12 @@
       "adv20_musd": 280.1
     },
     {
-      "symbol": "XME",
-      "name": "State Street SPDR S&P Metals & Mining ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 90.84,
-      "adv20_musd": 154.2
-    },
-    {
       "symbol": "ASHR",
       "name": "Xtrackers Harvest CSI 300 China A-Shares ETF",
       "exchange": "P",
       "bars": 251,
       "price": 30.85,
       "adv20_musd": 152.2
-    },
-    {
-      "symbol": "SCHE",
-      "name": "Schwab Emerging Markets Equity ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 34.12,
-      "adv20_musd": 148.7
-    },
-    {
-      "symbol": "SPEM",
-      "name": "State Street SPDR Portfolio Emerging Markets ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 48.28,
-      "adv20_musd": 138.7
-    },
-    {
-      "symbol": "SHLD",
-      "name": "Global X Defense Tech ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 60.91,
-      "adv20_musd": 136.6
-    },
-    {
-      "symbol": "GBTC",
-      "name": "Grayscale Bitcoin Trust (BTC)",
-      "exchange": "P",
-      "bars": 251,
-      "price": 46.57,
-      "adv20_musd": 110.2
-    },
-    {
-      "symbol": "DFAE",
-      "name": "Dimensional Emerging Core Equity Market ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 35.58,
-      "adv20_musd": 89.0
-    },
-    {
-      "symbol": "FNDE",
-      "name": "Schwab Fundamental Emerging Markets Equity ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 39.27,
-      "adv20_musd": 81.8
-    },
-    {
-      "symbol": "SBIT",
-      "name": "ProShares UltraShort Bitcoin ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 54.6,
-      "adv20_musd": 79.3
-    },
-    {
-      "symbol": "DFEM",
-      "name": "Dimensional Emerging Markets Core Equity 2 ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 35.87,
-      "adv20_musd": 70.4
-    },
-    {
-      "symbol": "CQQQ",
-      "name": "Invesco China Technology ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 37.76,
-      "adv20_musd": 69.0
-    },
-    {
-      "symbol": "XSD",
-      "name": "State Street SPDR S&P Semiconductor ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 429.92,
-      "adv20_musd": 67.4
-    },
-    {
-      "symbol": "EEMV",
-      "name": "iShares MSCI Emerging Markets Min Vol Factor ETF",
-      "exchange": "Z",
-      "bars": 251,
-      "price": 70.96,
-      "adv20_musd": 64.5
     },
     {
       "symbol": "BITB",
@@ -214,172 +102,12 @@
       "adv20_musd": 64.1
     },
     {
-      "symbol": "BTC",
-      "name": "Grayscale Bitcoin Mini Trust (BTC)",
-      "exchange": "P",
-      "bars": 251,
-      "price": 26.72,
-      "adv20_musd": 60.5
-    },
-    {
       "symbol": "ARKB",
       "name": "ARK 21Shares Bitcoin ETF",
       "exchange": "Z",
       "bars": 251,
       "price": 20.03,
       "adv20_musd": 56.6
-    },
-    {
-      "symbol": "PICK",
-      "name": "iShares MSCI Global Select Metals & Mining Producers Fund",
-      "exchange": "Z",
-      "bars": 251,
-      "price": 50.71,
-      "adv20_musd": 54.5
-    },
-    {
-      "symbol": "FBCG",
-      "name": "Fidelity Blue Chip Growth ETF",
-      "exchange": "Z",
-      "bars": 251,
-      "price": 56.7,
-      "adv20_musd": 51.4
-    },
-    {
-      "symbol": "ARTY",
-      "name": "iShares Future AI & Tech ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 63.43,
-      "adv20_musd": 49.1
-    },
-    {
-      "symbol": "IVES",
-      "name": "Dan IVES Wedbush AI Revolution ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 35.27,
-      "adv20_musd": 45.2
-    },
-    {
-      "symbol": "PPA",
-      "name": "Invesco Aerospace & Defense ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 160.4,
-      "adv20_musd": 41.7
-    },
-    {
-      "symbol": "NASA",
-      "name": "Tema Space Innovators ETF",
-      "exchange": "P",
-      "bars": 170,
-      "price": 20.53,
-      "adv20_musd": 41.1
-    },
-    {
-      "symbol": "CHPY",
-      "name": "YieldMax Semiconductor Portfolio Option Income ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 50.49,
-      "adv20_musd": 40.7
-    },
-    {
-      "symbol": "AIS",
-      "name": "VistaShares Artificial Intelligence Supercycle ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 53.91,
-      "adv20_musd": 39.6
-    },
-    {
-      "symbol": "URNM",
-      "name": "Sprott Uranium Miners ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 38.08,
-      "adv20_musd": 38.7
-    },
-    {
-      "symbol": "MLPX",
-      "name": "Global X MLP & Energy Infrastructure ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 73.07,
-      "adv20_musd": 35.4
-    },
-    {
-      "symbol": "CHAT",
-      "name": "Roundhill Generative AI & Technology ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 71.24,
-      "adv20_musd": 35.2
-    },
-    {
-      "symbol": "EUV",
-      "name": "Corgi Lithography & Semiconductor Photonics ETF",
-      "exchange": "Z",
-      "bars": 145,
-      "price": 18.87,
-      "adv20_musd": 29.8
-    },
-    {
-      "symbol": "EPI",
-      "name": "WisdomTree India Earnings Fund",
-      "exchange": "P",
-      "bars": 251,
-      "price": 45.37,
-      "adv20_musd": 29.0
-    },
-    {
-      "symbol": "KSTR",
-      "name": "KraneShares China Technology & Semiconductor STAR 50 Index ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 19.71,
-      "adv20_musd": 24.6
-    },
-    {
-      "symbol": "MSBT",
-      "name": "Common Units of Beneficial Interest of Morgan Stanley Bitcoin Trust",
-      "exchange": "P",
-      "bars": 166,
-      "price": 17.29,
-      "adv20_musd": 22.7
-    },
-    {
-      "symbol": "FRDM",
-      "name": "Freedom 100 Emerging Markets ETF",
-      "exchange": "Z",
-      "bars": 251,
-      "price": 60.61,
-      "adv20_musd": 22.3
-    },
-    {
-      "symbol": "DFEV",
-      "name": "Dimensional Emerging Markets Value ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 38.42,
-      "adv20_musd": 21.9
-    },
-    {
-      "symbol": "FLIN",
-      "name": "Franklin FTSE India ETF",
-      "exchange": "P",
-      "bars": 251,
-      "price": 37.84,
-      "adv20_musd": 21.8
-    },
-    {
-      "symbol": "DEM",
-      "name": "WisdomTree Emerging Markets High Dividend Fund",
-      "exchange": "P",
-      "bars": 251,
-      "price": 52.31,
-      "adv20_musd": 21.5
     }
   ]
 }
