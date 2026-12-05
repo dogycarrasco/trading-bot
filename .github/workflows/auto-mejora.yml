@@ -27,6 +27,8 @@ jobs:
             trading_bot/data/external/
           key: bot-data-${{ github.run_id }}
           restore-keys: bot-data-
+      - name: Test gate (sin red)
+        run: cd trading_bot && python -m unittest discover -s tests -q
       - name: Download data (yfinance backoff)
         run: |
           cd trading_bot
@@ -66,27 +68,87 @@ jobs:
         run: cd trading_bot && python -m scripts.download_macro
       - name: Run walk-forward validation (live engine)
         run: cd trading_bot && python -m backtest.live_engine_backtest
+      - name: Parity backtest-live (reporte, no bloquea)
+        continue-on-error: true
+        run: cd trading_bot && python -m backtest.parity --json results/parity_report.json
+      - name: A/B capa de rebote 10y (default OFF)
+        continue-on-error: true
+        run: cd trading_bot && python -m backtest.ab_rebound --json results/rebound_ab.json
       - name: Validate OOS
         id: validate
         run: |
           cd trading_bot
-          python -c "
+          python -m backtest.gate --check results/optimized_config.json --github-output
+      - name: Promote validated config (never writes unless gate passed)
+        run: cd trading_bot && python -m backtest.promote
+
+      - name: Run evidence (status, params, gate, timestamp)
+        if: always()
+        run: |
+          cd trading_bot
+          python - <<'PY'
           import json, os
           path = 'results/optimized_config.json'
           if not os.path.exists(path):
-              print('skip: no output'); raise SystemExit(0)
-          cfg = json.load(open(path))
-          status = cfg.get('status')
-          print(f'status: {status}')
-          if status == 'improved':
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-                  f.write('improve=true\n')
-          else:
-              rep = cfg.get('report', {})
-              print(f\"mediana {rep.get('median_pct')}% peor {rep.get('worst_pct')}% dd {rep.get('worst_dd_pct')}%\")
-          "
-      - name: Promote validated config (never writes unless gate passed)
-        run: cd trading_bot && python -m backtest.promote
+              print('sin optimized_config.json')
+              raise SystemExit(0)
+          d = json.load(open(path))
+          rep = d.get('report') or {}
+          sel = d.get('selection') or {}
+          lines = [
+              '## Auto-mejora semanal',
+              '',
+              f"- status: **{d.get('status')}**",
+              f"- params: `{json.dumps(d.get('params'), sort_keys=True)}`",
+              f"- selection: {json.dumps(sel, sort_keys=True)}",
+              f"- OOS: mediana {rep.get('median_pct')}% | peor {rep.get('worst_pct')}% | ventanas {rep.get('n')}",
+              f"- data: {d.get('data_hash')} hasta {d.get('data_end')}",
+              f"- generated_at: {d.get('generated_at')}",
+              f"- run: {json.dumps(d.get('run') or {}, sort_keys=True)}",
+              f"- gate: {json.dumps(d.get('gate') or {}, sort_keys=True)}",
+          ]
+          text = '\n'.join(lines) + '\n'
+          print(text)
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a') as f:
+                  f.write(text)
+          PY
+
+      - name: Upload optimization evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimization-evidence-${{ github.run_id }}
+          path: |
+            trading_bot/results/optimized_config.json
+            trading_bot/results/live_config.json
+            trading_bot/results/parity_report.json
+            trading_bot/results/rebound_ab.json
+          if-no-files-found: warn
+
+      - name: Commit weekly evidence
+        if: always()
+        run: |
+          set -e
+          f=trading_bot/results/optimized_config.json
+          [ -f "$f" ] || { echo "sin evidencia"; exit 0; }
+          python -c "import json,os,sys; d=json.load(open('$f')); rid=(d.get('run') or {}).get('run_id'); sys.exit(0 if str(rid)==os.environ.get('GITHUB_RUN_ID') else 1)" || { echo "evidencia de otra corrida; no se commitea"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$f"
+          for extra in trading_bot/results/parity_report.json trading_bot/results/rebound_ab.json; do
+            [ -f "$extra" ] && git add "$extra" || true
+          done
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Auto-mejora: evidencia $(date -u +%Y-%m-%dT%H:%MZ) [run ${{ github.run_id }}]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase --autostash origin/main; then git rebase --abort || true; sleep 5; continue; fi
+            if git push origin HEAD:main; then echo "evidencia publicada"; exit 0; fi
+            sleep 10
+          done
+          echo "no se pudo publicar la evidencia"; exit 1
       - name: Weekly learning cycle (research + journal)
         continue-on-error: true
         run: cd trading_bot && python -m research.weekly_cycle --skip-validate

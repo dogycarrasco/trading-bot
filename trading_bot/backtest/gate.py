@@ -1,0 +1,100 @@
+"""Un solo gate para decidir si una configuracion pasa a produccion.
+
+Lo usan el optimizador (live_engine_backtest) y la promocion (promote), para
+que no existan dos definiciones distintas de "mejoro". Los umbrales viven
+solo aqui.
+
+Uso:
+    python -m backtest.gate --check results/optimized_config.json
+    python -m backtest.gate --check results/optimized_config.json --github-output
+"""
+import argparse
+import json
+import os
+
+MIN_WINDOWS = 4
+MIN_MEDIAN_PCT = 0.0
+MIN_WORST_PCT = -5.0
+
+
+def evaluate(report, bear_windows=None, data_hash=None, require_data_hash=False):
+    """Devuelve el estado y las razones. No escribe nada."""
+    report = report or {}
+    reasons = []
+    n = int(report.get("n") or 0)
+    # Preferir valores sin redondear para no convertir -5.004% en un pass.
+    median = report.get("_median_raw", report.get("median_pct"))
+    worst = report.get("_worst_raw", report.get("worst_pct"))
+
+    if n < MIN_WINDOWS:
+        reasons.append(f"ventanas {n} < {MIN_WINDOWS}")
+    if median is None or float(median) <= MIN_MEDIAN_PCT:
+        reasons.append(f"mediana {median}% <= {MIN_MEDIAN_PCT}%")
+    if worst is None or float(worst) < MIN_WORST_PCT:
+        reasons.append(f"peor ventana {worst}% < {MIN_WORST_PCT}%")
+    if require_data_hash and not data_hash:
+        reasons.append("sin data_hash")
+
+    report_ok = not reasons
+    if report_ok and not bear_windows:
+        reasons.append("sin ventana bajista OOS")
+        return {
+            "passed": False,
+            "status": "insufficient_regime",
+            "reasons": reasons,
+            "thresholds": _thresholds(),
+        }
+    return {
+        "passed": report_ok,
+        "status": "improved" if report_ok else "no_improvement",
+        "reasons": reasons,
+        "thresholds": _thresholds(),
+    }
+
+
+def _thresholds():
+    return {
+        "min_windows": MIN_WINDOWS,
+        "min_median_pct": MIN_MEDIAN_PCT,
+        "min_worst_pct": MIN_WORST_PCT,
+        "requires_bear_window": True,
+    }
+
+
+def check_file(path):
+    if not os.path.exists(path):
+        return None, "no existe el archivo"
+    with open(path, encoding="utf-8") as f:
+        cfg = json.load(f)
+    result = evaluate(
+        cfg.get("report"),
+        bear_windows=cfg.get("bear_windows"),
+        data_hash=cfg.get("data_hash"),
+        require_data_hash=True,
+    )
+    return cfg, result
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", default=os.path.join("results", "optimized_config.json"))
+    ap.add_argument("--github-output", action="store_true")
+    args = ap.parse_args()
+
+    cfg, result = check_file(args.check)
+    if cfg is None:
+        print(f"gate: skip ({result})")
+        if args.github_output:
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("improve=false\n")
+        return 0
+
+    print(json.dumps(result, indent=2))
+    if args.github_output:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("improve=%s\n" % ("true" if result["passed"] else "false"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

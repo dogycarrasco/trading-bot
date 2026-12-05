@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-12-05T15:16:05.144280",
+  "state": {
+    "data_as_of": "2026-12-04",
+    "positions": 5,
+    "history_buys": 5
+  },
+  "data": {
+    "universe_size": 51,
+    "cache_end": "2026-12-02",
+    "live_data_as_of": "2026-12-04",
+    "staleness_days": 2,
+    "fresh": false,
+    "note": "si cache_end < live_data_as_of, los valores del replay no son comparables"
+  },
+  "signals": {
+    "matched": 5,
+    "total": 5,
+    "rate": 1.0,
+    "rows": [
+      {
+        "symbol": "XLY",
+        "date": "2026-12-02 01:51:18.282541",
+        "live_total": 2,
+        "replay_votes": {
+          "regime": 0,
+          "sentiment": 0,
+          "trend": 1,
+          "setup": 1
+        },
+        "replay_total": 2,
+        "replay_buy": true,
+        "match": true
+      },
+      {
+        "symbol": "CIBR",
+        "date": "2026-12-02 11:46:18.869933",
+        "live_total": 2,
+        "replay_votes": {
+          "regime": 0,
+          "sentiment": 0,
+          "trend": 1,
+          "setup": 1
+        },
+        "replay_total": 2,
+        "replay_buy": true,
+        "match": true
+      },
+      {
+        "symbol": "XBI",
+        "date": "2026-12-02 11:46:18.902835",
+        "live_total": 2,
+        "replay_votes": {
+          "regime": 0,
+          "sentiment": 0,
+          "trend": 1,
+          "setup": 1
+        },
+        "replay_total": 2,
+        "replay_buy": true,
+        "match": true
+      },
+      {
+        "symbol": "IBB",
+        "date": "2026-12-02 11:46:18.926918",
+        "live_total": 2,
+        "replay_votes": {
+          "regime": 0,
+          "sentiment": 0,
+          "trend": 1,
+          "setup": 1
+        },
+        "replay_total": 2,
+        "replay_buy": true,
+        "match": true
+      },
+      {
+        "symbol": "INDA",
+        "date": "2026-12-02 11:46:18.954234",
+        "live_total": 2,
+        "replay_votes": {
+          "regime": 0,
+          "sentiment": 0,
+          "trend": 1,
+          "setup": 1
+        },
+        "replay_total": 2,
+        "replay_buy": true,
+        "match": true
+      }
+    ]
+  },
+  "barriers": {
+    "matched": 5,
+    "total": 5,
+    "max_rel_diff": 0.0018,
+    "rows": [
+      {
+        "symbol": "XLY",
+        "entry_date": "2026-12-02 01:51:18.282440",
+        "stored_atr": 2.7116051059437547,
+        "atr_now": 2.6729,
+        "atr_rel_diff": 0.0143,
+        "tp_rel_diff": 0.0014,
+        "sl_rel_diff": 0.0018,
+        "match": true
+      },
+      {
+        "symbol": "CIBR",
+        "entry_date": "2026-12-02 11:46:18.869851",
+        "stored_atr": 3.68630164437924,
+        "atr_now": 3.6863,
+        "atr_rel_diff": 0.0,
+        "tp_rel_diff": 0.0,
+        "sl_rel_diff": 0.0,
+        "match": true
+      },
+      {
+        "symbol": "XBI",
+        "entry_date": "2026-12-02 11:46:18.902735",
+        "stored_atr": 5.112835155966671,
+        "atr_now": 5.1128,
+        "atr_rel_diff": 0.0,
+        "tp_rel_diff": 0.0,
+        "sl_rel_diff": 0.0,
+        "match": true
+      },
+      {
+        "symbol": "IBB",
+        "entry_date": "2026-12-02 11:46:18.926842",
+        "stored_atr": 5.652225063775982,
+        "atr_now": 5.6522,
+        "atr_rel_diff": 0.0,
+        "tp_rel_diff": 0.0,
+        "sl_rel_diff": 0.0,
+        "match": true
+      },
+      {
+        "symbol": "INDA",
+        "entry_date": "2026-12-02 11:46:18.954161",
+        "stored_atr": 0.6486222792826641,
+        "atr_now": 0.6486,
+        "atr_rel_diff": 0.0,
+        "tp_rel_diff": 0.0,
+        "sl_rel_diff": 0.0,
+        "match": true
+      }
+    ]
+  },
+  "values": {
+    "matched": 4,
+    "total": 5,
+    "max_rel_diff": 0.0829,
+    "rows": [
+      {
+        "symbol": "XLY",
+        "live_value": 32.58,
+        "replay_value": 32.96,
+        "rel_diff": 0.0118,
+        "match": true,
+        "bar_date": "2026-12-02"
+      },
+      {
+        "symbol": "CIBR",
+        "live_value": 33.59,
+        "replay_value": 30.81,
+        "rel_diff": 0.0829,
+        "match": false,
+        "bar_date": "2026-12-02"
+      },
+      {
+        "symbol": "XBI",
+        "live_value": 29.28,
+        "replay_value": 29.24,
+        "rel_diff": 0.0013,
+        "match": true,
+        "bar_date": "2026-12-02"
+      },
+      {
+        "symbol": "IBB",
+        "live_value": 27.74,
+        "replay_value": 27.51,
+        "rel_diff": 0.0085,
+        "match": true,
+        "bar_date": "2026-12-02"
+      },
+      {
+        "symbol": "INDA",
+        "live_value": 24.76,
+        "replay_value": 24.85,
+        "rel_diff": 0.0036,
+        "match": true,
+        "bar_date": "2026-12-02"
+      }
+    ]
+  },
+  "parity_ok": true,
+  "notes": {
+    "signals": "el replay debe reproducir BUY/NO BUY con los mismos votos",
+    "barriers": "tp/sl recalculados deben quedar dentro de 2%",
+    "values": "diferencias >2% indican precio live (Alpaca) distinto al CSV local; no cambia la senal"
+  }
+}

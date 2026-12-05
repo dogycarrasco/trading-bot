@@ -16,6 +16,8 @@ trading_bot/results/*.png
 !trading_bot/results/live_state_v8.json
 !trading_bot/results/live_log_v8.txt
 !trading_bot/results/optimized_config.json
+!trading_bot/results/parity_report.json
+!trading_bot/results/rebound_ab.json
 
 # Temporales de parcheo
 dead_code_audit_post.txt

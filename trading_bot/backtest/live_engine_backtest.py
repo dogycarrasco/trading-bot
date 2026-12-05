@@ -21,11 +21,14 @@ Uso:
     python -m backtest.live_engine_backtest --years 5  # ventana corta (debug)
 """
 import argparse
+import glob
 import hashlib
 import itertools
 import json
 import os
+import subprocess
 import sys
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
@@ -34,11 +37,78 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
+from backtest.gate import evaluate as gate_evaluate  # noqa: E402
 from backtest.run_v8_hedge_fund import load_macro_features  # noqa: E402
 from features.triple_barrier import compute_barriers  # noqa: E402
 
 HIST_DIR = os.path.join(ROOT, "data", "hist")
 RESULTS_DIR = os.path.join(ROOT, "results")
+
+RUN_STARTED_AT = datetime.now(timezone.utc)
+
+# Seleccion robusta: no elegir la mediana mas alta de train a cualquier costo.
+# Un ETF con 2 votos entra en mercados bajistas con demasiada facilidad; el
+# piso de conviccion exige 3 capas. El peor train tambien debe respetar el
+# mismo limite que el gate OOS, para no escoger una config que ya se rompio
+# dentro de su propia muestra.
+SELECTION_MIN_VOTES = 3
+SELECTION_MAX_TRAIN_WORST = -5.0
+
+
+def _git_sha():
+    sha = os.environ.get("GITHUB_SHA")
+    if sha:
+        return sha[:12]
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+            text=True, timeout=5, check=False,
+        )
+        return out.stdout.strip()[:12] or None
+    except Exception:
+        return None
+
+
+def _run_meta():
+    now = datetime.now(timezone.utc)
+    return {
+        "generated_at": now.isoformat(),
+        "started_at": RUN_STARTED_AT.isoformat(),
+        "git_sha": _git_sha(),
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        "workflow": os.environ.get("GITHUB_WORKFLOW"),
+    }
+
+
+def select_best(scored):
+    """Elige el mejor combo solo con informacion de train.
+
+    Regla: entre los combos con piso de votos y peor ventana de train dentro
+    del limite del gate, el de mejor peor ventana (maximin) y, en empate, la
+    mayor mediana. Priorizar la mediana premiaba configs que se rompen en una
+    sola ventana; el peor caso es lo que el gate OOS castiga.
+    Si ninguno califica, cae al criterio viejo para no romper la corrida; el
+    gate OOS igual lo rechazara si no generaliza.
+    """
+    eligible = [
+        t for t in scored
+        if int(t["params"].get("min_votes", 0)) >= SELECTION_MIN_VOTES
+        and t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)) >= SELECTION_MAX_TRAIN_WORST
+    ]
+    pool = eligible or scored
+    best = max(pool, key=lambda t: (
+        t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)),
+        t["train"].get("_median_raw", t["train"].get("median_pct", -999)),
+    ))
+    return best, {
+        "policy": "min_votes>={} and train.worst_pct>={}; max(train.worst_pct), tie max(train.median_pct)".format(
+            SELECTION_MIN_VOTES, SELECTION_MAX_TRAIN_WORST
+        ),
+        "eligible": len(eligible),
+        "total": len(scored),
+        "fallback": not bool(eligible),
+    }
 
 # Universo LIVE Alpaca (el que de verdad tradea el bot), sin crypto.
 UNIVERSE_LIVE = [
@@ -70,22 +140,65 @@ HOLDOUT_FRAC = 0.20
 
 
 # ---------------------------------------------------------------- datos ----
-def load_daily(universe=None):
-    """dict sym -> df diario (index date, cols open/high/low/close/volume)."""
+CACHE_DIR = os.path.join(ROOT, "data", "tv_cache")
+
+
+def live_universe_symbols():
+    """Simbolos de universe.yaml, en el mismo orden que usa el bot live."""
+    path = os.path.join(ROOT, "universe.yaml")
+    if not os.path.exists(path):
+        return list(UNIVERSE_LIVE)
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+        rows = list(cfg.get("core") or []) + list(cfg.get("thematic") or [])
+        return [r["symbol"] for r in rows if isinstance(r, dict) and r.get("symbol")]
+    except Exception:
+        return list(UNIVERSE_LIVE)
+
+
+def _read_ohlcv(path):
+    df = pd.read_csv(path, index_col=0, parse_dates=True)
+    df.index.name = "date"
+    for c in ["open", "high", "low", "close", "volume"]:
+        if c not in df.columns:
+            df[c] = np.nan
+    return df.dropna(subset=["close"])[["open", "high", "low", "close", "volume"]]
+
+
+def _cache_path(sym):
+    hits = sorted(glob.glob(os.path.join(CACHE_DIR, f"{sym}_*.csv")))
+    return hits[0] if hits else None
+
+
+def load_daily(universe=None, prefer_cache=False):
+    """dict sym -> df diario (index date, cols open/high/low/close/volume).
+
+    prefer_cache=True usa data/tv_cache (el mismo CSV que lee el bot) y lo
+    concatena con data/hist para tener historia larga + las barras recientes.
+    Sin ese flag el comportamiento historico no cambia.
+    """
     universe = universe or UNIVERSE_LIVE
     out = {}
     for sym in universe:
-        path = os.path.join(HIST_DIR, f"{sym}.csv")
-        if not os.path.exists(path):
+        hist_path = os.path.join(HIST_DIR, f"{sym}.csv")
+        df = None
+        if os.path.exists(hist_path):
+            df = _read_ohlcv(hist_path)
+        if prefer_cache:
+            cache_path = _cache_path(sym)
+            if cache_path:
+                cache = _read_ohlcv(cache_path)
+                if df is not None and not df.empty:
+                    # Evita filas duplicadas y conserva la barra mas reciente.
+                    df = pd.concat([df, cache])
+                    df = df[~df.index.duplicated(keep="last")].sort_index()
+                else:
+                    df = cache
+        if df is None or len(df) <= 100:
             continue
-        df = pd.read_csv(path, index_col=0, parse_dates=True)
-        df.index.name = "date"
-        for c in ["open", "high", "low", "close", "volume"]:
-            if c not in df.columns:
-                df[c] = np.nan
-        df = df.dropna(subset=["close"])
-        if len(df) > 100:
-            out[sym] = df[["open", "high", "low", "close", "volume"]]
+        out[sym] = df
     return out
 
 
@@ -236,8 +349,20 @@ def compute_atr_series(daily, period=14):
     return out
 
 
-def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
-    """Replay diario del motor. Devuelve serie diaria de retorno neto de equity."""
+def compute_rebound_votes(daily, macro_votes=None):
+    """Votos 0/1 de la capa de rebote por simbolo (experimental)."""
+    from features.mean_reversion import rebound_series
+    regime = macro_votes["regime"] if macro_votes is not None else None
+    return {sym: rebound_series(df, regime) for sym, df in daily.items()}
+
+
+def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
+           rebound_votes=None):
+    """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
+
+    rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
+    pasa el dict, agrega una quinta capa 0/1; el resto de la decision no cambia.
+    """
     min_votes = params["min_votes"]
     pt = params["pt_factor"]
     sl = params["sl_factor"]
@@ -317,7 +442,11 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
                 senti = int(macro_votes["sentiment"].loc[d]) if pd.notna(macro_votes["sentiment"].loc[d]) else 0
                 tr = int(asset_trend[sym].loc[d]) if pd.notna(asset_trend[sym].loc[d]) else 0
                 st = int(asset_setup[sym].loc[d]) if pd.notna(asset_setup[sym].loc[d]) else 0
-                votes = {"regime": regime, "sentiment": senti, "trend": tr, "setup": st}
+                rb_val = 0
+                if rebound_votes is not None and sym in rebound_votes:
+                    rb_s = rebound_votes[sym].loc[d] if d in rebound_votes[sym].index else 0
+                    rb_val = int(rb_s) if pd.notna(rb_s) else 0
+                votes = {"regime": regime, "sentiment": senti, "trend": tr, "setup": st, "rebound": rb_val}
                 total = sum(votes.values())
                 pos_votes = sum(1 for v in votes.values() if v == 1)
                 if not (total >= min_votes and pos_votes >= 2):
@@ -415,10 +544,18 @@ def run_grid(years=10, verbose=True):
         tots = [t for t in tots if t == t]
         if not tots:
             return {"n": 0}
+        median_raw = float(np.median(tots))
+        worst_raw = float(min(tots))
         return {
-            "n": len(tots), "median_pct": round(float(np.median(tots)), 2),
-            "worst_pct": round(float(min(tots)), 2), "best_pct": round(float(max(tots)), 2),
+            "n": len(tots),
+            "median_pct": round(median_raw, 2),
+            "worst_pct": round(worst_raw, 2),
+            "best_pct": round(float(max(tots)), 2),
             "neg": int(sum(t < 0 for t in tots)),
+            # El gate usa estos valores sin redondear. publicar -5.0 cuando el
+            # valor real es -5.004 no debe convertir un fail en pass.
+            "_median_raw": median_raw,
+            "_worst_raw": worst_raw,
         }
 
     scored = []
@@ -427,7 +564,7 @@ def run_grid(years=10, verbose=True):
         tr["test"] = summ(test_wins, tr["monthly"])
         scored.append(tr)
 
-    best = max(scored, key=lambda t: (t["train"].get("median_pct", -999), t["train"].get("worst_pct", -999)))
+    best, selection_policy = select_best(scored)
     report = best["test"]
 
     # Regimen por ventana OOS (point-in-time, con SPY) y data_hash de evidencia.
@@ -462,33 +599,44 @@ def run_grid(years=10, verbose=True):
             h.update(daily[sym]["close"].values.tobytes())
         return h.hexdigest()[:16]
 
-    # gate: ventanas suficientes, mediana y peor OOS sanas, y cobertura bear OOS.
-    status = "no_improvement"
-    if report.get("n", 0) >= 4 and report.get("median_pct", 0) > 0 and report.get("worst_pct", -999) >= -5:
-        status = "insufficient_regime" if not bear_windows else "improved"
+    data_hash = _data_hash()
+    gate = gate_evaluate(
+        report, bear_windows=bear_windows, data_hash=data_hash,
+        require_data_hash=True,
+    )
+    status = gate["status"]
 
     out = {
         "status": status,
         "engine": "live_engine_replay",
         "params": best["params"],
         "selection": best["train"],
+        "selection_policy": selection_policy,
+        "gate": gate,
         "report": report,
         "windows": best_windows,
         "bear_windows": bear_windows,
-        "data_hash": _data_hash(),
+        "data_hash": data_hash,
+        "data_end": str(daily["SPY"].index.max().date()),
         "all": [{"params": t["params"], "train": t["train"], "test": t["test"]} for t in scored],
         "n_combos": len(combos),
         "months": n_months,
         "n_windows": len(wins),
         "cost_bps": COST_BPS,
         "universe": UNIVERSE_LIVE,
-        "neutralized": ["finbert_news", "options_hedge", "adaptive_sizing", "vol_targeting"],
+        "neutralized": ["finbert_news", "options_hedge", "adaptive_sizing"],
         "missing_macro": [c for c in ["fear_greed", "fed_funds", "t10y", "t2y", "yield_spread"]
                           if c not in macro.columns or macro[c].isna().all()],
-        "timestamp": pd.Timestamp.utcnow().isoformat(),
     }
+    meta = _run_meta()
+    out["generated_at"] = meta["generated_at"]
+    out["run"] = meta
+    # Alias de compatibilidad: dashboards/lectores viejos buscan `timestamp`.
+    out["timestamp"] = meta["generated_at"]
     if verbose:
-        print(json.dumps({k: out[k] for k in ["status", "params", "selection", "report", "n_combos", "months", "n_windows", "missing_macro"]}, indent=2))
+        print(json.dumps({k: out[k] for k in ["status", "params", "selection", "selection_policy",
+                                               "report", "n_combos", "months", "n_windows",
+                                               "missing_macro", "generated_at", "data_hash"]}, indent=2))
     with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
         json.dump(out, f, indent=2, default=str)
     return out
