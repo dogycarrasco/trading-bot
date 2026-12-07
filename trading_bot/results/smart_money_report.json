@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02T12:24:37+00:00",
+  "as_of": "2026-12-07T20:00:00+00:00",
   "sources": [
     "SEC EDGAR 13F-HR",
     "SEC EDGAR Form 4",
@@ -19,81 +19,64 @@
       "report_date": "2026-09-30",
       "total_usd": 304196581325.0,
       "n_positions": 30,
+      "n_options": 0,
       "new": [
         {
           "issuer": "BENDING SPOONS SPA",
+          "cusip": "T19377109",
           "shares": 20689655.0,
           "value_usd": 689379305.0,
           "title": "COM SHS",
-          "cusip": "T19377109"
+          "put_call": null
         }
       ],
       "added": [
         {
-          "issuer": "DELTA AIR LINES INC",
-          "shares": 64450000.0,
-          "value_usd": 5378997000.0,
-          "title": "COM NEW",
-          "cusip": "247361702",
-          "shares_delta": 7130000.0
+          "issuer": "CHEVRON CORPORATION",
+          "cusip": "166764100",
+          "shares": 84375856.0,
+          "value_usd": 17230393553.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.009905537626069993
         },
         {
           "issuer": "LENNAR CORP",
+          "cusip": "526057104",
           "shares": 26034436.0,
           "value_usd": 2124149633.0,
           "title": "CL A",
-          "cusip": "526057104",
-          "shares_delta": 12922695.0
-        },
-        {
-          "issuer": "LENNAR CORP",
-          "shares": 553000.0,
-          "value_usd": 44234470.0,
-          "title": "CL B",
-          "cusip": "526057302",
-          "shares_delta": 254883.0
+          "put_call": null,
+          "weight_delta": 0.003018015733734887
         }
       ],
       "trimmed": [
         {
-          "issuer": "BANK OF AMER CORP",
-          "shares": 455860908.0,
-          "value_usd": 24812509222.0,
+          "issuer": "DAVITA INC",
+          "cusip": "23918K108",
+          "shares": 28697229.0,
+          "value_usd": 5019719296.0,
           "title": "COM",
-          "cusip": "060505104",
-          "shares_delta": -27533107.0
-        },
-        {
-          "issuer": "KROGER CO",
-          "shares": 35000000.0,
-          "value_usd": 2051700000.0,
-          "title": "COM",
-          "cusip": "501044101",
-          "shares_delta": -4000000.0
+          "put_call": null,
+          "weight_delta": -0.004969422132809674
         },
         {
           "issuer": "VERISIGN INC",
+          "cusip": "92343E102",
           "shares": 5922136.0,
           "value_usd": 1670101573.0,
           "title": "COM",
-          "cusip": "92343E102",
-          "shares_delta": -3067744.0
-        },
-        {
-          "issuer": "NUCOR CORP",
-          "shares": 1580776.0,
-          "value_usd": 369506390.0,
-          "title": "COM",
-          "cusip": "670346105",
-          "shares_delta": -276976.0
+          "put_call": null,
+          "weight_delta": -0.002066912311612876
         },
         {
           "issuer": "CAPITAL ONE FINL CORP",
+          "cusip": "14040H105",
           "shares": 1150000.0,
           "value_usd": 222030500.0,
           "title": "COM",
-          "cusip": "14040H105",
-          "shares_delta": -1850000.0
+          "put_call": null,
+          "weight_delta": -0.001281312666138795
         }
       ],
       "exited": []
@@ -107,6 +90,7 @@
       "report_date": "2026-09-30",
       "total_usd": 5045853.0,
       "n_positions": 21,
+      "n_options": 0,
       "new": [],
       "added": [],
       "trimmed": [],
@@ -121,163 +105,157 @@
       "report_date": "2026-09-30",
       "total_usd": 7559628593.0,
       "n_positions": 24,
+      "n_options": 0,
       "new": [
         {
           "issuer": "ORACLE CORP",
+          "cusip": "68389X105",
           "shares": 1253932.0,
           "value_usd": 172164864.0,
           "title": "COM",
-          "cusip": "68389X105"
+          "put_call": null
         },
         {
           "issuer": "APPLIED MATLS INC",
+          "cusip": "038222105",
           "shares": 225000.0,
           "value_usd": 115060500.0,
           "title": "COM",
-          "cusip": "038222105"
+          "put_call": null
         },
         {
           "issuer": "MODINE MFG CO",
+          "cusip": "607828100",
           "shares": 282959.0,
           "value_usd": 52969925.0,
           "title": "COM",
-          "cusip": "607828100"
+          "put_call": null
         },
         {
           "issuer": "PG&E CORP",
+          "cusip": "69331C108",
           "shares": 2525000.0,
           "value_usd": 30931250.0,
           "title": "COM",
-          "cusip": "69331C108"
+          "put_call": null
         }
       ],
       "added": [
         {
-          "issuer": "MICRON TECHNOLOGY INC",
-          "shares": 1250000.0,
-          "value_usd": 1331387500.0,
-          "title": "COM",
-          "cusip": "595112103",
-          "shares_delta": 275000.0
-        },
-        {
           "issuer": "SPACE EXPLORATION TECHN CORP",
+          "cusip": "84615Q103",
           "shares": 3883329.0,
           "value_usd": 556547062.0,
           "title": "CLASS A COM STK",
-          "cusip": "84615Q103",
-          "shares_delta": 3658329.0
+          "put_call": null,
+          "weight_delta": 0.06847543408530876
         },
         {
           "issuer": "NVIDIA CORPORATION",
+          "cusip": "67066G104",
           "shares": 2000000.0,
           "value_usd": 456760000.0,
           "title": "COM",
-          "cusip": "67066G104",
-          "shares_delta": 475000.0
+          "put_call": null,
+          "weight_delta": 0.019579475650700062
         },
         {
           "issuer": "LAM RESEARCH CORP",
+          "cusip": "512807306",
           "shares": 625000.0,
           "value_usd": 205318750.0,
           "title": "COM NEW",
-          "cusip": "512807306",
-          "shares_delta": 242500.0
-        },
-        {
-          "issuer": "ASML HLDG NV",
-          "shares": 65000.0,
-          "value_usd": 117758550.0,
-          "title": "N Y REGISTRY SHS",
-          "cusip": "N07059210",
-          "shares_delta": 15000.0
-        },
-        {
-          "issuer": "COREWEAVE INC",
-          "shares": 1215000.0,
-          "value_usd": 105850800.0,
-          "title": "COM CL A",
-          "cusip": "21873S108",
-          "shares_delta": 136752.0
+          "put_call": null,
+          "weight_delta": 0.0049750508664559955
         }
       ],
       "trimmed": [
         {
-          "issuer": "AMAZON COM INC",
-          "shares": 4475000.0,
-          "value_usd": 1114946250.0,
-          "title": "COM",
-          "cusip": "023135106",
-          "shares_delta": -525000.0
-        },
-        {
           "issuer": "ISHARES INC",
+          "cusip": "464286772",
           "shares": 2106149.0,
           "value_usd": 384961914.0,
           "title": "MSCI STH KOR ETF",
-          "cusip": "464286772",
-          "shares_delta": -318851.0
-        },
-        {
-          "issuer": "META PLATFORMS INC",
-          "shares": 525000.0,
-          "value_usd": 380719500.0,
-          "title": "CL A",
-          "cusip": "30303M102",
-          "shares_delta": -150000.0
+          "put_call": null,
+          "weight_delta": -0.014608746776591658
         },
         {
           "issuer": "ALPHABET INC",
+          "cusip": "02079K107",
           "shares": 1000000.0,
           "value_usd": 340740000.0,
           "title": "CAP STK CL C",
-          "cusip": "02079K107",
-          "shares_delta": -850000.0
+          "put_call": null,
+          "weight_delta": -0.04241637548097481
         },
         {
-          "issuer": "ALIBABA GROUP HLDG LTD",
-          "shares": 1850000.0,
-          "value_usd": 198949000.0,
-          "title": "SPONSORED ADS",
-          "cusip": "01609W102",
-          "shares_delta": -150000.0
+          "issuer": "NRG ENERGY INC",
+          "cusip": "629377508",
+          "shares": 1425000.0,
+          "value_usd": 136301250.0,
+          "title": "COM NEW",
+          "put_call": null,
+          "weight_delta": -0.016377119519656317
+        },
+        {
+          "issuer": "BAIDU INC",
+          "cusip": "056752108",
+          "shares": 1100000.0,
+          "value_usd": 95557000.0,
+          "title": "SPON ADR REP A",
+          "put_call": null,
+          "weight_delta": -0.007169554689234929
+        },
+        {
+          "issuer": "AMERICAN AIRLINES GROUP INC",
+          "cusip": "02376R102",
+          "shares": 3928435.0,
+          "value_usd": 52523176.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.011191664076548447
         }
       ],
       "exited": [
         {
-          "issuer": "APPLE INC",
-          "shares": 835000.0,
-          "value_usd": 241615600.0,
-          "title": "COM",
-          "cusip": "037833100"
-        },
-        {
           "issuer": "ADVANCED MICRO DEVICES INC",
+          "cusip": "007903107",
           "shares": 197500.0,
           "value_usd": 114729725.0,
           "title": "COM",
-          "cusip": "007903107"
+          "put_call": null
         },
         {
           "issuer": "BROADCOM INC",
+          "cusip": "11135F101",
           "shares": 150000.0,
           "value_usd": 56662500.0,
           "title": "COM",
-          "cusip": "11135F101"
+          "put_call": null
         },
         {
           "issuer": "QUALCOMM INC",
+          "cusip": "747525103",
           "shares": 250000.0,
           "value_usd": 46197500.0,
           "title": "COM",
-          "cusip": "747525103"
+          "put_call": null
         },
         {
           "issuer": "WHIRLPOOL CORP",
+          "cusip": "963320106",
           "shares": 715000.0,
           "value_usd": 28185300.0,
           "title": "COM",
-          "cusip": "963320106"
+          "put_call": null
+        },
+        {
+          "issuer": "GOODYEAR TIRE & RUBR CO",
+          "cusip": "382550101",
+          "shares": 1508591.0,
+          "value_usd": 9956701.0,
+          "title": "COM",
+          "put_call": null
         }
       ]
     },
@@ -288,239 +266,234 @@
       "weight": 1,
       "filing_date": "2026-11-16",
       "report_date": "2026-09-30",
-      "total_usd": 4589115363.0,
-      "n_positions": 39,
+      "total_usd": 4542594933.0,
+      "n_positions": 38,
+      "n_options": 1,
       "new": [
         {
           "issuer": "META PLATFORMS INC",
+          "cusip": "30303M102",
           "shares": 655000.0,
           "value_usd": 474992900.0,
           "title": "CL A",
-          "cusip": "30303M102"
+          "put_call": null
         },
         {
           "issuer": "UNUM GROUP",
+          "cusip": "91529Y106",
           "shares": 5000000.0,
           "value_usd": 438650000.0,
           "title": "COM",
-          "cusip": "91529Y106"
+          "put_call": null
         },
         {
           "issuer": "NVIDIA CORPORATION",
+          "cusip": "67066G104",
           "shares": 1500000.0,
           "value_usd": 342570000.0,
           "title": "COM",
-          "cusip": "67066G104"
+          "put_call": null
         },
         {
           "issuer": "MICROSOFT CORP",
+          "cusip": "594918104",
           "shares": 450000.0,
           "value_usd": 230805000.0,
           "title": "COM",
-          "cusip": "594918104"
+          "put_call": null
         },
         {
           "issuer": "LIBERTY MEDIA CORP DEL",
+          "cusip": "531229755",
           "shares": 1460000.0,
           "value_usd": 134904000.0,
           "title": "COM SER C",
-          "cusip": "531229755"
+          "put_call": null
         },
         {
           "issuer": "CASEYS GEN STORES INC",
+          "cusip": "147528103",
           "shares": 185000.0,
           "value_usd": 112565100.0,
           "title": "COM",
-          "cusip": "147528103"
+          "put_call": null
         },
         {
           "issuer": "BANK OF AMER CORP",
+          "cusip": "060505104",
           "shares": 2000000.0,
           "value_usd": 108860000.0,
           "title": "COM",
-          "cusip": "060505104"
+          "put_call": null
         },
         {
           "issuer": "RIOT PLATFORMS INC",
+          "cusip": "767292105",
           "shares": 921923.0,
           "value_usd": 18576748.0,
           "title": "COM",
-          "cusip": "767292105"
+          "put_call": null
         },
         {
           "issuer": "ECHOSTAR CORP",
+          "cusip": "278768AB2",
           "shares": 5000000.0,
           "value_usd": 13995991.0,
           "title": "NOTE 3.875%11/3",
-          "cusip": "278768AB2"
+          "put_call": null
         },
         {
           "issuer": "APPLIED DIGITAL CORP",
+          "cusip": "038169AB4",
           "shares": 3500000.0,
           "value_usd": 9292660.0,
           "title": "NOTE 2.750% 6/0",
-          "cusip": "038169AB4"
+          "put_call": null
         }
       ],
       "added": [
         {
-          "issuer": "CRH PLC",
-          "shares": 2840000.0,
-          "value_usd": 235152000.0,
-          "title": "ORD",
-          "cusip": "G25508105",
-          "shares_delta": 645000.0
-        },
-        {
           "issuer": "BLOCK INC",
+          "cusip": "852234103",
           "shares": 3180000.0,
           "value_usd": 233825400.0,
           "title": "CL A",
-          "cusip": "852234103",
-          "shares_delta": 621057.0
+          "put_call": null,
+          "weight_delta": 0.009657328871742359
         },
         {
           "issuer": "FLEX LTD",
+          "cusip": "Y2573F102",
           "shares": 2000000.0,
           "value_usd": 219980000.0,
           "title": "ORD",
-          "cusip": "Y2573F102",
-          "shares_delta": 970000.0
+          "put_call": null,
+          "weight_delta": 0.012532648194107342
         },
         {
           "issuer": "CAPITAL ONE FINL CORP",
+          "cusip": "14040H105",
           "shares": 1110000.0,
           "value_usd": 214307700.0,
           "title": "COM",
-          "cusip": "14040H105",
-          "shares_delta": 285000.0
-        },
-        {
-          "issuer": "LIVE NATION ENTERTAINMENT IN",
-          "shares": 1195000.0,
-          "value_usd": 202313500.0,
-          "title": "COM",
-          "cusip": "538034109",
-          "shares_delta": 60000.0
+          "put_call": null,
+          "weight_delta": 0.01158941128892381
         },
         {
           "issuer": "API GROUP CORP",
+          "cusip": "00187Y100",
           "shares": 4935000.0,
           "value_usd": 190491000.0,
           "title": "COM STK",
-          "cusip": "00187Y100",
-          "shares_delta": 2070000.0
+          "put_call": null,
+          "weight_delta": 0.015845668257448084
         },
         {
           "issuer": "SPACE EXPLORATION TECHN CORP",
+          "cusip": "84615Q103",
           "shares": 980415.0,
           "value_usd": 147905407.0,
           "title": "CLASS A COM STK",
-          "cusip": "84615Q103",
-          "shares_delta": 800000.0
+          "put_call": null,
+          "weight_delta": 0.025931589396698276
         },
         {
           "issuer": "ARES MANAGEMENT CORPORATION",
+          "cusip": "03990B101",
           "shares": 1160000.0,
           "value_usd": 134757200.0,
           "title": "CL A COM STK",
-          "cusip": "03990B101",
-          "shares_delta": 785000.0
-        },
-        {
-          "issuer": "MASTEC INC",
-          "shares": 505000.0,
-          "value_usd": 107878100.0,
-          "title": "COM",
-          "cusip": "576323109",
-          "shares_delta": 215000.0
-        },
-        {
-          "issuer": "STATE STR SPDR S&P 500 ETF T",
-          "shares": 61000.0,
-          "value_usd": 46520430.0,
-          "title": "TR UNIT",
-          "cusip": "78462F103",
-          "shares_delta": 21000.0
+          "put_call": null,
+          "weight_delta": 0.020690123981076572
         }
       ],
       "trimmed": [
         {
-          "issuer": "TAIWAN SEMICONDUCTOR MANUFAC",
-          "shares": 400000.0,
-          "value_usd": 182476000.0,
-          "title": "SPONSORED ADS",
-          "cusip": "874039100",
-          "shares_delta": -60000.0
-        },
-        {
           "issuer": "TELEPHONE & DATA SYS INC",
+          "cusip": "879433829",
           "shares": 4300000.0,
           "value_usd": 145856000.0,
           "title": "COM NEW",
-          "cusip": "879433829",
-          "shares_delta": -1975000.0
+          "put_call": null,
+          "weight_delta": -0.017826792000566777
         },
         {
           "issuer": "SOMNIGROUP INTERNATIONAL INC",
+          "cusip": "88023U101",
           "shares": 1800000.0,
           "value_usd": 111798000.0,
           "title": "COM",
-          "cusip": "88023U101",
-          "shares_delta": -770769.0
+          "put_call": null,
+          "weight_delta": -0.018725480426495775
         },
         {
           "issuer": "HUT 8 CORP",
+          "cusip": "44812J104",
           "shares": 1224500.0,
           "value_usd": 105429450.0,
           "title": "COM",
-          "cusip": "44812J104",
-          "shares_delta": -90500.0
+          "put_call": null,
+          "weight_delta": -0.009432850109759076
         },
         {
           "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
           "shares": 175000.0,
           "value_usd": 60214000.0,
           "title": "CAP STK CL A",
-          "cusip": "02079K305",
-          "shares_delta": -850000.0
+          "put_call": null,
+          "weight_delta": -0.0655066123595052
+        },
+        {
+          "issuer": "PERFORMANCE FOOD GROUP CO",
+          "cusip": "71377A103",
+          "shares": 473252.0,
+          "value_usd": 43307291.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.006691285257480696
         }
       ],
       "exited": [
         {
           "issuer": "WARNER BROS DISCOVERY INC",
+          "cusip": "934423104",
           "shares": 20000000.0,
           "value_usd": 533200000.0,
           "title": "COM SER A",
-          "cusip": "934423104"
+          "put_call": null
         },
         {
           "issuer": "AMAZON COM INC",
+          "cusip": "023135106",
           "shares": 1750000.0,
           "value_usd": 417095000.0,
           "title": "COM",
-          "cusip": "023135106"
+          "put_call": null
         },
         {
           "issuer": "NORFOLK SOUTHN CORP",
+          "cusip": "655844108",
           "shares": 600000.0,
           "value_usd": 188754000.0,
           "title": "COM",
-          "cusip": "655844108"
+          "put_call": null
         },
         {
           "issuer": "CARPENTER TECHNOLOGY CORP",
+          "cusip": "144285103",
           "shares": 215000.0,
           "value_usd": 132620600.0,
           "title": "COM",
-          "cusip": "144285103"
+          "put_call": null
         },
         {
           "issuer": "TRANSDIGM GROUP INC",
+          "cusip": "893641100",
           "shares": 79000.0,
           "value_usd": 105231160.0,
           "title": "COM",
-          "cusip": "893641100"
+          "put_call": null
         }
       ]
     },
@@ -533,214 +506,233 @@
       "report_date": "2026-09-30",
       "total_usd": 15329467248.0,
       "n_positions": 31,
+      "n_options": 0,
       "new": [
         {
           "issuer": "AMAZON COM INC",
+          "cusip": "023135106",
           "shares": 5598502.0,
           "value_usd": 1394866773.0,
           "title": "COM",
-          "cusip": "023135106"
+          "put_call": null
         },
         {
           "issuer": "DANAHER CORP DEL",
+          "cusip": "235851102",
           "shares": 4943211.0,
           "value_usd": 1095168397.0,
           "title": "COM",
-          "cusip": "235851102"
+          "put_call": null
         },
         {
           "issuer": "META PLATFORMS INC",
+          "cusip": "30303M102",
           "shares": 1252717.0,
           "value_usd": 908445314.0,
           "title": "CL A",
-          "cusip": "30303M102"
+          "put_call": null
         },
         {
           "issuer": "INTEL CORP",
+          "cusip": "458140100",
           "shares": 5994254.0,
           "value_usd": 720689158.0,
           "title": "COM",
-          "cusip": "458140100"
+          "put_call": null
         },
         {
           "issuer": "THERMO FISHER SCIENTIFIC INC",
+          "cusip": "883556102",
           "shares": 996686.0,
           "value_usd": 672812884.0,
           "title": "COM",
-          "cusip": "883556102"
+          "put_call": null
         },
         {
           "issuer": "KKR & CO INC",
+          "cusip": "48251W104",
           "shares": 5176311.0,
           "value_usd": 472597194.0,
           "title": "COM",
-          "cusip": "48251W104"
+          "put_call": null
         },
         {
           "issuer": "CLEAN HARBORS INC",
+          "cusip": "184496107",
           "shares": 1091512.0,
           "value_usd": 338619768.0,
           "title": "COM",
-          "cusip": "184496107"
+          "put_call": null
         },
         {
           "issuer": "MERCADOLIBRE INC",
+          "cusip": "58733R102",
           "shares": 171389.0,
           "value_usd": 296251028.0,
           "title": "COM",
-          "cusip": "58733R102"
+          "put_call": null
         },
         {
           "issuer": "CIPHER DIGITAL INC",
+          "cusip": "17253J106",
           "shares": 10459355.0,
           "value_usd": 165519293.0,
           "title": "COM",
-          "cusip": "17253J106"
+          "put_call": null
         }
       ],
       "added": [
         {
           "issuer": "VISA INC",
+          "cusip": "92826C839",
           "shares": 2229711.0,
           "value_usd": 801202054.0,
           "title": "COM CL A",
-          "cusip": "92826C839",
-          "shares_delta": 2063751.0
+          "put_call": null,
+          "weight_delta": 0.04878461716442334
         },
         {
           "issuer": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "cusip": "874039100",
           "shares": 1716117.0,
           "value_usd": 782875414.0,
           "title": "SPONSORED ADS",
-          "cusip": "874039100",
-          "shares_delta": 1614875.0
+          "put_call": null,
+          "weight_delta": 0.04811417648685714
         },
         {
           "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
           "shares": 2158580.0,
           "value_usd": 742724206.0,
           "title": "CAP STK CL A",
-          "cusip": "02079K305",
-          "shares_delta": 1943006.0
+          "put_call": null,
+          "weight_delta": 0.04374107969183723
         },
         {
           "issuer": "MCKESSON CORP",
+          "cusip": "58155Q103",
           "shares": 759621.0,
           "value_usd": 648572006.0,
           "title": "COM",
-          "cusip": "58155Q103",
-          "shares_delta": 701770.0
+          "put_call": null,
+          "weight_delta": 0.03963658020366357
         },
         {
           "issuer": "LPL FINL HLDGS INC",
+          "cusip": "50212V100",
           "shares": 1931781.0,
           "value_usd": 590738630.0,
           "title": "COM",
-          "cusip": "50212V100",
-          "shares_delta": 712682.0
-        },
-        {
-          "issuer": "CARPENTER TECHNOLOGY CORP",
-          "shares": 1420225.0,
-          "value_usd": 552211885.0,
-          "title": "COM",
-          "cusip": "144285103",
-          "shares_delta": 457386.0
+          "put_call": null,
+          "weight_delta": 0.017543311077685326
         },
         {
           "issuer": "INTERACTIVE BROKERS GROUP IN",
+          "cusip": "45841N107",
           "shares": 4352607.0,
           "value_usd": 371799690.0,
           "title": "COM CL A",
-          "cusip": "45841N107",
-          "shares_delta": 3774941.0
+          "put_call": null,
+          "weight_delta": 0.021180147720581445
         },
         {
           "issuer": "SEA LTD",
+          "cusip": "81141R100",
           "shares": 2916241.0,
           "value_usd": 283925224.0,
           "title": "SPONSORD ADS",
-          "cusip": "81141R100",
-          "shares_delta": 2421660.0
+          "put_call": null,
+          "weight_delta": 0.015624088218616211
         }
       ],
       "trimmed": [
         {
           "issuer": "ASML HLDG NV",
+          "cusip": "N07059210",
           "shares": 426911.0,
           "value_usd": 773421851.0,
           "title": "N Y REGISTRY SHS",
-          "cusip": "N07059210",
-          "shares_delta": -142263.0
+          "put_call": null,
+          "weight_delta": -0.01876998527513451
         },
         {
           "issuer": "MEDLINE INC",
+          "cusip": "58507V107",
           "shares": 14346955.0,
           "value_usd": 497839339.0,
           "title": "COM CL A",
-          "cusip": "58507V107",
-          "shares_delta": -6621412.0
-        },
-        {
-          "issuer": "US FOODS HLDG CORP",
-          "shares": 4422116.0,
-          "value_usd": 407763316.0,
-          "title": "COM",
-          "cusip": "912008109",
-          "shares_delta": -492376.0
+          "put_call": null,
+          "weight_delta": -0.018080607317511384
         },
         {
           "issuer": "TERADYNE INC",
+          "cusip": "880770102",
           "shares": 984679.0,
           "value_usd": 394767658.0,
           "title": "COM",
-          "cusip": "880770102",
-          "shares_delta": -508401.0
+          "put_call": null,
+          "weight_delta": -0.018411038313442186
         },
         {
           "issuer": "NEBIUS GROUP N.V.",
+          "cusip": "N97284108",
           "shares": 1530647.0,
           "value_usd": 361049014.0,
           "title": "SHS CLASS A",
-          "cusip": "N97284108",
-          "shares_delta": -2727361.0
+          "put_call": null,
+          "weight_delta": -0.04833583899605945
+        },
+        {
+          "issuer": "ON HLDG AG",
+          "cusip": "H5919C104",
+          "shares": 11541518.0,
+          "value_usd": 341744348.0,
+          "title": "NAMEN AKT A",
+          "put_call": null,
+          "weight_delta": -0.006462392930970746
         }
       ],
       "exited": [
         {
           "issuer": "SEAGATE TECHNOLOGY HLDNGS PL",
+          "cusip": "G7997R103",
           "shares": 1000109.0,
           "value_usd": 965105185.0,
           "title": "ORD SHS",
-          "cusip": "G7997R103"
+          "put_call": null
         },
         {
           "issuer": "HOME DEPOT INC",
+          "cusip": "437076102",
           "shares": 2603189.0,
           "value_usd": 918092697.0,
           "title": "COM",
-          "cusip": "437076102"
+          "put_call": null
         },
         {
           "issuer": "LINDE PLC",
+          "cusip": "G54950103",
           "shares": 1558081.0,
           "value_usd": 808550554.0,
           "title": "SHS",
-          "cusip": "G54950103"
+          "put_call": null
         },
         {
           "issuer": "CORNING INC",
+          "cusip": "219350105",
           "shares": 2728058.0,
           "value_usd": 696827855.0,
           "title": "COM",
-          "cusip": "219350105"
+          "put_call": null
         },
         {
           "issuer": "MASTEC INC",
+          "cusip": "576323109",
           "shares": 1345157.0,
           "value_usd": 559666021.0,
           "title": "COM",
-          "cusip": "576323109"
+          "put_call": null
         }
       ]
     },
@@ -753,237 +745,268 @@
       "report_date": "2026-09-30",
       "total_usd": 32703894076.0,
       "n_positions": 79,
+      "n_options": 0,
       "new": [
         {
           "issuer": "MASTERCARD INCORPORATED",
+          "cusip": "57636Q104",
           "shares": 1483450.0,
           "value_usd": 818078172.0,
           "title": "CL A",
-          "cusip": "57636Q104"
+          "put_call": null
         },
         {
           "issuer": "HONEYWELL AEROSPACE INC",
+          "cusip": "43849R105",
           "shares": 4329487.0,
           "value_usd": 670940600.0,
           "title": "COM",
-          "cusip": "43849R105"
+          "put_call": null
         },
         {
           "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
           "shares": 1729074.0,
           "value_usd": 594939782.0,
           "title": "CAP STK CL A",
-          "cusip": "02079K305"
+          "put_call": null
         },
         {
           "issuer": "TRACTOR SUPPLY CO",
+          "cusip": "892356106",
           "shares": 16339049.0,
           "value_usd": 511248843.0,
           "title": "COM",
-          "cusip": "892356106"
+          "put_call": null
         },
         {
           "issuer": "ALIBABA GROUP HLDG LTD",
+          "cusip": "01609W102",
           "shares": 4446470.0,
           "value_usd": 478173384.0,
           "title": "SPONSORED ADS",
-          "cusip": "01609W102"
+          "put_call": null
         },
         {
           "issuer": "VIKING HOLDINGS LTD",
+          "cusip": "G93A5A101",
           "shares": 5900967.0,
           "value_usd": 462222745.0,
           "title": "ORD SHS",
-          "cusip": "G93A5A101"
+          "put_call": null
         },
         {
           "issuer": "GENUINE PARTS CO",
+          "cusip": "372460105",
           "shares": 2992731.0,
           "value_usd": 376305996.0,
           "title": "COM",
-          "cusip": "372460105"
+          "put_call": null
         },
         {
           "issuer": "ZEBRA TECHNOLOGIES CORPORATI",
+          "cusip": "989207105",
           "shares": 952135.0,
           "value_usd": 355441517.0,
           "title": "CL A",
-          "cusip": "989207105"
+          "put_call": null
         },
         {
           "issuer": "AGILENT TECHNOLOGIES INC",
+          "cusip": "00846U101",
           "shares": 1751359.0,
           "value_usd": 301776669.0,
           "title": "COM",
-          "cusip": "00846U101"
+          "put_call": null
         },
         {
           "issuer": "ROCKET COS INC",
+          "cusip": "77311W101",
           "shares": 24657664.0,
           "value_usd": 283809713.0,
           "title": "COM CL A",
-          "cusip": "77311W101"
+          "put_call": null
         }
       ],
       "added": [
         {
           "issuer": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "cusip": "874039100",
           "shares": 3903797.0,
           "value_usd": 1780873153.0,
           "title": "SPONSORED ADS",
-          "cusip": "874039100",
-          "shares_delta": 735700.0
+          "put_call": null,
+          "weight_delta": 0.011323870633206147
         },
         {
           "issuer": "JPMORGAN CHASE & CO",
+          "cusip": "46625H100",
           "shares": 3434302.0,
           "value_usd": 1136170131.0,
           "title": "COM",
-          "cusip": "46625H100",
-          "shares_delta": 534916.0
+          "put_call": null,
+          "weight_delta": 0.007686483441064013
+        },
+        {
+          "issuer": "ADAPTIVE BIOTECHNOLOGIES COR",
+          "cusip": "00650F109",
+          "shares": 29993708.0,
+          "value_usd": 866818161.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.008164702648987363
         },
         {
           "issuer": "MSCI INC",
+          "cusip": "55354G100",
           "shares": 1554736.0,
           "value_usd": 837474094.0,
           "title": "COM",
-          "cusip": "55354G100",
-          "shares_delta": 394049.0
+          "put_call": null,
+          "weight_delta": 0.007077407300763859
         },
         {
           "issuer": "TESLA INC",
+          "cusip": "88160R101",
           "shares": 2341160.0,
           "value_usd": 830666980.0,
           "title": "COM",
-          "cusip": "88160R101",
-          "shares_delta": 1793344.0
-        },
-        {
-          "issuer": "LENNOX INTL INC",
-          "shares": 2279244.0,
-          "value_usd": 809177205.0,
-          "title": "COM",
-          "cusip": "526107107",
-          "shares_delta": 688285.0
-        },
-        {
-          "issuer": "MCDONALDS CORP",
-          "shares": 3323103.0,
-          "value_usd": 767437407.0,
-          "title": "COM",
-          "cusip": "580135101",
-          "shares_delta": 493945.0
-        },
-        {
-          "issuer": "FEDEX CORP",
-          "shares": 2537434.0,
-          "value_usd": 723397059.0,
-          "title": "COM",
-          "cusip": "31428X106",
-          "shares_delta": 385451.0
-        },
-        {
-          "issuer": "MID-AMER APT CMNTYS INC",
-          "shares": 5885427.0,
-          "value_usd": 692950175.0,
-          "title": "COM",
-          "cusip": "59522J103",
-          "shares_delta": 842109.0
+          "put_call": null,
+          "weight_delta": 0.018831320607103443
         },
         {
           "issuer": "DIGITAL RLTY TR INC",
+          "cusip": "253868103",
           "shares": 3824539.0,
           "value_usd": 671321331.0,
           "title": "COM",
-          "cusip": "253868103",
-          "shares_delta": 1514064.0
+          "put_call": null,
+          "weight_delta": 0.008699317261703447
         },
         {
-          "issuer": "SEA LTD",
-          "shares": 6062449.0,
-          "value_usd": 590240035.0,
-          "title": "SPONSORD ADS",
-          "cusip": "81141R100",
-          "shares_delta": 392572.0
+          "issuer": "REGAL REXNORD CORPORATION",
+          "cusip": "758750103",
+          "shares": 3631948.0,
+          "value_usd": 563351454.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0029547561754147914
+        },
+        {
+          "issuer": "AON PLC",
+          "cusip": "G0403H108",
+          "shares": 1625408.0,
+          "value_usd": 449864172.0,
+          "title": "SHS CL A",
+          "put_call": null,
+          "weight_delta": 0.0028699060142108497
+        },
+        {
+          "issuer": "HASBRO INC",
+          "cusip": "418056107",
+          "shares": 5099124.0,
+          "value_usd": 447091192.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.006355353073950481
+        },
+        {
+          "issuer": "FEDEX FGHT HLDG CO INC",
+          "cusip": "314352105",
+          "shares": 3877565.0,
+          "value_usd": 424128060.0,
+          "title": "COMMON STOCK",
+          "put_call": null,
+          "weight_delta": 0.002781458097002679
         }
       ],
       "trimmed": [
         {
           "issuer": "VISA INC",
+          "cusip": "92826C839",
           "shares": 4307791.0,
           "value_usd": 1547918540.0,
           "title": "COM CL A",
-          "cusip": "92826C839",
-          "shares_delta": -2085813.0
+          "put_call": null,
+          "weight_delta": -0.015200885380476113
         },
         {
           "issuer": "SHERWIN WILLIAMS CO",
+          "cusip": "824348106",
           "shares": 2807581.0,
           "value_usd": 907606710.0,
           "title": "COM",
-          "cusip": "824348106",
-          "shares_delta": -1068298.0
-        },
-        {
-          "issuer": "AMAZON COM INC",
-          "shares": 2922742.0,
-          "value_usd": 728201169.0,
-          "title": "COM",
-          "cusip": "023135106",
-          "shares_delta": -778120.0
+          "put_call": null,
+          "weight_delta": -0.01029141971724485
         },
         {
           "issuer": "META PLATFORMS INC",
+          "cusip": "30303M102",
           "shares": 922538.0,
           "value_usd": 669006107.0,
           "title": "CL A",
-          "cusip": "30303M102",
-          "shares_delta": -945081.0
+          "put_call": null,
+          "weight_delta": -0.00953310727909635
         },
         {
           "issuer": "THERMO FISHER SCIENTIFIC INC",
+          "cusip": "883556102",
           "shares": 919626.0,
           "value_usd": 620793531.0,
           "title": "COM",
-          "cusip": "883556102",
-          "shares_delta": -1017789.0
+          "put_call": null,
+          "weight_delta": -0.008707707347754948
+        },
+        {
+          "issuer": "FERRARI N V",
+          "cusip": "N3167Y103",
+          "shares": 1442981.0,
+          "value_usd": 566053568.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.005979467033714537
         }
       ],
       "exited": [
         {
           "issuer": "SCHWAB CHARLES CORP",
+          "cusip": "808513105",
           "shares": 10638869.0,
           "value_usd": 981648443.0,
           "title": "COM",
-          "cusip": "808513105"
+          "put_call": null
         },
         {
           "issuer": "JOHNSON CONTROLS INTERNATION",
+          "cusip": "G51502105",
           "shares": 4202694.0,
           "value_usd": 614055620.0,
           "title": "SHS",
-          "cusip": "G51502105"
+          "put_call": null
         },
         {
           "issuer": "UNION PAC CORP",
+          "cusip": "907818108",
           "shares": 2047332.0,
           "value_usd": 556874304.0,
           "title": "COM",
-          "cusip": "907818108"
+          "put_call": null
         },
         {
           "issuer": "MICROSOFT CORP",
+          "cusip": "594918104",
           "shares": 1458618.0,
           "value_usd": 544093686.0,
           "title": "COM",
-          "cusip": "594918104"
+          "put_call": null
         },
         {
           "issuer": "INTERACTIVE BROKERS GROUP IN",
+          "cusip": "45841N107",
           "shares": 4830748.0,
           "value_usd": 420468306.0,
           "title": "COM CL A",
-          "cusip": "45841N107"
+          "put_call": null
         }
       ]
     },
@@ -996,134 +1019,196 @@
       "report_date": "2026-09-30",
       "total_usd": 20173101170.0,
       "n_positions": 45,
+      "n_options": 0,
       "new": [
         {
           "issuer": "FERRARI N V",
+          "cusip": "N3167Y103",
           "shares": 602700.0,
           "value_usd": 236770695.0,
           "title": "COM",
-          "cusip": "N3167Y103"
+          "put_call": null
         },
         {
           "issuer": "BENDING SPOONS SPA",
+          "cusip": "T19377109",
           "shares": 600000.0,
           "value_usd": 19992000.0,
           "title": "COM SHS",
-          "cusip": "T19377109"
+          "put_call": null
         }
       ],
       "added": [
         {
           "issuer": "NVIDIA CORPORATION",
+          "cusip": "67066G104",
           "shares": 12000000.0,
           "value_usd": 2740560000.0,
           "title": "COM",
-          "cusip": "67066G104",
-          "shares_delta": 801227.0
+          "put_call": null,
+          "weight_delta": 0.0424150866161325
+        },
+        {
+          "issuer": "META PLATFORMS INC",
+          "cusip": "30303M102",
+          "shares": 2248337.0,
+          "value_usd": 1630449026.0,
+          "title": "CL A",
+          "put_call": null,
+          "weight_delta": 0.014510614160277796
+        },
+        {
+          "issuer": "MICROSOFT CORP",
+          "cusip": "594918104",
+          "shares": 2266913.0,
+          "value_usd": 1162699678.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.022375473204894407
+        },
+        {
+          "issuer": "CORPAY INC",
+          "cusip": "219948106",
+          "shares": 2149877.0,
+          "value_usd": 835442202.0,
+          "title": "COM SHS",
+          "put_call": null,
+          "weight_delta": 0.01153692034964103
         },
         {
           "issuer": "CEREBRAS SYSTEMS INC",
+          "cusip": "15675D103",
           "shares": 4446347.0,
           "value_usd": 789893545.0,
           "title": "COM CL A",
-          "cusip": "15675D103",
-          "shares_delta": 1447347.0
+          "put_call": null,
+          "weight_delta": 0.011518693353828713
         },
         {
           "issuer": "INTEL CORP",
+          "cusip": "458140100",
           "shares": 5544368.0,
           "value_usd": 666599365.0,
           "title": "COM",
-          "cusip": "458140100",
-          "shares_delta": 1291678.0
+          "put_call": null,
+          "weight_delta": 0.00828309441765454
         },
         {
           "issuer": "MERCADOLIBRE INC",
+          "cusip": "58733R102",
           "shares": 244626.0,
           "value_usd": 422843380.0,
           "title": "COM",
-          "cusip": "58733R102",
-          "shares_delta": 91500.0
+          "put_call": null,
+          "weight_delta": 0.010122628253891354
+        },
+        {
+          "issuer": "ADVANCED MICRO DEVICES INC",
+          "cusip": "007903107",
+          "shares": 674727.0,
+          "value_usd": 412770990.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.004117374040828115
+        },
+        {
+          "issuer": "VISA INC",
+          "cusip": "92826C839",
+          "shares": 798697.0,
+          "value_usd": 286995793.0,
+          "title": "COM CL A",
+          "put_call": null,
+          "weight_delta": 0.0028001456174165506
         },
         {
           "issuer": "DANAHER CORP DEL",
+          "cusip": "235851102",
           "shares": 1268800.0,
           "value_usd": 281102640.0,
           "title": "COM",
-          "cusip": "235851102",
-          "shares_delta": 812800.0
+          "put_call": null,
+          "weight_delta": 0.010312616866158739
         }
       ],
       "trimmed": [
         {
-          "issuer": "META PLATFORMS INC",
-          "shares": 2248337.0,
-          "value_usd": 1630449026.0,
-          "title": "CL A",
-          "cusip": "30303M102",
-          "shares_delta": -574843.0
-        },
-        {
           "issuer": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "cusip": "874039100",
           "shares": 3133924.0,
           "value_usd": 1429664790.0,
           "title": "SPONSORED ADS",
-          "cusip": "874039100",
-          "shares_delta": -1747084.0
+          "put_call": null,
+          "weight_delta": -0.02633100246708199
         },
         {
           "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
           "shares": 3349218.0,
           "value_usd": 1152398929.0,
           "title": "CAP STK CL A",
-          "cusip": "02079K305",
-          "shares_delta": -2456469.0
+          "put_call": null,
+          "weight_delta": -0.029390244250638485
         },
         {
           "issuer": "LAM RESEARCH CORP",
+          "cusip": "512807306",
           "shares": 2193339.0,
           "value_usd": 720533795.0,
           "title": "COM NEW",
-          "cusip": "512807306",
-          "shares_delta": -970156.0
+          "put_call": null,
+          "weight_delta": -0.02144471631463852
         },
         {
           "issuer": "SEA LTD",
+          "cusip": "81141R100",
           "shares": 7107616.0,
           "value_usd": 691997494.0,
           "title": "SPONSORD ADS",
-          "cusip": "81141R100",
-          "shares_delta": -5451536.0
+          "put_call": null,
+          "weight_delta": -0.01588333962070987
+        },
+        {
+          "issuer": "APPLIED MATLS INC",
+          "cusip": "038222105",
+          "shares": 1201364.0,
+          "value_usd": 614353522.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.018754151114583388
         }
       ],
       "exited": [
         {
           "issuer": "CHIME FINL INC",
+          "cusip": "16935C109",
           "shares": 5284045.0,
           "value_usd": 108217240.0,
           "title": "COM SHS CL A",
-          "cusip": "16935C109"
+          "put_call": null
         },
         {
           "issuer": "APPLIED DIGITAL CORP",
+          "cusip": "038169207",
           "shares": 885000.0,
           "value_usd": 33010500.0,
           "title": "COM NEW",
-          "cusip": "038169207"
+          "put_call": null
         },
         {
           "issuer": "CIPHER DIGITAL INC",
+          "cusip": "17253J106",
           "shares": 927000.0,
           "value_usd": 22711500.0,
           "title": "COM",
-          "cusip": "17253J106"
+          "put_call": null
         },
         {
           "issuer": "CORE SCIENTIFIC INC NEW",
+          "cusip": "21874A106",
           "shares": 817000.0,
           "value_usd": 20907030.0,
           "title": "COM",
-          "cusip": "21874A106"
+          "put_call": null
         }
       ]
     },
@@ -1134,183 +1219,206 @@
       "weight": 1,
       "filing_date": "2026-11-13",
       "report_date": "2026-09-30",
-      "total_usd": 17374380716.0,
+      "total_usd": 17373614456.0,
       "n_positions": 181,
+      "n_options": 1,
       "new": [
         {
           "issuer": "Freenome Inc",
+          "cusip": "35661P100",
           "shares": 2787707.0,
           "value_usd": 43906384.0,
           "title": "Common Stock",
-          "cusip": "35661P100"
+          "put_call": null
         },
         {
           "issuer": "Securitize Corp",
+          "cusip": "81517B101",
           "shares": 2583728.0,
           "value_usd": 37696592.0,
           "title": "Common Stock",
-          "cusip": "81517B101"
+          "put_call": null
         },
         {
           "issuer": "ARK Active Autocallable Income",
+          "cusip": "00214Q724",
           "shares": 1470005.0,
           "value_usd": 29782301.0,
           "title": "ETP",
-          "cusip": "00214Q724"
+          "put_call": null
         },
         {
           "issuer": "Scribe Therapeutics Inc",
+          "cusip": "811033109",
           "shares": 786921.0,
           "value_usd": 14483278.0,
           "title": "Common Stock",
-          "cusip": "811033109"
+          "put_call": null
         },
         {
           "issuer": "Futu Holdings Ltd",
+          "cusip": "36118L106",
           "shares": 117127.0,
           "value_usd": 12948390.0,
           "title": "ADR",
-          "cusip": "36118L106"
+          "put_call": null
         }
       ],
       "added": [
         {
-          "issuer": "Tesla Inc",
-          "shares": 3371681.0,
-          "value_usd": 1196306136.0,
+          "issuer": "Twist Bioscience Corp",
+          "cusip": "90184D100",
+          "shares": 3398057.0,
+          "value_usd": 656640575.0,
           "title": "Common Stock",
-          "cusip": "88160R101",
-          "shares_delta": 611881.0
-        },
-        {
-          "issuer": "Space Exploration Technologies",
-          "shares": 6746417.0,
-          "value_usd": 1017764417.0,
-          "title": "Common Stock",
-          "cusip": "84615Q103",
-          "shares_delta": 2268404.0
+          "put_call": null,
+          "weight_delta": 0.00740431096871005
         },
         {
           "issuer": "NVIDIA Corp",
+          "cusip": "67066G104",
           "shares": 2561223.0,
           "value_usd": 584932116.0,
           "title": "Common Stock",
-          "cusip": "67066G104",
-          "shares_delta": 1179976.0
+          "put_call": null,
+          "weight_delta": 0.0157239060521614
+        },
+        {
+          "issuer": "10X Genomics Inc",
+          "cusip": "88025U109",
+          "shares": 6272998.0,
+          "value_usd": 566828112.0,
+          "title": "Common Stock",
+          "put_call": null,
+          "weight_delta": 0.007725431805019771
         },
         {
           "issuer": "Circle Internet Group Inc",
+          "cusip": "172573107",
           "shares": 6857482.0,
           "value_usd": 563479299.0,
           "title": "Common Stock",
-          "cusip": "172573107",
-          "shares_delta": 2299320.0
-        },
-        {
-          "issuer": "CRISPR Therapeutics AG",
-          "shares": 10056844.0,
-          "value_usd": 556344632.0,
-          "title": "Common Stock",
-          "cusip": "H17182108",
-          "shares_delta": 595905.0
+          "put_call": null,
+          "weight_delta": 0.013898028334202134
         },
         {
           "issuer": "Coinbase Global Inc",
+          "cusip": "19260Q107",
           "shares": 2927800.0,
           "value_usd": 545771189.0,
           "title": "Common Stock",
-          "cusip": "19260Q107",
-          "shares_delta": 416481.0
-        },
-        {
-          "issuer": "Amazon.com Inc",
-          "shares": 1697749.0,
-          "value_usd": 422994246.0,
-          "title": "Common Stock",
-          "cusip": "023135106",
-          "shares_delta": 106572.0
+          "put_call": null,
+          "weight_delta": 0.00757740700527056
         },
         {
           "issuer": "CoreWeave Inc",
+          "cusip": "21873S108",
           "shares": 4210433.0,
           "value_usd": 366812897.0,
           "title": "Common Stock",
-          "cusip": "21873S108",
-          "shares_delta": 1553241.0
+          "put_call": null,
+          "weight_delta": 0.003940400244053406
         },
         {
           "issuer": "Meta Platforms Inc",
+          "cusip": "30303M102",
           "shares": 489941.0,
           "value_usd": 355295103.0,
           "title": "Common Stock",
-          "cusip": "30303M102",
-          "shares_delta": 250968.0
+          "put_call": null,
+          "weight_delta": 0.011710475748971978
         },
         {
           "issuer": "Block Inc",
+          "cusip": "852234103",
           "shares": 4621881.0,
           "value_usd": 339846908.0,
           "title": "Common Stock",
-          "cusip": "852234103",
-          "shares_delta": 1523908.0
+          "put_call": null,
+          "weight_delta": 0.004274449749758056
+        },
+        {
+          "issuer": "Broadcom Inc",
+          "cusip": "11135F101",
+          "shares": 782119.0,
+          "value_usd": 274672400.0,
+          "title": "Common Stock",
+          "put_call": null,
+          "weight_delta": 0.005822738072815598
+        },
+        {
+          "issuer": "Cerebras Systems Inc",
+          "cusip": "15675D103",
+          "shares": 1489007.0,
+          "value_usd": 264522069.0,
+          "title": "Common Stock",
+          "put_call": null,
+          "weight_delta": 0.00425428673398995
         }
       ],
       "trimmed": [
         {
-          "issuer": "Tempus AI Inc",
-          "shares": 9357545.0,
-          "value_usd": 766382941.0,
+          "issuer": "Advanced Micro Devices Inc",
+          "cusip": "007903107",
+          "shares": 675668.0,
+          "value_usd": 413346374.0,
           "title": "Common Stock",
-          "cusip": "88023B103",
-          "shares_delta": -665089.0
+          "put_call": null,
+          "weight_delta": -0.029631469231715588
         },
         {
-          "issuer": "Twist Bioscience Corp",
-          "shares": 3398057.0,
-          "value_usd": 656640575.0,
+          "issuer": "Beam Therapeutics Inc",
+          "cusip": "07373V105",
+          "shares": 11805372.0,
+          "value_usd": 288641356.0,
           "title": "Common Stock",
-          "cusip": "90184D100",
-          "shares_delta": -1151746.0
+          "put_call": null,
+          "weight_delta": -0.006192279110176141
         },
         {
-          "issuer": "10X Genomics Inc",
-          "shares": 6272998.0,
-          "value_usd": 566828112.0,
+          "issuer": "Teradyne Inc",
+          "cusip": "880770102",
+          "shares": 646911.0,
+          "value_usd": 259353089.0,
           "title": "Common Stock",
-          "cusip": "88025U109",
-          "shares_delta": -3730059.0
+          "put_call": null,
+          "weight_delta": -0.005327176371464402
         },
         {
-          "issuer": "Robinhood Markets Inc",
-          "shares": 4604197.0,
-          "value_usd": 517972160.0,
+          "issuer": "Intellia Therapeutics Inc",
+          "cusip": "45826J105",
+          "shares": 15925221.0,
+          "value_usd": 192058167.0,
           "title": "Common Stock",
-          "cusip": "770700102",
-          "shares_delta": -631834.0
+          "put_call": null,
+          "weight_delta": -0.0074842564849779344
         },
         {
-          "issuer": "Palantir Technologies Inc",
-          "shares": 2607717.0,
-          "value_usd": 487773444.0,
+          "issuer": "Absci Corp",
+          "cusip": "00091E109",
+          "shares": 11928917.0,
+          "value_usd": 128474441.0,
           "title": "Common Stock",
-          "cusip": "69608A108",
-          "shares_delta": -604569.0
+          "put_call": null,
+          "weight_delta": -0.002331416943088152
         }
       ],
       "exited": [
         {
           "issuer": "Strata Critical Medical Inc",
+          "cusip": "092667104",
           "shares": 2730855.0,
           "value_usd": 14391606.0,
           "title": "Common Stock",
-          "cusip": "092667104"
+          "put_call": null
         },
         {
           "issuer": "Honeywell International Inc",
+          "cusip": "438516205",
           "shares": 23262.0,
           "value_usd": 5208362.0,
           "title": "Common Stock",
-          "cusip": "438516205"
+          "put_call": null
         }
       ]
     },
@@ -1323,237 +1431,268 @@
       "report_date": "2026-09-30",
       "total_usd": 22985792515.0,
       "n_positions": 974,
+      "n_options": 0,
       "new": [
         {
           "issuer": "DOMINION ENERGY INC",
+          "cusip": "25746U109",
           "shares": 1516165.0,
           "value_usd": 91758306.0,
           "title": "COM",
-          "cusip": "25746U109"
+          "put_call": null
         },
         {
           "issuer": "OCCIDENTAL PETE CORP",
+          "cusip": "674599105",
           "shares": 1550459.0,
           "value_usd": 85771392.0,
           "title": "COM",
-          "cusip": "674599105"
+          "put_call": null
         },
         {
           "issuer": "SYNAPTICS INC",
+          "cusip": "87157D109",
           "shares": 772693.0,
           "value_usd": 78347207.0,
           "title": "COM",
-          "cusip": "87157D109"
+          "put_call": null
         },
         {
           "issuer": "FORTINET INC",
+          "cusip": "34959E109",
           "shares": 421877.0,
           "value_usd": 75414733.0,
           "title": "COM",
-          "cusip": "34959E109"
+          "put_call": null
         },
         {
           "issuer": "CISCO SYS INC",
+          "cusip": "17275R102",
           "shares": 661484.0,
           "value_usd": 71195523.0,
           "title": "COM",
-          "cusip": "17275R102"
+          "put_call": null
         },
         {
           "issuer": "MASTERCARD INCORPORATED",
+          "cusip": "57636Q104",
           "shares": 93267.0,
           "value_usd": 51433953.0,
           "title": "CL A",
-          "cusip": "57636Q104"
+          "put_call": null
         },
         {
           "issuer": "RUBRIK INC.",
+          "cusip": "781154109",
           "shares": 440392.0,
           "value_usd": 50411672.0,
           "title": "CL A",
-          "cusip": "781154109"
+          "put_call": null
         },
         {
           "issuer": "ENTERGY CORP NEW",
+          "cusip": "29364G103",
           "shares": 441994.0,
           "value_usd": 43872324.0,
           "title": "COM",
-          "cusip": "29364G103"
+          "put_call": null
         },
         {
           "issuer": "TEVA PHARMACEUTICAL INDS LTD",
+          "cusip": "M8769Q102",
           "shares": 982873.0,
           "value_usd": 38921771.0,
           "title": "SHS",
-          "cusip": "M8769Q102"
+          "put_call": null
         },
         {
           "issuer": "JAZZ PHARMACEUTICALS PLC",
+          "cusip": "G50871105",
           "shares": 145155.0,
           "value_usd": 33606286.0,
           "title": "SHS USD",
-          "cusip": "G50871105"
+          "put_call": null
         }
       ],
       "added": [
         {
-          "issuer": "LAM RESEARCH CORP",
-          "shares": 1059885.0,
-          "value_usd": 348182821.0,
-          "title": "COM NEW",
-          "cusip": "512807306",
-          "shares_delta": 121661.0
-        },
-        {
           "issuer": "APPLIED MATLS INC",
+          "cusip": "038222105",
           "shares": 563379.0,
           "value_usd": 288100753.0,
           "title": "COM",
-          "cusip": "038222105",
-          "shares_delta": 271953.0
+          "put_call": null,
+          "weight_delta": 0.003890103864987412
         },
         {
           "issuer": "MICRON TECHNOLOGY INC",
+          "cusip": "595112103",
           "shares": 237119.0,
           "value_usd": 252557818.0,
           "title": "COM",
-          "cusip": "595112103",
-          "shares_delta": 120453.0
+          "put_call": null,
+          "weight_delta": 0.005463032894157786
         },
         {
           "issuer": "APPLOVIN CORP",
+          "cusip": "03831W108",
           "shares": 683040.0,
           "value_usd": 198375307.0,
           "title": "COM CL A",
-          "cusip": "03831W108",
-          "shares_delta": 536438.0
+          "put_call": null,
+          "weight_delta": 0.005531662150883007
         },
         {
           "issuer": "SHELL PLC",
+          "cusip": "780259305",
           "shares": 2061329.0,
           "value_usd": 195929321.0,
           "title": "SPON ADS",
-          "cusip": "780259305",
-          "shares_delta": 535166.0
+          "put_call": null,
+          "weight_delta": 0.003669227742789693
         },
         {
           "issuer": "VANGUARD INTL EQUITY INDEX F",
+          "cusip": "922042858",
           "shares": 3176858.0,
           "value_usd": 188419448.0,
           "title": "FTSE EMR MKT ETF",
-          "cusip": "922042858",
-          "shares_delta": 430039.0
+          "put_call": null,
+          "weight_delta": 0.0014710465841808133
         },
         {
           "issuer": "QUALCOMM INC",
+          "cusip": "747525103",
           "shares": 878115.0,
           "value_usd": 161608285.0,
           "title": "COM",
-          "cusip": "747525103",
-          "shares_delta": 715649.0
+          "put_call": null,
+          "weight_delta": 0.0057991695417024085
         },
         {
           "issuer": "META PLATFORMS INC",
+          "cusip": "30303M102",
           "shares": 220004.0,
           "value_usd": 159542501.0,
           "title": "CL A",
-          "cusip": "30303M102",
-          "shares_delta": 109921.0
+          "put_call": null,
+          "weight_delta": 0.004397086653814991
         },
         {
           "issuer": "PETROLEO BRASILEIRO S A",
+          "cusip": "71654V408",
           "shares": 7605722.0,
           "value_usd": 158731418.0,
           "title": "SPONSORED ADR",
-          "cusip": "71654V408",
-          "shares_delta": 1081169.0
+          "put_call": null,
+          "weight_delta": 0.0025802132093146477
         },
         {
           "issuer": "ALTRIA GROUP INC",
+          "cusip": "02209S103",
           "shares": 2100697.0,
           "value_usd": 141460936.0,
           "title": "COM",
-          "cusip": "02209S103",
-          "shares_delta": 373481.0
+          "put_call": null,
+          "weight_delta": 0.0010561170086441241
+        },
+        {
+          "issuer": "ISHARES INC",
+          "cusip": "46434G103",
+          "shares": 1649659.0,
+          "value_usd": 133886324.0,
+          "title": "CORE MSCI EMKT",
+          "put_call": null,
+          "weight_delta": 0.0013107126398056446
         }
       ],
       "trimmed": [
         {
           "issuer": "STATE STR SPDR S&P 500 ETF T",
+          "cusip": "78462F103",
           "shares": 3403317.0,
           "value_usd": 2595471644.0,
           "title": "TR UNIT",
-          "cusip": "78462F103",
-          "shares_delta": -1916991.0
+          "put_call": null,
+          "weight_delta": -0.05007316670328979
         },
         {
           "issuer": "ISHARES TR",
+          "cusip": "464287200",
           "shares": 1508053.0,
           "value_usd": 1154942390.0,
           "title": "CORE S&P500 ETF",
-          "cusip": "464287200",
-          "shares_delta": -1494233.0
+          "put_call": null,
+          "weight_delta": -0.04199127550475389
         },
         {
-          "issuer": "NVIDIA CORPORATION",
-          "shares": 2688221.0,
-          "value_usd": 613935912.0,
+          "issuer": "AMAZON COM INC",
+          "cusip": "023135106",
+          "shares": 970756.0,
+          "value_usd": 241863857.0,
           "title": "COM",
-          "cusip": "67066G104",
-          "shares_delta": -1177974.0
+          "put_call": null,
+          "weight_delta": -0.009282054633460048
         },
         {
-          "issuer": "ADVANCED MICRO DEVICES INC",
-          "shares": 491337.0,
-          "value_usd": 300580323.0,
-          "title": "COM",
-          "cusip": "007903107",
-          "shares_delta": -47295.0
+          "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
+          "shares": 460233.0,
+          "value_usd": 158356971.0,
+          "title": "CAP STK CL A",
+          "put_call": null,
+          "weight_delta": -0.012494657646093041
         },
         {
-          "issuer": "NEWMONT CORP",
-          "shares": 2103682.0,
-          "value_usd": 242638682.0,
+          "issuer": "MICROSOFT CORP",
+          "cusip": "594918104",
+          "shares": 221261.0,
+          "value_usd": 113484767.0,
           "title": "COM",
-          "cusip": "651639106",
-          "shares_delta": -591488.0
+          "put_call": null,
+          "weight_delta": -0.005956762617013146
         }
       ],
       "exited": [
         {
           "issuer": "UNION PAC CORP",
+          "cusip": "907818108",
           "shares": 514266.0,
           "value_usd": 139880352.0,
           "title": "COM",
-          "cusip": "907818108"
+          "put_call": null
         },
         {
           "issuer": "PACCAR INC",
+          "cusip": "693718108",
           "shares": 946107.0,
           "value_usd": 113646373.0,
           "title": "COM",
-          "cusip": "693718108"
+          "put_call": null
         },
         {
           "issuer": "NUTANIX INC",
+          "cusip": "67059N108",
           "shares": 998761.0,
           "value_usd": 50896861.0,
           "title": "CL A",
-          "cusip": "67059N108"
+          "put_call": null
         },
         {
           "issuer": "TEVA PHARMACEUTICAL INDS LTD",
+          "cusip": "881624209",
           "shares": 1326678.0,
           "value_usd": 44947851.0,
           "title": "SPONSORED ADS",
-          "cusip": "881624209"
+          "put_call": null
         },
         {
           "issuer": "S&P GLOBAL INC",
+          "cusip": "78409V104",
           "shares": 95012.0,
           "value_usd": 38694587.0,
           "title": "COM",
-          "cusip": "78409V104"
+          "put_call": null
         }
       ]
     },
@@ -1566,237 +1705,268 @@
       "report_date": "2026-09-30",
       "total_usd": 73424247652.0,
       "n_positions": 3151,
+      "n_options": 0,
       "new": [
         {
           "issuer": "SPACE EXPLORATION TECHN CORP",
+          "cusip": "84615Q103",
           "shares": 4113200.0,
           "value_usd": 620517529.0,
           "title": "CLASS A COM STK",
-          "cusip": "84615Q103"
+          "put_call": null
         },
         {
           "issuer": "BANK OF AMER CORP",
+          "cusip": "060505104",
           "shares": 6453339.0,
           "value_usd": 351255752.0,
           "title": "COM",
-          "cusip": "060505104"
+          "put_call": null
         },
         {
           "issuer": "GOLDMAN SACHS GROUP INC",
+          "cusip": "38141G104",
           "shares": 271932.0,
           "value_usd": 244837610.0,
           "title": "COM",
-          "cusip": "38141G104"
+          "put_call": null
         },
         {
           "issuer": "VANECK ETF TRUST",
+          "cusip": "92189F676",
           "shares": 305332.0,
           "value_usd": 185947188.0,
           "title": "SEMICONDUCTR ETF",
-          "cusip": "92189F676"
+          "put_call": null
         },
         {
           "issuer": "BOOKING HOLDINGS INC",
+          "cusip": "09857L108",
           "shares": 1121021.0,
           "value_usd": 182625629.0,
           "title": "COM",
-          "cusip": "09857L108"
+          "put_call": null
         },
         {
           "issuer": "HOME DEPOT INC",
+          "cusip": "437076102",
           "shares": 562640.0,
           "value_usd": 160065454.0,
           "title": "COM",
-          "cusip": "437076102"
+          "put_call": null
         },
         {
           "issuer": "APPLOVIN CORP",
+          "cusip": "03831W108",
           "shares": 527101.0,
           "value_usd": 153086053.0,
           "title": "COM CL A",
-          "cusip": "03831W108"
+          "put_call": null
         },
         {
           "issuer": "MORGAN STANLEY",
+          "cusip": "617446448",
           "shares": 758983.0,
           "value_usd": 142749523.0,
           "title": "COM NEW",
-          "cusip": "617446448"
+          "put_call": null
         },
         {
           "issuer": "UBER TECHNOLOGIES INC",
+          "cusip": "90353T100",
           "shares": 2013200.0,
           "value_usd": 137924332.0,
           "title": "COM",
-          "cusip": "90353T100"
+          "put_call": null
         },
         {
           "issuer": "ANALOG DEVICES INC",
+          "cusip": "032654105",
           "shares": 325795.0,
           "value_usd": 129246134.0,
           "title": "COM",
-          "cusip": "032654105"
+          "put_call": null
         }
       ],
       "added": [
         {
           "issuer": "MICRON TECHNOLOGY INC",
+          "cusip": "595112103",
           "shares": 1520639.0,
           "value_usd": 1619650963.0,
           "title": "COM",
-          "cusip": "595112103",
-          "shares_delta": 1309059.0
+          "put_call": null,
+          "weight_delta": 0.01869565392697483
         },
         {
           "issuer": "ADVANCED MICRO DEVICES INC",
+          "cusip": "007903107",
           "shares": 1995101.0,
           "value_usd": 1205536416.0,
           "title": "COM",
-          "cusip": "007903107",
-          "shares_delta": 1165404.0
+          "put_call": null,
+          "weight_delta": 0.010031669890921663
         },
         {
           "issuer": "UNITEDHEALTH GROUP INC",
+          "cusip": "91324P102",
           "shares": 2226720.0,
           "value_usd": 817384838.0,
           "title": "COM",
-          "cusip": "91324P102",
-          "shares_delta": 1859706.0
+          "put_call": null,
+          "weight_delta": 0.009031743499754014
         },
         {
-          "issuer": "SEAGATE TECHNOLOGY HLDNGS PL",
-          "shares": 546173.0,
-          "value_usd": 503757205.0,
-          "title": "ORD SHS",
-          "cusip": "G7997R103",
-          "shares_delta": 88820.0
+          "issuer": "CORCEPT THERAPEUTICS INC",
+          "cusip": "218352102",
+          "shares": 4850083.0,
+          "value_usd": 558875064.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0013115051104860744
         },
         {
           "issuer": "SANDISK CORP",
+          "cusip": "80004C200",
           "shares": 276460.0,
           "value_usd": 481009989.0,
           "title": "COM",
-          "cusip": "80004C200",
-          "shares_delta": 271480.0
+          "put_call": null,
+          "weight_delta": 0.006395177237731353
         },
         {
           "issuer": "AIRBNB INC",
+          "cusip": "009066101",
           "shares": 2676761.0,
           "value_usd": 430021826.0,
           "title": "COM CL A",
-          "cusip": "009066101",
-          "shares_delta": 1134120.0
+          "put_call": null,
+          "weight_delta": 0.0028167614195964887
+        },
+        {
+          "issuer": "EVERPURE INC",
+          "cusip": "74624M102",
+          "shares": 3268934.0,
+          "value_usd": 427511189.0,
+          "title": "CL A",
+          "put_call": null,
+          "weight_delta": 0.0018566789599584934
         },
         {
           "issuer": "CHARLES SCHWAB CORP (THE)",
+          "cusip": "808513105",
           "shares": 4284241.0,
           "value_usd": 418741715.0,
           "title": "COM",
-          "cusip": "808513105",
-          "shares_delta": 2373100.0
+          "put_call": null,
+          "weight_delta": 0.0032747026670413414
         },
         {
           "issuer": "NIKE INC",
+          "cusip": "654106103",
           "shares": 11242321.0,
           "value_usd": 397906985.0,
           "title": "CL B",
-          "cusip": "654106103",
-          "shares_delta": 7172121.0
+          "put_call": null,
+          "weight_delta": 0.003118451264921501
         },
         {
           "issuer": "DELL TECHNOLOGIES INC",
+          "cusip": "24703L202",
           "shares": 680952.0,
           "value_usd": 363283879.0,
           "title": "CL C",
-          "cusip": "24703L202",
-          "shares_delta": 34275.0
-        },
-        {
-          "issuer": "AUTOZONE INC",
-          "shares": 123030.0,
-          "value_usd": 348177361.0,
-          "title": "COM",
-          "cusip": "053332102",
-          "shares_delta": 38770.0
+          "put_call": null,
+          "weight_delta": 0.0011054976399869068
         }
       ],
       "trimmed": [
         {
-          "issuer": "INTEL CORP",
-          "shares": 6941236.0,
-          "value_usd": 834545560.0,
-          "title": "COM",
-          "cusip": "458140100",
-          "shares_delta": -380692.0
-        },
-        {
-          "issuer": "VERISIGN INC",
-          "shares": 2301071.0,
-          "value_usd": 648925033.0,
-          "title": "COM",
-          "cusip": "92343E102",
-          "shares_delta": -148700.0
-        },
-        {
-          "issuer": "CORCEPT THERAPEUTICS INC",
-          "shares": 4850083.0,
-          "value_usd": 558875064.0,
-          "title": "COM",
-          "cusip": "218352102",
-          "shares_delta": -411545.0
-        },
-        {
-          "issuer": "KINROSS GOLD CORP",
-          "shares": 21399313.0,
-          "value_usd": 515295457.0,
-          "title": "COM",
-          "cusip": "496902404",
-          "shares_delta": -3347900.0
-        },
-        {
-          "issuer": "WAYFAIR INC",
-          "shares": 4286926.0,
-          "value_usd": 439667131.0,
+          "issuer": "PALANTIR TECHNOLOGIES INC",
+          "cusip": "69608A108",
+          "shares": 2221974.0,
+          "value_usd": 415619954.0,
           "title": "CL A",
-          "cusip": "94419L101",
-          "shares_delta": -227500.0
+          "put_call": null,
+          "weight_delta": -0.0064990376702438865
+        },
+        {
+          "issuer": "TEXAS INSTRS INC",
+          "cusip": "882508104",
+          "shares": 1088400.0,
+          "value_usd": 304849956.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0016032138791702523
+        },
+        {
+          "issuer": "STERLING INFRASTRUCTURE INC",
+          "cusip": "859241101",
+          "shares": 618734.0,
+          "value_usd": 304281007.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0036254641265697192
+        },
+        {
+          "issuer": "WESTERN DIGITAL CORP",
+          "cusip": "958102105",
+          "shares": 582633.0,
+          "value_usd": 264783393.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0011212022787741374
+        },
+        {
+          "issuer": "ALKERMES PLC",
+          "cusip": "G01767105",
+          "shares": 6493828.0,
+          "value_usd": 263129911.0,
+          "title": "SHS",
+          "put_call": null,
+          "weight_delta": -0.0010779745285953964
         }
       ],
       "exited": [
         {
           "issuer": "BLACKSTONE INC",
+          "cusip": "09260D107",
           "shares": 1570300.0,
           "value_usd": 184777201.0,
           "title": "COM",
-          "cusip": "09260D107"
+          "put_call": null
         },
         {
           "issuer": "STATE STR SPDR S&P 500 ETF T",
+          "cusip": "78462F103",
           "shares": 219040.0,
           "value_usd": 163572501.0,
           "title": "TR UNIT",
-          "cusip": "78462F103"
+          "put_call": null
         },
         {
           "issuer": "MARVELL TECHNOLOGY INC",
+          "cusip": "573874104",
           "shares": 505425.0,
           "value_usd": 150561053.0,
           "title": "COM",
-          "cusip": "573874104"
+          "put_call": null
         },
         {
           "issuer": "DANAHER CORP DEL",
+          "cusip": "235851102",
           "shares": 760636.0,
           "value_usd": 144885945.0,
           "title": "COM",
-          "cusip": "235851102"
+          "put_call": null
         },
         {
           "issuer": "AGNICO EAGLE MINES LTD",
+          "cusip": "008474108",
           "shares": 496541.0,
           "value_usd": 77028405.0,
           "title": "COM",
-          "cusip": "008474108"
+          "put_call": null
         }
       ]
     },
@@ -1807,239 +1977,270 @@
       "weight": 0,
       "filing_date": "2026-11-16",
       "report_date": "2026-09-30",
-      "total_usd": 141912496371.0,
-      "n_positions": 3923,
+      "total_usd": 137680177265.0,
+      "n_positions": 3877,
+      "n_options": 953,
       "new": [
         {
+          "issuer": "VANECK ETF TRUST",
+          "cusip": "92189F676",
+          "shares": 709764.0,
+          "value_usd": 432246276.0,
+          "title": "SEMICONDUCTR ETF",
+          "put_call": null
+        },
+        {
           "issuer": "SK HYNIX INC",
+          "cusip": "78392B206",
           "shares": 1219452.0,
           "value_usd": 224562086.0,
           "title": "AMERICAN DEPOSIT",
-          "cusip": "78392B206"
+          "put_call": null
         },
         {
           "issuer": "VANGUARD SPECIALIZED FUNDS",
+          "cusip": "921908844",
           "shares": 760903.0,
           "value_usd": 177526279.0,
           "title": "DIV APP ETF",
-          "cusip": "921908844"
+          "put_call": null
         },
         {
           "issuer": "HIMS & HERS HEALTH INC",
-          "shares": 4379652.0,
-          "value_usd": 130469833.0,
+          "cusip": "433000106",
+          "shares": 4369652.0,
+          "value_usd": 130171933.0,
           "title": "COM CL A",
-          "cusip": "433000106"
+          "put_call": null
         },
         {
           "issuer": "ISHARES TR",
+          "cusip": "464287739",
           "shares": 1295430.0,
           "value_usd": 123117667.0,
           "title": "U.S. REAL ES ETF",
-          "cusip": "464287739"
+          "put_call": null
         },
         {
           "issuer": "ISHARES TR",
+          "cusip": "46434V621",
           "shares": 1359900.0,
           "value_usd": 102522861.0,
           "title": "CORE DIV GRWTH",
-          "cusip": "46434V621"
+          "put_call": null
         },
         {
           "issuer": "COLUMBIA FINL INC",
+          "cusip": "197914104",
           "shares": 8209404.0,
           "value_usd": 90796008.0,
           "title": "COM SHS",
-          "cusip": "197914104"
+          "put_call": null
         },
         {
           "issuer": "ISHARES TR",
+          "cusip": "464287523",
           "shares": 158416.0,
           "value_usd": 90081674.0,
           "title": "ISHARES SEMICDTR",
-          "cusip": "464287523"
+          "put_call": null
         },
         {
           "issuer": "DATADOG INC",
+          "cusip": "23804LAD5",
           "shares": 61668000.0,
           "value_usd": 88672417.0,
           "title": "NOTE 12/0",
-          "cusip": "23804LAD5"
+          "put_call": null
         },
         {
           "issuer": "PITNEY BOWES INC",
+          "cusip": "724479AS9",
           "shares": 65250000.0,
           "value_usd": 81835897.0,
           "title": "NOTE 1.500% 8/1",
-          "cusip": "724479AS9"
-        },
-        {
-          "issuer": "UNITY SOFTWARE INC",
-          "shares": 59000000.0,
-          "value_usd": 79114870.0,
-          "title": "NOTE 3/1",
-          "cusip": "91332UAH4"
+          "put_call": null
         }
       ],
       "added": [
         {
           "issuer": "NVIDIA CORPORATION",
-          "shares": 11079306.0,
-          "value_usd": 2530291904.0,
-          "title": "COM",
           "cusip": "67066G104",
-          "shares_delta": 4177332.0
+          "shares": 10481406.0,
+          "value_usd": 2393743502.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.00792319652025932
         },
         {
           "issuer": "MICROSOFT CORP",
-          "shares": 3657480.0,
-          "value_usd": 1875921492.0,
-          "title": "COM",
           "cusip": "594918104",
-          "shares_delta": 1775697.0
-        },
-        {
-          "issuer": "JPMORGAN CHASE & CO",
-          "shares": 3438933.0,
-          "value_usd": 1137702204.0,
+          "shares": 3462780.0,
+          "value_usd": 1776059862.0,
           "title": "COM",
-          "cusip": "46625H100",
-          "shares_delta": 437717.0
+          "put_call": null,
+          "weight_delta": 0.007764858093018263
         },
         {
-          "issuer": "ADVANCED MICRO DEVICES INC",
-          "shares": 1782713.0,
-          "value_usd": 1090592505.0,
-          "title": "COM",
-          "cusip": "007903107",
-          "shares_delta": 121594.0
-        },
-        {
-          "issuer": "ASML HLDG NV",
-          "shares": 600604.0,
-          "value_usd": 1088096249.0,
-          "title": "N Y REGISTRY SHS",
-          "cusip": "N07059210",
-          "shares_delta": 108799.0
-        },
-        {
-          "issuer": "COSTCO WHOLESALE CORPORATION",
-          "shares": 1180822.0,
-          "value_usd": 1074949499.0,
-          "title": "COM",
-          "cusip": "22160K105",
-          "shares_delta": 166791.0
-        },
-        {
-          "issuer": "ALPHABET INC",
-          "shares": 2795644.0,
-          "value_usd": 961925188.0,
-          "title": "CAP STK CL A",
-          "cusip": "02079K305",
-          "shares_delta": 338893.0
-        },
-        {
-          "issuer": "GOLDMAN SACHS GROUP INC",
-          "shares": 956750.0,
-          "value_usd": 861419430.0,
-          "title": "COM",
-          "cusip": "38141G104",
-          "shares_delta": 149905.0
+          "issuer": "CLOUDFLARE INC",
+          "cusip": "18915M107",
+          "shares": 2512906.0,
+          "value_usd": 872681996.0,
+          "title": "CL A COM",
+          "put_call": null,
+          "weight_delta": 0.001564807080732031
         },
         {
           "issuer": "INVESCO QQQ TR",
+          "cusip": "46090E103",
           "shares": 1148866.0,
           "value_usd": 849896601.0,
           "title": "UNIT SER 1",
-          "cusip": "46090E103",
-          "shares_delta": 511186.0
+          "put_call": null,
+          "weight_delta": 0.004382559279147961
         },
         {
-          "issuer": "T-MOBILE US INC",
-          "shares": 5163572.0,
-          "value_usd": 842075322.0,
+          "issuer": "CATERPILLAR INC",
+          "cusip": "149123101",
+          "shares": 996660.0,
+          "value_usd": 808081961.0,
           "title": "COM",
-          "cusip": "872590104",
-          "shares_delta": 719770.0
+          "put_call": null,
+          "weight_delta": 0.004494306169985637
+        },
+        {
+          "issuer": "AIRBNB INC",
+          "cusip": "009066101",
+          "shares": 5012469.0,
+          "value_usd": 805253145.0,
+          "title": "COM CL A",
+          "put_call": null,
+          "weight_delta": 0.0020255952934570666
+        },
+        {
+          "issuer": "BLACKROCK INC",
+          "cusip": "09290D101",
+          "shares": 713978.0,
+          "value_usd": 755595778.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0019762071218040445
+        },
+        {
+          "issuer": "SUPER MICRO COMPUTER INC",
+          "cusip": "86800U302",
+          "shares": 18387680.0,
+          "value_usd": 755182018.0,
+          "title": "COM NEW",
+          "put_call": null,
+          "weight_delta": 0.003325550380600334
+        },
+        {
+          "issuer": "COREWEAVE INC",
+          "cusip": "21873S108",
+          "shares": 8477085.0,
+          "value_usd": 738523645.0,
+          "title": "COM CL A",
+          "put_call": null,
+          "weight_delta": 0.0027939031533897167
+        },
+        {
+          "issuer": "COCA COLA CO",
+          "cusip": "191216100",
+          "shares": 8546405.0,
+          "value_usd": 735674542.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0051008682859848605
         }
       ],
       "trimmed": [
         {
           "issuer": "TESLA INC",
-          "shares": 2666247.0,
-          "value_usd": 946011098.0,
-          "title": "COM",
           "cusip": "88160R101",
-          "shares_delta": -334049.0
+          "shares": 2487347.0,
+          "value_usd": 882535589.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0026474551540918876
         },
         {
           "issuer": "AMAZON COM INC",
-          "shares": 3560751.0,
-          "value_usd": 887161112.0,
-          "title": "COM",
           "cusip": "023135106",
-          "shares_delta": -2287536.0
+          "shares": 3426651.0,
+          "value_usd": 853750097.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.004051811517706226
         },
         {
-          "issuer": "PALANTIR TECHNOLOGIES INC",
-          "shares": 3720844.0,
-          "value_usd": 695983870.0,
+          "issuer": "ROBLOX CORP",
+          "cusip": "771049103",
+          "shares": 13974093.0,
+          "value_usd": 592082320.0,
           "title": "CL A",
-          "cusip": "69608A108",
-          "shares_delta": -434809.0
-        },
-        {
-          "issuer": "INTERACTIVE BROKERS GROUP IN",
-          "shares": 7217283.0,
-          "value_usd": 616500314.0,
-          "title": "COM CL A",
-          "cusip": "45841N107",
-          "shares_delta": -1181417.0
+          "put_call": null,
+          "weight_delta": -0.0012032018787915691
         },
         {
           "issuer": "LOCKHEED MARTIN CORP",
-          "shares": 1136757.0,
-          "value_usd": 578893502.0,
-          "title": "COM",
           "cusip": "539830109",
-          "shares_delta": -441979.0
+          "shares": 1118757.0,
+          "value_usd": 569727002.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0018805459279136625
+        },
+        {
+          "issuer": "ABBOTT LABORATORIES",
+          "cusip": "002824100",
+          "shares": 5005388.0,
+          "value_usd": 494682496.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.001956123028908911
         }
       ],
       "exited": [
         {
           "issuer": "WESTERN DIGITAL CORP",
+          "cusip": "958102AT2",
           "shares": 88951000.0,
           "value_usd": 1497883248.0,
           "title": "NOTE 3.000%11/1",
-          "cusip": "958102AT2"
-        },
-        {
-          "issuer": "ISHARES TR",
-          "shares": 1464800.0,
-          "value_usd": 440099160.0,
-          "title": "RUSSELL 2000 ETF",
-          "cusip": "464287655"
+          "put_call": null
         },
         {
           "issuer": "VANECK ETF TRUST",
+          "cusip": "92189F106",
           "shares": 2764107.0,
           "value_usd": 208551873.0,
           "title": "GOLD MINERS ETF",
-          "cusip": "92189F106"
+          "put_call": null
         },
         {
           "issuer": "LUMENTUM HLDGS INC",
+          "cusip": "55024UAH2",
           "shares": 13852000.0,
           "value_usd": 170271554.0,
           "title": "NOTE 1.500%12/1",
-          "cusip": "55024UAH2"
+          "put_call": null
         },
         {
           "issuer": "ISHARES TR",
+          "cusip": "464288810",
           "shares": 2513300.0,
           "value_usd": 124182153.0,
           "title": "U.S. MED DVC ETF",
-          "cusip": "464288810"
+          "put_call": null
+        },
+        {
+          "issuer": "SELECT SECTOR SPDR TR",
+          "cusip": "81369Y209",
+          "shares": 562031.0,
+          "value_usd": 89171838.0,
+          "title": "ST STR CARE ETF",
+          "put_call": null
         }
       ]
     },
@@ -2050,239 +2251,270 @@
       "weight": 0,
       "filing_date": "2026-11-16",
       "report_date": "2026-09-30",
-      "total_usd": 899604780240.0,
-      "n_positions": 7241,
+      "total_usd": 182485092392.0,
+      "n_positions": 6483,
+      "n_options": 7360,
       "new": [
         {
-          "issuer": "EXXONMOBIL HOLDINGS CORP",
-          "shares": 12718897.0,
-          "value_usd": 2070000487.0,
-          "title": "COM SHS",
-          "cusip": "30233Q108"
+          "issuer": "ARK ETF TR",
+          "cusip": "00214Q104",
+          "shares": 10014859.0,
+          "value_usd": 892323937.0,
+          "title": "INNOVATION ETF",
+          "put_call": null
         },
         {
-          "issuer": "SK HYNIX INC",
-          "shares": 10306591.0,
-          "value_usd": 1897958733.0,
-          "title": "AMERICAN DEPOSIT",
-          "cusip": "78392B206"
+          "issuer": "EXXONMOBIL HOLDINGS CORP",
+          "cusip": "30233Q108",
+          "shares": 2131797.0,
+          "value_usd": 346949962.0,
+          "title": "COM SHS",
+          "put_call": null
         },
         {
           "issuer": "THE ALGER ETF TRUST",
+          "cusip": "015564503",
           "shares": 5825444.0,
           "value_usd": 270708383.0,
           "title": "AI ENABLERS ADOP",
-          "cusip": "015564503"
+          "put_call": null
+        },
+        {
+          "issuer": "ROCKET LAB CORP",
+          "cusip": "773121108",
+          "shares": 3177057.0,
+          "value_usd": 221377332.0,
+          "title": "COM",
+          "put_call": null
+        },
+        {
+          "issuer": "MAGNOLIA OIL & GAS CORP",
+          "cusip": "559663109",
+          "shares": 8089823.0,
+          "value_usd": 190029942.0,
+          "title": "CL A",
+          "put_call": null
         },
         {
           "issuer": "NEBIUS GROUP N.V.",
+          "cusip": "63954QAG1",
           "shares": 100000000.0,
           "value_usd": 185123671.0,
           "title": "NOTE 1.000% 9/1",
-          "cusip": "63954QAG1"
-        },
-        {
-          "issuer": "DIREXION SHARES ETF TRUST",
-          "shares": 4700100.0,
-          "value_usd": 155479308.0,
-          "title": "DAI SEM 3X ETF",
-          "cusip": "25461H291"
-        },
-        {
-          "issuer": "TEVA PHARMACEUTICAL INDS LTD",
-          "shares": 3370367.0,
-          "value_usd": 133466533.0,
-          "title": "SHS",
-          "cusip": "M8769Q102"
+          "put_call": null
         },
         {
           "issuer": "CAPITAL GROUP GROWTH ETF",
+          "cusip": "14020G101",
           "shares": 2619192.0,
           "value_usd": 124228277.0,
           "title": "SHS CREAT UNIT",
-          "cusip": "14020G101"
+          "put_call": null
+        },
+        {
+          "issuer": "RYMAN HOSPITALITY PPTYS INC",
+          "cusip": "78377T107",
+          "shares": 1014394.0,
+          "value_usd": 121250515.0,
+          "title": "COM",
+          "put_call": null
         },
         {
           "issuer": "JERSEY MIKES SUBS INC",
-          "shares": 7277899.0,
-          "value_usd": 122414261.0,
+          "cusip": "47668J102",
+          "shares": 6803999.0,
+          "value_usd": 114443263.0,
           "title": "COM SHS CL A",
-          "cusip": "47668J102"
+          "put_call": null
         },
         {
           "issuer": "THE ALGER ETF TRUST",
+          "cusip": "015564206",
           "shares": 2492232.0,
           "value_usd": 101396957.0,
           "title": "35 ETF",
-          "cusip": "015564206"
-        },
-        {
-          "issuer": "ONEOK INC NEW",
-          "shares": 1144425.0,
-          "value_usd": 97585119.0,
-          "title": "COM",
-          "cusip": "30609A109"
+          "put_call": null
         }
       ],
       "added": [
         {
+          "issuer": "MICROSOFT CORP",
+          "cusip": "594918104",
+          "shares": 5839847.0,
+          "value_usd": 2995257526.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.008337072277406371
+        },
+        {
           "issuer": "STATE STR SPDR S&P 500 ETF T",
-          "shares": 86912681.0,
-          "value_usd": 66282217911.0,
-          "title": "TR UNIT",
           "cusip": "78462F103",
-          "shares_delta": 7572791.0
+          "shares": 3314481.0,
+          "value_usd": 2527722645.0,
+          "title": "TR UNIT",
+          "put_call": null,
+          "weight_delta": 0.011978098392234586
+        },
+        {
+          "issuer": "MASTERCARD INCORPORATED",
+          "cusip": "57636Q104",
+          "shares": 3825893.0,
+          "value_usd": 2109865213.0,
+          "title": "CL A",
+          "put_call": null,
+          "weight_delta": 0.007232790306175744
         },
         {
           "issuer": "META PLATFORMS INC",
-          "shares": 36895767.0,
-          "value_usd": 26756072313.0,
-          "title": "CL A",
           "cusip": "30303M102",
-          "shares_delta": 11347445.0
-        },
-        {
-          "issuer": "ADVANCED MICRO DEVICES INC",
-          "shares": 37298936.0,
-          "value_usd": 22817997087.0,
-          "title": "COM",
-          "cusip": "007903107",
-          "shares_delta": 4059606.0
-        },
-        {
-          "issuer": "APPLE INC",
-          "shares": 63386192.0,
-          "value_usd": 21108869660.0,
-          "title": "COM",
-          "cusip": "037833100",
-          "shares_delta": 3282716.0
-        },
-        {
-          "issuer": "SANDISK CORP",
-          "shares": 11193821.0,
-          "value_usd": 19476017221.0,
-          "title": "COM",
-          "cusip": "80004C200",
-          "shares_delta": 1423940.0
-        },
-        {
-          "issuer": "ISHARES TR",
-          "shares": 55747102.0,
-          "value_usd": 15491562175.0,
-          "title": "RUSSELL 2000 ETF",
-          "cusip": "464287655",
-          "shares_delta": 13501936.0
-        },
-        {
-          "issuer": "ALPHABET INC",
-          "shares": 38519027.0,
-          "value_usd": 13253626810.0,
-          "title": "CAP STK CL A",
-          "cusip": "02079K305",
-          "shares_delta": 2767046.0
-        },
-        {
-          "issuer": "SPDR GOLD TR",
-          "shares": 24303690.0,
-          "value_usd": 9255817299.0,
-          "title": "GOLD SHS",
-          "cusip": "78463V107",
-          "shares_delta": 2862688.0
-        },
-        {
-          "issuer": "PALANTIR TECHNOLOGIES INC",
-          "shares": 35816913.0,
-          "value_usd": 6699553577.0,
+          "shares": 1842167.0,
+          "value_usd": 1335902665.0,
           "title": "CL A",
-          "cusip": "69608A108",
-          "shares_delta": 6223175.0
+          "put_call": null,
+          "weight_delta": 0.0036966356208812095
         },
         {
-          "issuer": "ISHARES TR",
-          "shares": 85314407.0,
-          "value_usd": 6635754576.0,
-          "title": "20 YR TR BD ETF",
-          "cusip": "464287432",
-          "shares_delta": 19272984.0
+          "issuer": "PROCTER & GAMBLE CO",
+          "cusip": "742718109",
+          "shares": 8407722.0,
+          "value_usd": 1221473852.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.004246589784254153
+        },
+        {
+          "issuer": "NORFOLK SOUTHN CORP",
+          "cusip": "655844108",
+          "shares": 3899605.0,
+          "value_usd": 1204977945.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.003738896897458811
+        },
+        {
+          "issuer": "TESLA INC",
+          "cusip": "88160R101",
+          "shares": 2549820.0,
+          "value_usd": 904701634.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0019958821511019097
+        },
+        {
+          "issuer": "MARVELL TECHNOLOGY INC",
+          "cusip": "573874104",
+          "shares": 3138022.0,
+          "value_usd": 829096792.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.0038960476972884654
+        },
+        {
+          "issuer": "ROUNDHILL ETF TRUST",
+          "cusip": "77926X320",
+          "shares": 13275365.0,
+          "value_usd": 801301031.0,
+          "title": "MEMORY ETF",
+          "put_call": null,
+          "weight_delta": 0.004365603690715871
+        },
+        {
+          "issuer": "UNITEDHEALTH GROUP INC",
+          "cusip": "91324P102",
+          "shares": 2035293.0,
+          "value_usd": 747115354.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": 0.001554193505110042
         }
       ],
       "trimmed": [
         {
-          "issuer": "MICRON TECHNOLOGY INC",
-          "shares": 31389173.0,
-          "value_usd": 33432922054.0,
+          "issuer": "APPLE INC",
+          "cusip": "037833100",
+          "shares": 4565892.0,
+          "value_usd": 1520533354.0,
           "title": "COM",
-          "cusip": "595112103",
-          "shares_delta": -2642350.0
-        },
-        {
-          "issuer": "NVIDIA CORPORATION",
-          "shares": 108514390.0,
-          "value_usd": 24782516388.0,
-          "title": "COM",
-          "cusip": "67066G104",
-          "shares_delta": -10099477.0
-        },
-        {
-          "issuer": "MICROSOFT CORP",
-          "shares": 38718247.0,
-          "value_usd": 19858588886.0,
-          "title": "COM",
-          "cusip": "594918104",
-          "shares_delta": -8004058.0
-        },
-        {
-          "issuer": "ISHARES TR",
-          "shares": 14952342.0,
-          "value_usd": 11451251121.0,
-          "title": "CORE S&P500 ETF",
-          "cusip": "464287200",
-          "shares_delta": -2991147.0
+          "put_call": null,
+          "weight_delta": -0.0037914187307362263
         },
         {
           "issuer": "AMAZON COM INC",
-          "shares": 42831701.0,
-          "value_usd": 10671518304.0,
-          "title": "COM",
           "cusip": "023135106",
-          "shares_delta": -8565102.0
+          "shares": 4793901.0,
+          "value_usd": 1194400434.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.00834897521474108
+        },
+        {
+          "issuer": "ELI LILLY & CO",
+          "cusip": "532457108",
+          "shares": 681483.0,
+          "value_usd": 788530350.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0021911181362205866
+        },
+        {
+          "issuer": "BROADCOM INC",
+          "cusip": "11135F101",
+          "shares": 2205584.0,
+          "value_usd": 774579045.0,
+          "title": "COM",
+          "put_call": null,
+          "weight_delta": -0.0020500079340064776
+        },
+        {
+          "issuer": "ALPHABET INC",
+          "cusip": "02079K305",
+          "shares": 2201127.0,
+          "value_usd": 757363778.0,
+          "title": "CAP STK CL A",
+          "put_call": null,
+          "weight_delta": -0.001987119033123909
         }
       ],
       "exited": [
         {
-          "issuer": "EXXON MOBIL CORP",
-          "shares": 16543777.0,
-          "value_usd": 2261865192.0,
+          "issuer": "ELECTRONIC ARTS INC",
+          "cusip": "285512109",
+          "shares": 5906884.0,
+          "value_usd": 1211147495.0,
           "title": "COM",
-          "cusip": "30231G102"
+          "put_call": null
         },
         {
-          "issuer": "ELECTRONIC ARTS INC",
-          "shares": 6093484.0,
-          "value_usd": 1249407959.0,
+          "issuer": "EXXON MOBIL CORP",
+          "cusip": "30231G102",
+          "shares": 4083577.0,
+          "value_usd": 558306648.0,
           "title": "COM",
-          "cusip": "285512109"
+          "put_call": null
         },
         {
           "issuer": "ECHOSTAR CORP",
+          "cusip": "278768AB2",
           "shares": 59975000.0,
           "value_usd": 187625027.0,
           "title": "NOTE 3.875%11/3",
-          "cusip": "278768AB2"
+          "put_call": null
         },
         {
-          "issuer": "ONEOK INC NEW",
-          "shares": 1677510.0,
-          "value_usd": 145842719.0,
+          "issuer": "UMB FINL CORP",
+          "cusip": "902788108",
+          "shares": 943290.0,
+          "value_usd": 134664081.0,
           "title": "COM",
-          "cusip": "682680103"
+          "put_call": null
         },
         {
-          "issuer": "TEVA PHARMACEUTICAL INDS LTD",
-          "shares": 4242904.0,
-          "value_usd": 143749588.0,
-          "title": "SPONSORED ADS",
-          "cusip": "881624209"
+          "issuer": "SOMNIGROUP INTERNATIONAL INC",
+          "cusip": "88023U101",
+          "shares": 1702232.0,
+          "value_usd": 133454989.0,
+          "title": "COM",
+          "put_call": null
         }
       ]
     }
@@ -2306,21 +2538,11 @@
       "funds": [
         "Third Point",
         "Lone Pine Capital",
+        "Tiger Global",
         "ARK Investment"
       ],
-      "value_usd": 1738733317.0,
+      "value_usd": 3369182343.0,
       "ticker": "META"
-    },
-    {
-      "cusip": "84615Q103",
-      "issuer": "SPACE EXPLORATION TECHN CORP",
-      "funds": [
-        "Appaloosa",
-        "Third Point",
-        "ARK Investment"
-      ],
-      "value_usd": 1722216886.0,
-      "ticker": "SPCX"
     },
     {
       "cusip": "874039100",
@@ -2333,24 +2555,14 @@
       "ticker": "TSM"
     },
     {
-      "cusip": "88160R101",
-      "issuer": "TESLA INC",
+      "cusip": "594918104",
+      "issuer": "MICROSOFT CORP",
       "funds": [
-        "Viking Global",
-        "ARK Investment"
+        "Third Point",
+        "Tiger Global"
       ],
-      "value_usd": 2026973116.0,
-      "ticker": "TSLA"
-    },
-    {
-      "cusip": "023135106",
-      "issuer": "AMAZON COM INC",
-      "funds": [
-        "Lone Pine Capital",
-        "ARK Investment"
-      ],
-      "value_usd": 1817861019.0,
-      "ticker": "AMZN"
+      "value_usd": 1393504678.0,
+      "ticker": "MSFT"
     },
     {
       "cusip": "458140100",
@@ -2383,14 +2595,24 @@
       "ticker": "GOOGL"
     },
     {
-      "cusip": "81141R100",
-      "issuer": "SEA LTD",
+      "cusip": "92826C839",
+      "issuer": "VISA INC",
       "funds": [
         "Lone Pine Capital",
-        "Viking Global"
+        "Tiger Global"
       ],
-      "value_usd": 874165259.0,
-      "ticker": "SE"
+      "value_usd": 1088197847.0,
+      "ticker": "V"
+    },
+    {
+      "cusip": "15675D103",
+      "issuer": "CEREBRAS SYSTEMS INC",
+      "funds": [
+        "Tiger Global",
+        "ARK Investment"
+      ],
+      "value_usd": 1054415614.0,
+      "ticker": "CBRS"
     },
     {
       "cusip": "58733R102",
@@ -2400,7 +2622,7 @@
         "Tiger Global"
       ],
       "value_usd": 719094408.0,
-      "ticker": "MLB1"
+      "ticker": "MELI"
     },
     {
       "cusip": "T19377109",
@@ -2413,6 +2635,16 @@
       "ticker": null
     },
     {
+      "cusip": "84615Q103",
+      "issuer": "SPACE EXPLORATION TECHN CORP",
+      "funds": [
+        "Appaloosa",
+        "Third Point"
+      ],
+      "value_usd": 704452469.0,
+      "ticker": "SPCX"
+    },
+    {
       "cusip": "852234103",
       "issuer": "BLOCK INC",
       "funds": [
@@ -2423,23 +2655,13 @@
       "ticker": "XYZ"
     },
     {
-      "cusip": "21873S108",
-      "issuer": "COREWEAVE INC",
-      "funds": [
-        "Appaloosa",
-        "ARK Investment"
-      ],
-      "value_usd": 472663697.0,
-      "ticker": "CRWV"
-    },
-    {
-      "cusip": "247361702",
-      "issuer": "DELTA AIR LINES INC",
+      "cusip": "166764100",
+      "issuer": "CHEVRON CORPORATION",
       "funds": [
         "Berkshire Hathaway"
       ],
-      "value_usd": 5378997000.0,
-      "ticker": "DAL"
+      "value_usd": 17230393553.0,
+      "ticker": "CVX"
     },
     {
       "cusip": "526057104",
@@ -2451,13 +2673,13 @@
       "ticker": "LEN"
     },
     {
-      "cusip": "595112103",
-      "issuer": "MICRON TECHNOLOGY INC",
+      "cusip": "023135106",
+      "issuer": "AMAZON COM INC",
       "funds": [
-        "Appaloosa"
+        "Lone Pine Capital"
       ],
-      "value_usd": 1331387500.0,
-      "ticker": "MU"
+      "value_usd": 1394866773.0,
+      "ticker": "AMZN"
     },
     {
       "cusip": "46625H100",
@@ -2469,6 +2691,15 @@
       "ticker": "JPM"
     },
     {
+      "cusip": "00650F109",
+      "issuer": "ADAPTIVE BIOTECHNOLOGIES COR",
+      "funds": [
+        "Viking Global"
+      ],
+      "value_usd": 866818161.0,
+      "ticker": "ADPT"
+    },
+    {
       "cusip": "55354G100",
       "issuer": "MSCI INC",
       "funds": [
@@ -2476,6 +2707,24 @@
       ],
       "value_usd": 837474094.0,
       "ticker": "MSCI"
+    },
+    {
+      "cusip": "219948106",
+      "issuer": "CORPAY INC",
+      "funds": [
+        "Tiger Global"
+      ],
+      "value_usd": 835442202.0,
+      "ticker": "CPAY"
+    },
+    {
+      "cusip": "88160R101",
+      "issuer": "TESLA INC",
+      "funds": [
+        "Viking Global"
+      ],
+      "value_usd": 830666980.0,
+      "ticker": "TSLA"
     },
     {
       "cusip": "57636Q104",
@@ -2487,76 +2736,58 @@
       "ticker": "MA"
     },
     {
-      "cusip": "526107107",
-      "issuer": "LENNOX INTL INC",
-      "funds": [
-        "Viking Global"
-      ],
-      "value_usd": 809177205.0,
-      "ticker": "LII"
-    },
-    {
-      "cusip": "92826C839",
-      "issuer": "VISA INC",
+      "cusip": "883556102",
+      "issuer": "THERMO FISHER SCIENTIFIC INC",
       "funds": [
         "Lone Pine Capital"
       ],
-      "value_usd": 801202054.0,
-      "ticker": "V"
+      "value_usd": 672812884.0,
+      "ticker": "TMO"
     },
     {
-      "cusip": "15675D103",
-      "issuer": "CEREBRAS SYSTEMS INC",
-      "funds": [
-        "Tiger Global"
-      ],
-      "value_usd": 789893545.0,
-      "ticker": "CBRS"
-    },
-    {
-      "cusip": "580135101",
-      "issuer": "MCDONALDS CORP",
+      "cusip": "253868103",
+      "issuer": "DIGITAL RLTY TR INC",
       "funds": [
         "Viking Global"
       ],
-      "value_usd": 767437407.0,
-      "ticker": "MCD"
+      "value_usd": 671321331.0,
+      "ticker": "FQI"
     },
     {
-      "cusip": "31428X106",
-      "issuer": "FEDEX CORP",
+      "cusip": "43849R105",
+      "issuer": "HONEYWELL AEROSPACE INC",
       "funds": [
         "Viking Global"
       ],
-      "value_usd": 723397059.0,
-      "ticker": "FDX"
+      "value_usd": 670940600.0,
+      "ticker": "HONA"
     }
   ],
   "insiders": [
     {
       "symbol": "NVDA",
       "status": "sin_compras",
-      "n_transacciones": 13
+      "n_transacciones": 1
     },
     {
       "symbol": "MSFT",
       "status": "sin_compras",
-      "n_transacciones": 7
+      "n_transacciones": 6
     },
     {
       "symbol": "GOOGL",
       "status": "sin_compras",
-      "n_transacciones": 44
+      "n_transacciones": 14
     },
     {
       "symbol": "AMZN",
       "status": "sin_compras",
-      "n_transacciones": 67
+      "n_transacciones": 16
     },
     {
       "symbol": "META",
       "status": "sin_compras",
-      "n_transacciones": 26
+      "n_transacciones": 10
     },
     {
       "symbol": "AVGO",
@@ -2566,7 +2797,7 @@
     {
       "symbol": "AMD",
       "status": "sin_compras",
-      "n_transacciones": 42
+      "n_transacciones": 15
     },
     {
       "symbol": "TSLA",
@@ -2576,44 +2807,44 @@
     {
       "symbol": "PLTR",
       "status": "compras",
-      "n_compras": 3,
+      "n_compras": 1,
       "n_insiders": 1,
       "insiders": [
         "THIEL PETER"
       ],
-      "usd": 122253519.0,
+      "usd": 30502751.0,
       "ultima": "2026-11-20",
       "cluster": false
     },
     {
       "symbol": "CRWD",
       "status": "sin_compras",
-      "n_transacciones": 165
+      "n_transacciones": 15
     },
     {
       "symbol": "NOW",
       "status": "sin_compras",
-      "n_transacciones": 26
+      "n_transacciones": 18
     },
     {
       "symbol": "UBER",
       "status": "sin_compras",
-      "n_transacciones": 52
+      "n_transacciones": 11
     },
     {
       "symbol": "COIN",
       "status": "sin_compras",
-      "n_transacciones": 15
+      "n_transacciones": 7
     },
     {
       "symbol": "LLY",
       "status": "sin_compras",
-      "n_transacciones": 9
+      "n_transacciones": 8
     },
     {
       "symbol": "ISRG",
       "status": "sin_compras",
-      "n_transacciones": 26
+      "n_transacciones": 6
     },
     {
       "symbol": "VRTX",
@@ -2628,45 +2859,44 @@
     {
       "symbol": "CAT",
       "status": "compras",
-      "n_compras": 2,
-      "n_insiders": 2,
+      "n_compras": 1,
+      "n_insiders": 1,
       "insiders": [
-        "Fish James C Jr",
         "MacLennan David"
       ],
-      "usd": 829025.0,
+      "usd": 208635.0,
       "ultima": "2026-11-12",
-      "cluster": true
+      "cluster": false
     },
     {
       "symbol": "GE",
       "status": "sin_compras",
-      "n_transacciones": 7
+      "n_transacciones": 3
     },
     {
       "symbol": "RTX",
       "status": "sin_compras",
-      "n_transacciones": 4
+      "n_transacciones": 1
     },
     {
       "symbol": "JPM",
       "status": "sin_compras",
-      "n_transacciones": 3
+      "n_transacciones": 1
     },
     {
       "symbol": "GS",
       "status": "sin_compras",
-      "n_transacciones": 2
+      "n_transacciones": 1
     },
     {
       "symbol": "V",
       "status": "sin_compras",
-      "n_transacciones": 28
+      "n_transacciones": 16
     },
     {
       "symbol": "MA",
       "status": "sin_compras",
-      "n_transacciones": 4
+      "n_transacciones": 0
     },
     {
       "symbol": "UNH",
@@ -2676,7 +2906,7 @@
     {
       "symbol": "TSM",
       "status": "compras",
-      "n_compras": 9,
+      "n_compras": 8,
       "n_insiders": 8,
       "insiders": [
         "BURNS URSULA M",
@@ -2688,7 +2918,7 @@
         "Yuan Lipen",
         "Zhang Kevin Xiaoqiang"
       ],
-      "usd": 825379.0,
+      "usd": 643669.0,
       "ultima": "2026-11-20",
       "cluster": true
     },
@@ -2700,7 +2930,7 @@
     {
       "symbol": "ARM",
       "status": "sin_compras",
-      "n_transacciones": 16
+      "n_transacciones": 14
     },
     {
       "symbol": "CEG",
@@ -2710,13 +2940,13 @@
     {
       "symbol": "RKLB",
       "status": "sin_compras",
-      "n_transacciones": 33
+      "n_transacciones": 8
     }
   ],
   "fetch_stats": {
-    "direct": 42,
-    "jina": 332,
-    "cached": 0,
+    "direct": 0,
+    "jina": 158,
+    "cached": 198,
     "failed": 0
   },
   "nota": "13F muestra posiciones de fondos, no de 'traders de IBKR'. Ninguna senal de este reporte esta backtesteada ni entra al bot."
