@@ -1,43 +1,43 @@
-[2026-12-09 17:07:42 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-09 17:07:42 UTC] Capital inicial: $356.65
-[2026-12-09 17:07:42 UTC] Posiciones actuales: 5
-[2026-12-09 17:07:42 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-09 17:07:42 UTC] Compra si >= 2 capas votan +1
-[2026-12-09 17:07:42 UTC] ============================================================
-[2026-12-09 17:07:42 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-09 17:07:42 UTC] ============================================================
-[2026-12-09 17:07:42 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-09 18:08:26 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-09 18:08:26 UTC] Capital inicial: $356.65
+[2026-12-09 18:08:26 UTC] Posiciones actuales: 5
+[2026-12-09 18:08:26 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-09 18:08:26 UTC] Compra si >= 2 capas votan +1
+[2026-12-09 18:08:26 UTC] ============================================================
+[2026-12-09 18:08:26 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-09 18:08:26 UTC] ============================================================
+[2026-12-09 18:08:26 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
 Alpaca XLY: 500 bars OK
-[2026-12-09 17:07:42 UTC]   XLY: $116.88 x 0.271594 = $31.74 (P&L $-0.93, -2.84%)
+[2026-12-09 18:08:26 UTC]   XLY: $116.93 x 0.271594 = $31.76 (P&L $-0.91, -2.79%)
 Alpaca CIBR: 500 bars OK
-[2026-12-09 17:07:42 UTC]   CIBR: $110.42 x 0.301405 = $33.28 (P&L $+2.75, +8.99%)
+[2026-12-09 18:08:26 UTC]   CIBR: $109.67 x 0.301405 = $33.06 (P&L $+2.52, +8.25%)
 Alpaca XBI: 500 bars OK
-[2026-12-09 17:07:43 UTC]   XBI: $159.77 x 0.177976 = $28.44 (P&L $-0.11, -0.37%)
+[2026-12-09 18:08:27 UTC]   XBI: $159.90 x 0.177976 = $28.46 (P&L $-0.08, -0.29%)
 Alpaca IBB: 500 bars OK
-[2026-12-09 17:07:43 UTC]   IBB: $224.97 x 0.121522 = $27.34 (P&L $+0.66, +2.49%)
+[2026-12-09 18:08:27 UTC]   IBB: $225.32 x 0.121522 = $27.38 (P&L $+0.71, +2.65%)
 Alpaca INDA: 500 bars OK
-[2026-12-09 17:07:43 UTC]   INDA: $53.06 x 0.470689 = $24.97 (P&L $+0.04, +0.17%)
-[2026-12-09 17:07:43 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-09 18:08:27 UTC]   INDA: $53.10 x 0.470689 = $25.00 (P&L $+0.06, +0.25%)
+[2026-12-09 18:08:27 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
 Alpaca XLY: 500 bars OK
 Alpaca CIBR: 500 bars OK
 Alpaca XBI: 500 bars OK
 Alpaca IBB: 500 bars OK
 Alpaca INDA: 500 bars OK
-[2026-12-09 17:07:43 UTC] Paso 3/5: Circuit breaker check
+[2026-12-09 18:08:28 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
-[2026-12-09 17:07:43 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-09 17:07:45 UTC] finBERT: 0 headlines RSS cargados
-[2026-12-09 17:07:45 UTC]   5 posiciones = max 5. No se compra.
-[2026-12-09 17:07:45 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-09 17:07:45 UTC] Total portfolio value: $502.42 (cash $356.65, invertido $145.77)
-[2026-12-09 17:07:45 UTC]   Esta semana (desde 2026-12-07): $-2.18 (-0.43%)
-[2026-12-09 17:07:45 UTC]   >>> Semana NEGATIVA
-[2026-12-09 17:07:45 UTC]   Historico semanal: 1 semanas cerradas, 0 positivas (0% win rate semanal)
-[2026-12-09 17:07:45 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-09 17:07:45 UTC]   vol target: vol=0.8% scale=3.00x
-[2026-12-09 17:07:45 UTC]   v38 monthly size: 1.00x
+[2026-12-09 18:08:29 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-09 18:08:32 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-09 18:08:32 UTC]   5 posiciones = max 5. No se compra.
+[2026-12-09 18:08:32 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-09 18:08:32 UTC] Total portfolio value: $502.29 (cash $356.65, invertido $145.65)
+[2026-12-09 18:08:32 UTC]   Esta semana (desde 2026-12-07): $-2.31 (-0.46%)
+[2026-12-09 18:08:32 UTC]   >>> Semana NEGATIVA
+[2026-12-09 18:08:32 UTC]   Historico semanal: 1 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-12-09 18:08:32 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-09 18:08:32 UTC]   vol target: vol=0.8% scale=3.00x
+[2026-12-09 18:08:32 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-[2026-12-09 17:07:45 UTC] Ciclo completado
+[2026-12-09 18:08:32 UTC] Ciclo completado
