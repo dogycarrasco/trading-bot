@@ -184,10 +184,11 @@ jobs:
           title: "Auto-mejora: configuracion validada"
           body: |
             Walk-forward con ventanas no solapadas, seleccion anidada y costos.
-            Gate: minimo 4 ventanas OOS, mediana > 0, peor ventana >= -5% y al
-            menos una ventana en regimen bajista dentro de los limites. El
-            detalle (ventanas, regimen, data_hash) esta en optimized_config.json.
-            No se mergea solo: requiere revision de Daniel.
+            Gate relativo: minimo 4 ventanas OOS, mediana > 0, y vs el baseline
+            pareado (min_votes=3) no regresar la cola y mejorar la mediana con
+            margen (>= +0.5pp), con al menos una ventana en regimen bajista. El
+            detalle (ventanas, regimen, data_hash, baseline) esta en
+            optimized_config.json. No se mergea solo: requiere revision de Daniel.
           branch: auto-mejora/opt-${{ github.run_id }}
           delete-branch: true
           add-paths: |

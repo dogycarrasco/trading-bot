@@ -199,6 +199,9 @@ def summarize(windows):
 
 
 def gate(report, bear_windows):
+    # DEPRECADO: este validador (select_v8) ya no es productor de
+    # optimized_config.json. El gate canonico es backtest.gate (puerta relativa
+    # al baseline). Mantener solo por compatibilidad; no alinear umbrales aqui.
     if report.get("n", 0) < MIN_WINDOWS:
         return "insufficient_windows"
     if report["median_pct"] <= MIN_MEDIAN_RET * 100:

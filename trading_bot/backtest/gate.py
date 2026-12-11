@@ -14,26 +14,46 @@ import os
 
 MIN_WINDOWS = 4
 MIN_MEDIAN_PCT = 0.0
-MIN_WORST_PCT = -5.0
+# Margen minimo de mejora de la mediana sobre el baseline (pp). Las 6 ventanas
+# OOS tienen error alto: una mejora de 0.1pp es ruido, no senal. La puerta de
+# cola es relativa al baseline (no hay umbral absoluto): se promueve solo si la
+# cola no regresa y la mediana mejora con margen. Acordado con Gohan/Yamcha.
+MEDIAN_EPSILON_PCT = 0.5
+
+
+def _result(passed, status, reasons):
+    return {"passed": passed, "status": status, "reasons": reasons,
+            "thresholds": _thresholds()}
 
 
 def evaluate(report, bear_windows=None, data_hash=None, require_data_hash=False,
-             require_raw=False):
+             require_raw=False, baseline=None):
     """Devuelve el estado y las razones. No escribe nada.
 
     require_raw=True es la ruta de promocion: sin `_median_raw` y `_worst_raw`
     el resultado es invalid_evidence, nunca un fallback a los redondeados. Un
     -5.004 guardado como -5.0 no debe convertirse en un pass.
+
+    La puerta de cola es RELATIVA al baseline: se promueve solo si el candidato
+    no regresa la cola (worst >= baseline.worst) y mejora la mediana con margen
+    (median > baseline.median + MEDIAN_EPSILON_PCT). El baseline debe estar
+    pareado (mismo data_hash, medido en la misma corrida). Fail closed: sin
+    baseline o sin pareo -> invalid_evidence, nunca se abre por omision.
     """
     report = report or {}
     reasons = []
     if require_raw and (report.get("_median_raw") is None or report.get("_worst_raw") is None):
-        return {
-            "passed": False,
-            "status": "invalid_evidence",
-            "reasons": ["sin valores crudos _median_raw/_worst_raw"],
-            "thresholds": _thresholds(),
-        }
+        return _result(False, "invalid_evidence", ["sin valores crudos _median_raw/_worst_raw"])
+
+    base_report = (baseline or {}).get("report") or {}
+    base_median = base_report.get("_median_raw", base_report.get("median_pct"))
+    base_worst = base_report.get("_worst_raw", base_report.get("worst_pct"))
+    if baseline is None or base_median is None or base_worst is None:
+        return _result(False, "invalid_evidence", ["sin baseline pareado (median/worst crudos)"])
+    base_hash = baseline.get("data_hash")
+    if data_hash and base_hash and base_hash != data_hash:
+        return _result(False, "invalid_evidence", ["baseline de otro data_hash (no pareado)"])
+
     n = int(report.get("n") or 0)
     # Preferir valores sin redondear para no convertir -5.004% en un pass.
     median = report.get("_median_raw", report.get("median_pct"))
@@ -43,34 +63,27 @@ def evaluate(report, bear_windows=None, data_hash=None, require_data_hash=False,
         reasons.append(f"ventanas {n} < {MIN_WINDOWS}")
     if median is None or float(median) <= MIN_MEDIAN_PCT:
         reasons.append(f"mediana {median}% <= {MIN_MEDIAN_PCT}%")
-    if worst is None or float(worst) < MIN_WORST_PCT:
-        reasons.append(f"peor ventana {worst}% < {MIN_WORST_PCT}%")
+    if median is not None and float(median) <= float(base_median) + MEDIAN_EPSILON_PCT:
+        reasons.append(f"mediana {median}% no supera baseline {base_median}% + {MEDIAN_EPSILON_PCT}pp")
+    if worst is None or float(worst) < float(base_worst):
+        reasons.append(f"cola {worst}% peor que baseline {base_worst}%")
     if require_data_hash and not data_hash:
         reasons.append("sin data_hash")
 
     report_ok = not reasons
     if report_ok and not bear_windows:
-        reasons.append("sin ventana bajista OOS")
-        return {
-            "passed": False,
-            "status": "insufficient_regime",
-            "reasons": reasons,
-            "thresholds": _thresholds(),
-        }
-    return {
-        "passed": report_ok,
-        "status": "improved" if report_ok else "no_improvement",
-        "reasons": reasons,
-        "thresholds": _thresholds(),
-    }
+        return _result(False, "insufficient_regime", reasons + ["sin ventana bajista OOS"])
+    return _result(report_ok, "improved" if report_ok else "no_improvement", reasons)
 
 
 def _thresholds():
     return {
         "min_windows": MIN_WINDOWS,
         "min_median_pct": MIN_MEDIAN_PCT,
-        "min_worst_pct": MIN_WORST_PCT,
+        "median_epsilon_pct": MEDIAN_EPSILON_PCT,
+        "tail_relative_to_baseline": True,
         "requires_bear_window": True,
+        "baseline_required": True,
     }
 
 
@@ -85,6 +98,7 @@ def check_file(path):
         data_hash=cfg.get("data_hash"),
         require_data_hash=True,
         require_raw=True,
+        baseline=cfg.get("baseline"),
     )
     return cfg, result
 

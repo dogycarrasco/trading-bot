@@ -94,12 +94,15 @@ def promote(dry=False):
         print("no hay optimized_config.json")
         return 0
     # El gate es el mismo modulo que usa el optimizador. No se confia en el
-    # status guardado: se re-evalua la evidencia completa.
+    # status guardado: se re-evalua la evidencia completa con el baseline
+    # pareado que escribio la corrida.
     gate = gate_evaluate(
         optimized.get("report"),
         bear_windows=optimized.get("bear_windows"),
         data_hash=optimized.get("data_hash"),
         require_data_hash=True,
+        require_raw=True,
+        baseline=optimized.get("baseline"),
     )
     if not gate["passed"]:
         print(f"rechazado: gate={gate['status']}. No se promueve nada.")

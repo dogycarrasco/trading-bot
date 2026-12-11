@@ -150,6 +150,18 @@ GRID = {
     "trailing_drop": [-0.05],
 }
 
+# Baseline de la puerta relativa: la config sana por defecto con veto macro
+# (min_votes=3, no el 2 que el optimizador descarta). Debe estar DENTRO del
+# grid para que se mida en la misma corrida (pareado, mismo data_hash).
+BASELINE_PARAMS = {
+    "min_votes": 3,
+    "pt_factor": 5.0,
+    "sl_factor": 5.0,
+    "max_hold_days": 63,
+    "trailing_trigger": 0.10,
+    "trailing_drop": -0.05,
+}
+
 MAX_POSITIONS = 5
 # Costos: 6 bps por lado (1 fee + 5 slippage), aplicados sobre entrada y salida.
 # Este es el modelo canonico del replay. (validate.py, el validador viejo de
@@ -707,9 +719,18 @@ def run_grid(years=10, verbose=True):
         return h.hexdigest()[:16]
 
     data_hash = _data_hash()
+    # Baseline pareado: la config sana (min_votes=3) medida en esta MISMA
+    # corrida, sobre las mismas ventanas y con el mismo data_hash. El gate
+    # relativo compara contra ella; sin baseline el gate falla cerrado.
+    baseline = None
+    for tr in scored:
+        if tr["params"] == BASELINE_PARAMS:
+            baseline = {"params": tr["params"], "report": tr["test"],
+                        "data_hash": data_hash}
+            break
     gate = gate_evaluate(
         report, bear_windows=bear_windows, data_hash=data_hash,
-        require_data_hash=True,
+        require_data_hash=True, baseline=baseline,
     )
     status = gate["status"]
 
@@ -724,6 +745,7 @@ def run_grid(years=10, verbose=True):
         "windows": best_windows,
         "bear_windows": bear_windows,
         "data_hash": data_hash,
+        "baseline": baseline,
         "data_end": str(daily["SPY"].index.max().date()),
         "all": [{"params": t["params"], "train": t["train"], "test": t["test"]} for t in scored],
         "n_combos": len(combos),
