@@ -86,29 +86,42 @@ def select_best(scored):
 
     Regla: entre los combos con piso de votos y peor ventana de train dentro
     del limite del gate, el de mejor peor ventana (maximin) y, en empate, la
-    mayor mediana. Priorizar la mediana premiaba configs que se rompen en una
-    sola ventana; el peor caso es lo que el gate OOS castiga.
-    Si ninguno califica, cae al criterio viejo para no romper la corrida; el
-    gate OOS igual lo rechazara si no generaliza.
+    mayor mediana y el 4-tupla ordenado.
+
+    Sin fallback: si ninguno califica devuelve (None, meta) con
+    status="no_improvement". Elegir el "menos malo" del pool completo era
+    justo lo que el gate OOS castigaba, y asi se reportaba una mejora que no
+    existia.
     """
     eligible = [
         t for t in scored
         if int(t["params"].get("min_votes", 0)) >= SELECTION_MIN_VOTES
         and t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)) >= SELECTION_MAX_TRAIN_WORST
     ]
-    pool = eligible or scored
-    best = max(pool, key=lambda t: (
-        t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)),
-        t["train"].get("_median_raw", t["train"].get("median_pct", -999)),
-    ))
-    return best, {
+    policy = {
         "policy": "min_votes>={} and train.worst_pct>={}; max(train.worst_pct), tie max(train.median_pct)".format(
             SELECTION_MIN_VOTES, SELECTION_MAX_TRAIN_WORST
         ),
         "eligible": len(eligible),
         "total": len(scored),
-        "fallback": not bool(eligible),
     }
+    if not eligible:
+        policy["status"] = "no_improvement"
+        policy["reason"] = "ningun combo cumple min_votes>={} y train.worst_pct>={}".format(
+            SELECTION_MIN_VOTES, SELECTION_MAX_TRAIN_WORST
+        )
+        return None, policy
+
+    best = max(eligible, key=lambda t: (
+        t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)),
+        t["train"].get("_median_raw", t["train"].get("median_pct", -999)),
+        -int(t["params"].get("min_votes", 0)),
+        -float(t["params"].get("pt_factor", 0)),
+        -float(t["params"].get("sl_factor", 0)),
+        -int(t["params"].get("max_hold_days", 0)),
+    ))
+    policy["status"] = "selected"
+    return best, policy
 
 # Universo LIVE Alpaca (el que de verdad tradea el bot), sin crypto.
 UNIVERSE_LIVE = [
@@ -357,11 +370,15 @@ def compute_rebound_votes(daily, macro_votes=None):
 
 
 def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
-           rebound_votes=None):
+           rebound_votes=None, entry_start=None):
     """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
 
     rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
     pasa el dict, agrega una quinta capa 0/1; el resto de la decision no cambia.
+
+    entry_start: primer dia en que se permite abrir posiciones. Antes de esa
+    fecha el replay solo calienta indicadores. Sin esto, un fold arrancaba con
+    la cartera heredada del tramo anterior y el test dejaba de ser independiente.
     """
     min_votes = params["min_votes"]
     pt = params["pt_factor"]
@@ -374,6 +391,7 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
     idx = daily["SPY"].index
     n_days = len(idx)
     dates = idx.tolist()
+    entry_start = pd.Timestamp(entry_start) if entry_start is not None else None
 
     # estado (equity normalizada a 1.0)
     cash = 1.0
@@ -430,7 +448,7 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
 
         # 2) entradas (BUY si total>=min_votes y pos>=2)
         slots = MAX_POSITIONS - len(positions)
-        if slots > 0:
+        if slots > 0 and (entry_start is None or d >= entry_start):
             for sym in symbols:
                 if slots <= 0:
                     break
@@ -565,6 +583,20 @@ def run_grid(years=10, verbose=True):
         scored.append(tr)
 
     best, selection_policy = select_best(scored)
+    if best is None:
+        # Sin elegibles se informa, no se elige el "menos malo".
+        return {
+            "status": "no_improvement",
+            "engine": "live_engine_replay",
+            "reason": selection_policy.get("reason"),
+            "selection_policy": selection_policy,
+            "n_combos": len(combos),
+            "months": n_months,
+            "n_windows": len(wins),
+            "cost_bps": COST_BPS,
+            "universe": UNIVERSE_LIVE,
+            "data_end": str(daily["SPY"].index.max().date()),
+        }
     report = best["test"]
 
     # Regimen por ventana OOS (point-in-time, con SPY) y data_hash de evidencia.

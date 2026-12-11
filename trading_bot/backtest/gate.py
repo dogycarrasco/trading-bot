@@ -17,10 +17,23 @@ MIN_MEDIAN_PCT = 0.0
 MIN_WORST_PCT = -5.0
 
 
-def evaluate(report, bear_windows=None, data_hash=None, require_data_hash=False):
-    """Devuelve el estado y las razones. No escribe nada."""
+def evaluate(report, bear_windows=None, data_hash=None, require_data_hash=False,
+             require_raw=False):
+    """Devuelve el estado y las razones. No escribe nada.
+
+    require_raw=True es la ruta de promocion: sin `_median_raw` y `_worst_raw`
+    el resultado es invalid_evidence, nunca un fallback a los redondeados. Un
+    -5.004 guardado como -5.0 no debe convertirse en un pass.
+    """
     report = report or {}
     reasons = []
+    if require_raw and (report.get("_median_raw") is None or report.get("_worst_raw") is None):
+        return {
+            "passed": False,
+            "status": "invalid_evidence",
+            "reasons": ["sin valores crudos _median_raw/_worst_raw"],
+            "thresholds": _thresholds(),
+        }
     n = int(report.get("n") or 0)
     # Preferir valores sin redondear para no convertir -5.004% en un pass.
     median = report.get("_median_raw", report.get("median_pct"))
@@ -71,6 +84,7 @@ def check_file(path):
         bear_windows=cfg.get("bear_windows"),
         data_hash=cfg.get("data_hash"),
         require_data_hash=True,
+        require_raw=True,
     )
     return cfg, result
 

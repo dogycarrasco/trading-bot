@@ -313,10 +313,14 @@ def run_validation(verbose=True):
 
 
 def _write(output):
-    path = os.path.join(RESULTS_DIR, "optimized_config.json")
+    # Deprecado como productor de optimized_config.json: usa el motor viejo
+    # (run_v8_hedge_fund), escribe sin generated_at/run, y sus params rompen
+    # ab_rebound. Su salida va a un archivo propio y ningun consumidor la lee.
+    path = os.path.join(RESULTS_DIR, "validate_v8_report.json")
     with open(path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"\n  guardado: {path} (status={output.get('status')})")
+    print("  [DEPRECADO] no escribe optimized_config.json; usa live_engine_backtest")
     return output
 
 
