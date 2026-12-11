@@ -1,0 +1,46 @@
+{
+  "closed_trades": [
+    {
+      "symbol": "CIBR",
+      "strategy": "votes",
+      "entry_date": "2026-12-02T11:46:18.869851",
+      "exit_date": "2026-12-11T17:38:41.168097",
+      "entry_price": 101.30999755859375,
+      "exit_price": 107.66,
+      "pnl": 1.9139,
+      "pnl_pct": 6.27,
+      "exit_reason": "TRAILING",
+      "votes_at_entry": {
+        "regime": 0,
+        "sentiment": 0,
+        "trend": 1,
+        "setup": 1
+      },
+      "votes_yes": 2
+    }
+  ],
+  "post_mortem": {
+    "total_trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "win_rate": 100.0,
+    "layer_stats": {
+      "regime": {
+        "aprobo_en": 0,
+        "win_rate_si_aprobo": null
+      },
+      "sentiment": {
+        "aprobo_en": 0,
+        "win_rate_si_aprobo": null
+      },
+      "trend": {
+        "aprobo_en": 1,
+        "win_rate_si_aprobo": 100.0
+      },
+      "setup": {
+        "aprobo_en": 1,
+        "win_rate_si_aprobo": 100.0
+      }
+    }
+  }
+}
