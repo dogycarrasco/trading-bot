@@ -382,7 +382,7 @@ def compute_rebound_votes(daily, macro_votes=None):
 
 def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
            rebound_votes=None, entry_start=None, cluster_map=None,
-           cluster_cap=None, rank_by_votes=False, trades=None):
+           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False, trades=None):
     """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
 
     rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
@@ -394,7 +394,9 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
 
     cluster_map/cluster_cap y rank_by_votes reproducen las reglas del bot live
     (max 2 por cluster, entradas por fuerza de voto). Con los valores por
-    defecto el comportamiento es el historico.
+    defecto el comportamiento es el historico. cluster_cap_map permite un cap
+    distinto por cluster (p.ej. cap 1 en clusters volatiles); cae a cluster_cap
+    para los clusters que no estan en el mapa.
 
     trades: si se pasa una lista, recibe un dict por entrada y salida. Sirve
     para medir conducta (Jaccard) sin reconstruirla desde los retornos.
@@ -507,7 +509,10 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                     break
                 if cluster_map is not None:
                     cl = cluster_map.get(sym, "other")
-                    if cluster_cap is not None and cluster_counts.get(cl, 0) >= cluster_cap:
+                    cap_for_cl = cluster_cap
+                    if cluster_cap_map is not None:
+                        cap_for_cl = cluster_cap_map.get(cl, cluster_cap)
+                    if cap_for_cl is not None and cluster_counts.get(cl, 0) >= cap_for_cl:
                         continue
 
                 entry_price = float(daily[sym].loc[d, "close"])
