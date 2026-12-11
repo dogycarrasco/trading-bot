@@ -40,6 +40,8 @@ sys.path.insert(0, ROOT)
 from backtest.gate import evaluate as gate_evaluate  # noqa: E402
 from backtest.run_v8_hedge_fund import load_macro_features  # noqa: E402
 from features.triple_barrier import compute_barriers  # noqa: E402
+from features.sizing import margin_mult, position_size_pct, BASE_POSITION_SIZE  # noqa: E402
+from features.v38_predictive import rsi_ema_vwap_filter  # noqa: E402
 
 HIST_DIR = os.path.join(ROOT, "data", "hist")
 RESULTS_DIR = os.path.join(ROOT, "results")
@@ -500,7 +502,7 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                     cl = cluster_map.get(sym, "other")
                     cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
 
-            for _, sym in cand:
+            for total, sym in cand:
                 if slots <= 0:
                     break
                 if cluster_map is not None:
@@ -513,8 +515,15 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                 if pd.isna(atr) or atr <= 0 or entry_price <= 0:
                     continue
                 barriers = compute_barriers(entry_price, float(atr), pt_factor=pt, sl_factor=sl, max_hold_days=mhd)
-                total_eq = cash + _pos_value()
-                invest = min((1.0 / MAX_POSITIONS) * total_eq, cash)
+                # Mismo tamano que el bot live: cash * size_pct, con la parte
+                # determinista (RSI/VWAP y margen por votos). Circuit breaker,
+                # weekly/monthly size y vol targeting son live-only y quedan en
+                # 1.0 (neutralizados, no inventados). Antes se asumia 1/N de
+                # equity para todos, que es el tamano que el bot NUNCA aplica.
+                rsi_size = rsi_ema_vwap_filter(daily[sym], d)
+                margin = margin_mult(total)
+                size_pct = position_size_pct(BASE_POSITION_SIZE, rsi_size=rsi_size, margin=margin)
+                invest = min(cash * size_pct, cash)
                 qty = invest / entry_price
                 cost = COST_BPS / 10000.0 * qty * entry_price
                 cash -= qty * entry_price + cost

@@ -115,6 +115,12 @@ jobs:
                   f.write(text)
           PY
 
+      - name: Loop health (guard de config no usada y resultados huerfanos)
+        if: always()
+        run: |
+          cd trading_bot
+          python -m scripts.loop_status --json results/loop_status.json
+
       - name: Upload optimization evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -125,6 +131,7 @@ jobs:
             trading_bot/results/live_config.json
             trading_bot/results/parity_report.json
             trading_bot/results/rebound_ab.json
+            trading_bot/results/loop_status.json
           if-no-files-found: warn
 
       - name: Commit weekly evidence

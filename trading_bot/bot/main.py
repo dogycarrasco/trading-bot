@@ -62,6 +62,8 @@ _FALLBACK_UNIVERSE = [
     ('GLD','AMEX','Gold'),('USO','AMEX','Oil ETF'),
 ]
 from features.signal_engine import MultiSignalEngine
+from features.entry_rank import rank_opportunities
+from features.sizing import margin_mult, position_size_pct
 from features.triple_barrier import (
     atr_at_date, compute_barriers, evaluate_trade_outcome,
 )
@@ -473,21 +475,31 @@ class TradingBotV15:
             # Trailing stop (ATR-adaptive cuando VIX >= 25)
             peak_pos = pos.get("peak_price", entry)
             gain = (peak_pos / entry - 1) if entry > 0 else 0
-            drop = (price_today / peak_pos - 1) if peak_pos > 0 else 0
+            # La valoracion puede tener un precio mas fresco que la ultima barra
+            # diaria. Usar el mas reciente y dejarlo en el log: antes la salida
+            # se quedaba un dia atras y no avisaba.
+            px_live = float(pos.get("current_price") or 0)
+            px_check = px_live if px_live > 0 else price_today
+            drop = (px_check / peak_pos - 1) if peak_pos > 0 else 0
             if gain >= self.TRAILING_TRIGGER:
+                trail_drop = self.TRAILING_DROP
                 if vix_current >= 25:
-                    # Alta volatilidad: trailing = 2×ATR% (más protector)
+                    # Banda por ATR, pero nunca mas ancha que el trailing
+                    # configurado: 2*ATR la aflojaba de 5% a ~7%.
                     try:
                         atr_val = atr_at_date(df, ts_aligned)
-                        atr_pct = (atr_val / price_today) if atr_val and price_today > 0 else 0.03
-                        trail_drop = -max(0.04, min(0.15, atr_pct * 2))
+                        atr_pct = (atr_val / px_check) if atr_val and px_check > 0 else 0.03
+                        trail_drop = max(trail_drop, -max(0.03, min(0.05, atr_pct * 2)))
                     except Exception:
                         trail_drop = self.TRAILING_DROP
-                else:
-                    trail_drop = self.TRAILING_DROP
                 if drop <= trail_drop:
                     reason = "TRAILING"
-                    exit_price = price_today
+                    exit_price = px_check
+                    self.log(
+                        f"  EXIT {sym}: TRAILING bar={df.index[-1].date()} "
+                        f"px_bar={price_today:.2f} px_live={px_live:.2f} "
+                        f"peak={peak_pos:.2f} drop={drop:.1%} umbral={trail_drop:.1%}"
+                    )
 
             if reason:
                 to_sell.append((sym, reason, exit_price))
@@ -577,6 +589,24 @@ class TradingBotV15:
                 partes.append(f"{layer} {s['win_rate_si_aprobo']:.0f}%")
         if partes:
             self.log(f"  POST-MORTEM (WR cuando la capa aprobo): {' | '.join(partes)}")
+
+    def _entry_strength(self, df, ts, price):
+        """Fuerza de la senal en unidades de ATR: (precio/MA50 - 1) / ATR%.
+
+        Sirve para desempatar oportunidades con el mismo numero de votos. Antes
+        el sort era estable y decidia el orden del universe.yaml, no la senal.
+        """
+        try:
+            sub = df.loc[:ts]
+            if len(sub) < 50:
+                return 0.0
+            ma50 = float(sub["close"].rolling(50).mean().iloc[-1])
+            atr = float(atr_at_date(df, ts))
+            if ma50 <= 0 or atr <= 0 or price <= 0:
+                return 0.0
+            return (price / ma50 - 1.0) / (atr / price)
+        except Exception:
+            return 0.0
 
     def scan_opportunities(self):
         if self.finbert is not None and len(self.news_headlines) == 0:
@@ -676,8 +706,16 @@ class TradingBotV15:
             elif vol < 0.15: sl_f, pt_f = 3.0, 3.0
             else: sl_f, pt_f = self.SL_FACTOR, self.PT_FACTOR
             if market_score < 0: sl_f = min(sl_f, 3.0)
-            margin_mult = max(0.33, min(1.0, (result.get("total", 3) - 2) / 3.0))
-            size_pct = self.BASE_POSITION_SIZE * size_mult * rsi_size * self.weekly_size_mult * self.monthly_size_mult * margin_mult * getattr(self, "vol_scaling", 1.0)
+            margin = margin_mult(result.get("total", 3))
+            size_pct = position_size_pct(
+                self.BASE_POSITION_SIZE,
+                size_mult=size_mult,
+                rsi_size=rsi_size,
+                weekly_mult=self.weekly_size_mult,
+                monthly_mult=self.monthly_size_mult,
+                margin=margin,
+                vol_scaling=getattr(self, "vol_scaling", 1.0),
+            )
             if bear_active:
                 if result["total"] >= 2:
                     size_pct *= 0.5
@@ -688,6 +726,7 @@ class TradingBotV15:
                 "size_pct": size_pct,
                 "votes": result["votes"],
                 "total": result["total"],
+                "strength": self._entry_strength(df, ts, price),
                 "tags": result["details"]["setup"].get("tags", []),
                 "cluster": cluster_of(sym),
                 # Antes sl_f/pt_f se calculaban por simbolo pero se usaban
@@ -728,7 +767,8 @@ class TradingBotV15:
                             }
                             self.log(f"  SLEEVE COMPRA SPY (Williams%R(2)={wr2:.0f}) @ ${sc:.2f} = ${amt:.2f}")
 
-        opportunities.sort(key=lambda x: -x["total"])
+        # Desempate por fuerza de senal dentro del mismo numero de votos.
+        opportunities = rank_opportunities(opportunities)
         slots = self.MAX_POSITIONS - len(positions)
         # Cap por cluster: 5 posiciones en semis/IA no son diversificacion.
         cluster_counts = {}
