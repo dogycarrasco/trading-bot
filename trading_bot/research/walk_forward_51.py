@@ -430,6 +430,10 @@ def main():
             diff_series.extend((joined["a"] - joined["b"]).tolist())
 
         results.append(fold_out)
+        # Checkpoint por fold: si el proceso muere a mitad, no se pierde lo hecho.
+        with open(args.out + ".partial.json", "w", encoding="utf-8") as f:
+            json.dump({"folds_done": len(results), "results": results},
+                      f, indent=2, sort_keys=True, default=str)
         print(f"  fold {fold['id']}: 51 [{params_label(chosen['51']['params']) if chosen['51']['params'] else 'ninguno'}] "
               f"{fold_out['oos_51']}% | 12 [{params_label(chosen['12']['params']) if chosen['12']['params'] else 'ninguno'}] "
               f"{fold_out['oos_12']}% | D {fold_out['d']}")
