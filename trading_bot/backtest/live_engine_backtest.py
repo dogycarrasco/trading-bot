@@ -312,6 +312,10 @@ def compute_macro_votes(macro, daily):
     xlf = daily["XLF"]["close"]
     conds += ((xlk > _ema(xlk, 50)) | (xlf > _ema(xlf, 50))).astype(int)
     out["trend_macro"] = np.where(conds >= 2, 1, np.where(conds == 0, -1, 0))
+    # Paridad: el trailing live usa VIX adaptativo; se expone el VIX crudo
+    # para que el replay mida la MISMA salida que el bot (antes el backtest
+    # media trailing fijo y el live endurecia en VIX>=25: optimizaba un fantasma).
+    out["vix"] = vix
 
     return out
 
@@ -457,8 +461,22 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
             elif pos["hold_days"] >= mhd:
                 exit_price = px_today
             else:
-                gain = px_today / pos["entry_price"] - 1
-                if gain >= trg and px_today < pos["peak"] * (1 + drp):
+                # Trailing como el bot live: se arma con la ganancia desde
+                # entry al PEAK (no al cierre) y, con VIX>=25, el drop se
+                # endurece a una banda ATR 3-5% (nunca mas laxa que -5%).
+                peak = pos["peak"]
+                gain = peak / pos["entry_price"] - 1 if pos["entry_price"] > 0 else 0.0
+                drop = px_today / peak - 1 if peak > 0 else 0.0
+                trail_drop = drp
+                vix_series = macro_votes.get("vix") if hasattr(macro_votes, "get") else None
+                if vix_series is not None and d in vix_series.index:
+                    vix_today = vix_series.loc[d]
+                    if pd.notna(vix_today) and float(vix_today) >= 25.0:
+                        atr_val = atr_series[sym].loc[d]
+                        atr_pct = (float(atr_val) / px_today) if (pd.notna(atr_val)
+                                                                  and atr_val > 0 and px_today > 0) else 0.03
+                        trail_drop = max(trail_drop, -max(0.03, min(0.05, atr_pct * 2)))
+                if gain >= trg and drop <= trail_drop:
                     exit_price = px_today
 
             if exit_price is not None:
