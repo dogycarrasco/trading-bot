@@ -81,7 +81,7 @@ def _run_meta():
     }
 
 
-def select_best(scored):
+def select_best(scored, max_train_worst=SELECTION_MAX_TRAIN_WORST):
     """Elige el mejor combo solo con informacion de train.
 
     Regla: entre los combos con piso de votos y peor ventana de train dentro
@@ -92,23 +92,32 @@ def select_best(scored):
     status="no_improvement". Elegir el "menos malo" del pool completo era
     justo lo que el gate OOS castigaba, y asi se reportaba una mejora que no
     existia.
+
+    max_train_worst=None desactiva el piso absoluto (solo exige min_votes).
+    El piso absoluto de -5 se calibro con un train sin crisis; con train
+    expansivo que incluye 2020 deja cero elegibles. El gate OOS sigue
+    aplicando -5 al resultado final.
     """
+    def _worst(t):
+        return t["train"].get("_worst_raw", t["train"].get("worst_pct", -999))
+
     eligible = [
         t for t in scored
         if int(t["params"].get("min_votes", 0)) >= SELECTION_MIN_VOTES
-        and t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)) >= SELECTION_MAX_TRAIN_WORST
+        and (max_train_worst is None or _worst(t) >= max_train_worst)
     ]
+    floor_txt = "none" if max_train_worst is None else f">={max_train_worst}"
     policy = {
-        "policy": "min_votes>={} and train.worst_pct>={}; max(train.worst_pct), tie max(train.median_pct)".format(
-            SELECTION_MIN_VOTES, SELECTION_MAX_TRAIN_WORST
+        "policy": "min_votes>={} and train.worst_pct {}; max(train.worst_pct), tie max(train.median_pct)".format(
+            SELECTION_MIN_VOTES, floor_txt
         ),
         "eligible": len(eligible),
         "total": len(scored),
     }
     if not eligible:
         policy["status"] = "no_improvement"
-        policy["reason"] = "ningun combo cumple min_votes>={} y train.worst_pct>={}".format(
-            SELECTION_MIN_VOTES, SELECTION_MAX_TRAIN_WORST
+        policy["reason"] = "ningun combo cumple min_votes>={} y train.worst_pct {}".format(
+            SELECTION_MIN_VOTES, floor_txt
         )
         return None, policy
 
@@ -370,7 +379,8 @@ def compute_rebound_votes(daily, macro_votes=None):
 
 
 def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
-           rebound_votes=None, entry_start=None):
+           rebound_votes=None, entry_start=None, cluster_map=None,
+           cluster_cap=None, rank_by_votes=False, trades=None):
     """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
 
     rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
@@ -379,6 +389,13 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
     entry_start: primer dia en que se permite abrir posiciones. Antes de esa
     fecha el replay solo calienta indicadores. Sin esto, un fold arrancaba con
     la cartera heredada del tramo anterior y el test dejaba de ser independiente.
+
+    cluster_map/cluster_cap y rank_by_votes reproducen las reglas del bot live
+    (max 2 por cluster, entradas por fuerza de voto). Con los valores por
+    defecto el comportamiento es el historico.
+
+    trades: si se pasa una lista, recibe un dict por entrada y salida. Sirve
+    para medir conducta (Jaccard) sin reconstruirla desde los retornos.
     """
     min_votes = params["min_votes"]
     pt = params["pt_factor"]
@@ -444,14 +461,15 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                 proceeds = pos["qty"] * exit_price
                 cost = COST_BPS / 10000.0 * proceeds
                 cash += proceeds - cost
+                if trades is not None:
+                    trades.append({"date": d, "sym": sym, "action": "SELL"})
                 del positions[sym]
 
         # 2) entradas (BUY si total>=min_votes y pos>=2)
         slots = MAX_POSITIONS - len(positions)
         if slots > 0 and (entry_start is None or d >= entry_start):
+            cand = []
             for sym in symbols:
-                if slots <= 0:
-                    break
                 if sym in positions:
                     continue
                 if d not in daily[sym].index or t < 60:
@@ -469,6 +487,26 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                 pos_votes = sum(1 for v in votes.values() if v == 1)
                 if not (total >= min_votes and pos_votes >= 2):
                     continue
+                cand.append((int(total), sym))
+
+            if rank_by_votes:
+                # Igual que main.py: primero la senal mas fuerte; empate por
+                # simbolo para que la corrida sea determinista.
+                cand.sort(key=lambda x: (-x[0], x[1]))
+
+            cluster_counts = {}
+            if cluster_map is not None:
+                for sym in positions:
+                    cl = cluster_map.get(sym, "other")
+                    cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
+
+            for _, sym in cand:
+                if slots <= 0:
+                    break
+                if cluster_map is not None:
+                    cl = cluster_map.get(sym, "other")
+                    if cluster_cap is not None and cluster_counts.get(cl, 0) >= cluster_cap:
+                        continue
 
                 entry_price = float(daily[sym].loc[d, "close"])
                 atr = atr_series[sym].loc[d]
@@ -484,7 +522,12 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                     "entry_date": d, "entry_price": entry_price, "qty": qty,
                     "peak": entry_price, "hold_days": 0, "barriers": barriers,
                 }
+                if trades is not None:
+                    trades.append({"date": d, "sym": sym, "action": "BUY"})
                 slots -= 1
+                if cluster_map is not None:
+                    cl = cluster_map.get(sym, "other")
+                    cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
 
         # 3) equity = cash + valor de posiciones
         equity[t] = cash + _pos_value()
