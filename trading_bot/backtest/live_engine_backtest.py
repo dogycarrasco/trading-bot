@@ -188,7 +188,8 @@ def live_universe_symbols():
         import yaml
         with open(path, encoding="utf-8") as f:
             cfg = yaml.safe_load(f) or {}
-        rows = list(cfg.get("core") or []) + list(cfg.get("thematic") or [])
+        # Solo core (12), en linea con features.universe.live_universe.
+        rows = list(cfg.get("core") or [])
         return [r["symbol"] for r in rows if isinstance(r, dict) and r.get("symbol")]
     except Exception:
         return list(UNIVERSE_LIVE)

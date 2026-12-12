@@ -69,8 +69,14 @@ def entries(sections=("core", "thematic"), path=None):
 
 
 def live_universe(path=None):
-    """Tuplas (symbol, exchange, name) para el bot live."""
-    return [(e["symbol"], e["exchange"], e["name"]) for e in entries(path=path)]
+    """Tuplas (symbol, exchange, name) para el bot live.
+
+    Solo `core` (12 ETFs). Decision 2026-12-11: el walk-forward 51 vs 12
+    concluyo que los 39 thematic no pagan (D mediana -9.78%); el bot opera
+    el nucleo y el optimizador (UNIVERSE_LIVE) ya lo usa, cerrando el
+    desajuste live != backtest.
+    """
+    return [(e["symbol"], e["exchange"], e["name"]) for e in entries(("core",), path=path)]
 
 
 def backtest_universe(path=None):
