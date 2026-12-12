@@ -48,6 +48,7 @@ def download(years=10, retries=3):
     items = [(sym, yf_symbol(sym)) for sym, _, _ in backtest_universe()]
     items += [(name, yf_sym) for name, yf_sym, _ in EXTRA]
     ok, failed = 0, []
+    last_dates = {}
     for sym, ysym in items:
         path = os.path.join(HIST_DIR, f"{sym}.csv")
         got = False
@@ -65,6 +66,7 @@ def download(years=10, retries=3):
                     raise RuntimeError(f"pocas filas ({len(df)})")
                 df.index.name = "date"
                 df.to_csv(path)
+                last_dates[sym] = df.index.max()
                 print(f"  {sym:<8} {len(df):>5} filas  {df.index.min().date()} -> {df.index.max().date()}")
                 ok += 1
                 got = True
@@ -75,6 +77,16 @@ def download(years=10, retries=3):
                 time.sleep(wait)
         if not got:
             failed.append(sym)
+
+    # Frescura: un simbolo que se quedo una semana atras rompe la mascara por
+    # fold sin avisar. Se compara contra la barra mas reciente del lote.
+    if last_dates:
+        newest = max(last_dates.values())
+        stale = [s for s, d in last_dates.items() if newest - d > pd.Timedelta(days=7)]
+        if stale:
+            print(f"\n[FRESCURA] atrasados > 7 dias: {stale}")
+            failed.extend(s for s in stale if s not in failed)
+
     print(f"\nDescargados {ok}/{len(items)}. Fallidos: {failed or 'ninguno'}")
     return ok, failed
 
@@ -82,5 +94,10 @@ def download(years=10, retries=3):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", type=int, default=10)
+    ap.add_argument("--allow-missing", action="store_true",
+                    help="sale 0 aunque falten simbolos (por defecto falla en rojo)")
     args = ap.parse_args()
-    download(args.years)
+    _, failed = download(args.years)
+    if failed and not args.allow_missing:
+        raise SystemExit(f"descarga incompleta: {failed}")
+    raise SystemExit(0)

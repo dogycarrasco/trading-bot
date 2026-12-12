@@ -21,11 +21,14 @@ Uso:
     python -m backtest.live_engine_backtest --years 5  # ventana corta (debug)
 """
 import argparse
+import glob
 import hashlib
 import itertools
 import json
 import os
+import subprocess
 import sys
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
@@ -34,14 +37,108 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
+from backtest.gate import evaluate as gate_evaluate  # noqa: E402
 from backtest.run_v8_hedge_fund import load_macro_features  # noqa: E402
 from features.triple_barrier import compute_barriers  # noqa: E402
+from features.sizing import margin_mult, position_size_pct, BASE_POSITION_SIZE  # noqa: E402
+from features.v38_predictive import rsi_ema_vwap_filter  # noqa: E402
 
 HIST_DIR = os.path.join(ROOT, "data", "hist")
 RESULTS_DIR = os.path.join(ROOT, "results")
 
-# Universo LIVE Alpaca (el que de verdad tradea el bot), sin crypto.
-UNIVERSE_LIVE = [
+RUN_STARTED_AT = datetime.now(timezone.utc)
+
+# Seleccion robusta: no elegir la mediana mas alta de train a cualquier costo.
+# Un ETF con 2 votos entra en mercados bajistas con demasiada facilidad; el
+# piso de conviccion exige 3 capas. El peor train tambien debe respetar el
+# mismo limite que el gate OOS, para no escoger una config que ya se rompio
+# dentro de su propia muestra.
+SELECTION_MIN_VOTES = 3
+SELECTION_MAX_TRAIN_WORST = -5.0
+
+
+def _git_sha():
+    sha = os.environ.get("GITHUB_SHA")
+    if sha:
+        return sha[:12]
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+            text=True, timeout=5, check=False,
+        )
+        return out.stdout.strip()[:12] or None
+    except Exception:
+        return None
+
+
+def _run_meta():
+    now = datetime.now(timezone.utc)
+    return {
+        "generated_at": now.isoformat(),
+        "started_at": RUN_STARTED_AT.isoformat(),
+        "git_sha": _git_sha(),
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        "workflow": os.environ.get("GITHUB_WORKFLOW"),
+    }
+
+
+def select_best(scored, max_train_worst=SELECTION_MAX_TRAIN_WORST):
+    """Elige el mejor combo solo con informacion de train.
+
+    Regla: entre los combos con piso de votos y peor ventana de train dentro
+    del limite del gate, el de mejor peor ventana (maximin) y, en empate, la
+    mayor mediana y el 4-tupla ordenado.
+
+    Sin fallback: si ninguno califica devuelve (None, meta) con
+    status="no_improvement". Elegir el "menos malo" del pool completo era
+    justo lo que el gate OOS castigaba, y asi se reportaba una mejora que no
+    existia.
+
+    max_train_worst=None desactiva el piso absoluto (solo exige min_votes).
+    El piso absoluto de -5 se calibro con un train sin crisis; con train
+    expansivo que incluye 2020 deja cero elegibles. El gate OOS sigue
+    aplicando -5 al resultado final.
+    """
+    def _worst(t):
+        return t["train"].get("_worst_raw", t["train"].get("worst_pct", -999))
+
+    eligible = [
+        t for t in scored
+        if int(t["params"].get("min_votes", 0)) >= SELECTION_MIN_VOTES
+        and (max_train_worst is None or _worst(t) >= max_train_worst)
+    ]
+    floor_txt = "none" if max_train_worst is None else f">={max_train_worst}"
+    policy = {
+        "policy": "min_votes>={} and train.worst_pct {}; max(train.worst_pct), tie max(train.median_pct)".format(
+            SELECTION_MIN_VOTES, floor_txt
+        ),
+        "eligible": len(eligible),
+        "total": len(scored),
+    }
+    if not eligible:
+        policy["status"] = "no_improvement"
+        policy["reason"] = "ningun combo cumple min_votes>={} y train.worst_pct {}".format(
+            SELECTION_MIN_VOTES, floor_txt
+        )
+        return None, policy
+
+    best = max(eligible, key=lambda t: (
+        t["train"].get("_worst_raw", t["train"].get("worst_pct", -999)),
+        t["train"].get("_median_raw", t["train"].get("median_pct", -999)),
+        -int(t["params"].get("min_votes", 0)),
+        -float(t["params"].get("pt_factor", 0)),
+        -float(t["params"].get("sl_factor", 0)),
+        -int(t["params"].get("max_hold_days", 0)),
+    ))
+    policy["status"] = "selected"
+    return best, policy
+
+# Fallback del universo LIVE si `universe.yaml` no se puede leer. La fuente
+# real es universe.yaml core; `UNIVERSE_LIVE` se deriva mas abajo con
+# `live_universe_symbols()` para que agregar un core mueva live y backtest a
+# la vez (antes estaba duplicado y el desajuste volvia en silencio).
+_FALLBACK_UNIVERSE_LIVE = [
     "SPY", "QQQ", "XLK", "XLF", "XLE", "XLV",
     "XLY", "XLP", "XLI", "XLU", "GLD", "USO",
 ]
@@ -54,6 +151,18 @@ GRID = {
     "max_hold_days": [21, 42, 63],
     "trailing_trigger": [0.10],
     "trailing_drop": [-0.05],
+}
+
+# Baseline de la puerta relativa: la config sana por defecto con veto macro
+# (min_votes=3, no el 2 que el optimizador descarta). Debe estar DENTRO del
+# grid para que se mida en la misma corrida (pareado, mismo data_hash).
+BASELINE_PARAMS = {
+    "min_votes": 3,
+    "pt_factor": 5.0,
+    "sl_factor": 5.0,
+    "max_hold_days": 63,
+    "trailing_trigger": 0.10,
+    "trailing_drop": -0.05,
 }
 
 MAX_POSITIONS = 5
@@ -70,22 +179,70 @@ HOLDOUT_FRAC = 0.20
 
 
 # ---------------------------------------------------------------- datos ----
-def load_daily(universe=None):
-    """dict sym -> df diario (index date, cols open/high/low/close/volume)."""
+CACHE_DIR = os.path.join(ROOT, "data", "tv_cache")
+
+
+def live_universe_symbols():
+    """Simbolos de universe.yaml, en el mismo orden que usa el bot live."""
+    path = os.path.join(ROOT, "universe.yaml")
+    if not os.path.exists(path):
+        return list(_FALLBACK_UNIVERSE_LIVE)
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+        # Solo core (12), en linea con features.universe.live_universe.
+        rows = list(cfg.get("core") or [])
+        return [r["symbol"] for r in rows if isinstance(r, dict) and r.get("symbol")]
+    except Exception:
+        return list(_FALLBACK_UNIVERSE_LIVE)
+
+
+# Derivado, no hardcodeado: la misma lista que usa el bot live.
+UNIVERSE_LIVE = live_universe_symbols()
+
+
+def _read_ohlcv(path):
+    df = pd.read_csv(path, index_col=0, parse_dates=True)
+    df.index.name = "date"
+    for c in ["open", "high", "low", "close", "volume"]:
+        if c not in df.columns:
+            df[c] = np.nan
+    return df.dropna(subset=["close"])[["open", "high", "low", "close", "volume"]]
+
+
+def _cache_path(sym):
+    hits = sorted(glob.glob(os.path.join(CACHE_DIR, f"{sym}_*.csv")))
+    return hits[0] if hits else None
+
+
+def load_daily(universe=None, prefer_cache=False):
+    """dict sym -> df diario (index date, cols open/high/low/close/volume).
+
+    prefer_cache=True usa data/tv_cache (el mismo CSV que lee el bot) y lo
+    concatena con data/hist para tener historia larga + las barras recientes.
+    Sin ese flag el comportamiento historico no cambia.
+    """
     universe = universe or UNIVERSE_LIVE
     out = {}
     for sym in universe:
-        path = os.path.join(HIST_DIR, f"{sym}.csv")
-        if not os.path.exists(path):
+        hist_path = os.path.join(HIST_DIR, f"{sym}.csv")
+        df = None
+        if os.path.exists(hist_path):
+            df = _read_ohlcv(hist_path)
+        if prefer_cache:
+            cache_path = _cache_path(sym)
+            if cache_path:
+                cache = _read_ohlcv(cache_path)
+                if df is not None and not df.empty:
+                    # Evita filas duplicadas y conserva la barra mas reciente.
+                    df = pd.concat([df, cache])
+                    df = df[~df.index.duplicated(keep="last")].sort_index()
+                else:
+                    df = cache
+        if df is None or len(df) <= 100:
             continue
-        df = pd.read_csv(path, index_col=0, parse_dates=True)
-        df.index.name = "date"
-        for c in ["open", "high", "low", "close", "volume"]:
-            if c not in df.columns:
-                df[c] = np.nan
-        df = df.dropna(subset=["close"])
-        if len(df) > 100:
-            out[sym] = df[["open", "high", "low", "close", "volume"]]
+        out[sym] = df
     return out
 
 
@@ -175,6 +332,10 @@ def compute_macro_votes(macro, daily):
     xlf = daily["XLF"]["close"]
     conds += ((xlk > _ema(xlk, 50)) | (xlf > _ema(xlf, 50))).astype(int)
     out["trend_macro"] = np.where(conds >= 2, 1, np.where(conds == 0, -1, 0))
+    # Paridad: el trailing live usa VIX adaptativo; se expone el VIX crudo
+    # para que el replay mida la MISMA salida que el bot (antes el backtest
+    # media trailing fijo y el live endurecia en VIX>=25: optimizaba un fantasma).
+    out["vix"] = vix
 
     return out
 
@@ -236,8 +397,35 @@ def compute_atr_series(daily, period=14):
     return out
 
 
-def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
-    """Replay diario del motor. Devuelve serie diaria de retorno neto de equity."""
+def compute_rebound_votes(daily, macro_votes=None):
+    """Votos 0/1 de la capa de rebote por simbolo (experimental)."""
+    from features.mean_reversion import rebound_series
+    regime = macro_votes["regime"] if macro_votes is not None else None
+    return {sym: rebound_series(df, regime) for sym, df in daily.items()}
+
+
+def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
+           rebound_votes=None, entry_start=None, cluster_map=None,
+           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False, trades=None,
+           exposure=None):
+    """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
+
+    rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
+    pasa el dict, agrega una quinta capa 0/1; el resto de la decision no cambia.
+
+    entry_start: primer dia en que se permite abrir posiciones. Antes de esa
+    fecha el replay solo calienta indicadores. Sin esto, un fold arrancaba con
+    la cartera heredada del tramo anterior y el test dejaba de ser independiente.
+
+    cluster_map/cluster_cap y rank_by_votes reproducen las reglas del bot live
+    (max 2 por cluster, entradas por fuerza de voto). Con los valores por
+    defecto el comportamiento es el historico. cluster_cap_map permite un cap
+    distinto por cluster (p.ej. cap 1 en clusters volatiles); cae a cluster_cap
+    para los clusters que no estan en el mapa.
+
+    trades: si se pasa una lista, recibe un dict por entrada y salida. Sirve
+    para medir conducta (Jaccard) sin reconstruirla desde los retornos.
+    """
     min_votes = params["min_votes"]
     pt = params["pt_factor"]
     sl = params["sl_factor"]
@@ -249,6 +437,7 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
     idx = daily["SPY"].index
     n_days = len(idx)
     dates = idx.tolist()
+    entry_start = pd.Timestamp(entry_start) if entry_start is not None else None
 
     # estado (equity normalizada a 1.0)
     cash = 1.0
@@ -293,22 +482,37 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
             elif pos["hold_days"] >= mhd:
                 exit_price = px_today
             else:
-                gain = px_today / pos["entry_price"] - 1
-                if gain >= trg and px_today < pos["peak"] * (1 + drp):
+                # Trailing como el bot live: se arma con la ganancia desde
+                # entry al PEAK (no al cierre) y, con VIX>=25, el drop se
+                # endurece a una banda ATR 3-5% (nunca mas laxa que -5%).
+                peak = pos["peak"]
+                gain = peak / pos["entry_price"] - 1 if pos["entry_price"] > 0 else 0.0
+                drop = px_today / peak - 1 if peak > 0 else 0.0
+                trail_drop = drp
+                vix_series = macro_votes.get("vix") if hasattr(macro_votes, "get") else None
+                if vix_series is not None and d in vix_series.index:
+                    vix_today = vix_series.loc[d]
+                    if pd.notna(vix_today) and float(vix_today) >= 25.0:
+                        atr_val = atr_series[sym].loc[d]
+                        atr_pct = (float(atr_val) / px_today) if (pd.notna(atr_val)
+                                                                  and atr_val > 0 and px_today > 0) else 0.03
+                        trail_drop = max(trail_drop, -max(0.03, min(0.05, atr_pct * 2)))
+                if gain >= trg and drop <= trail_drop:
                     exit_price = px_today
 
             if exit_price is not None:
                 proceeds = pos["qty"] * exit_price
                 cost = COST_BPS / 10000.0 * proceeds
                 cash += proceeds - cost
+                if trades is not None:
+                    trades.append({"date": d, "sym": sym, "action": "SELL"})
                 del positions[sym]
 
         # 2) entradas (BUY si total>=min_votes y pos>=2)
         slots = MAX_POSITIONS - len(positions)
-        if slots > 0:
+        if slots > 0 and (entry_start is None or d >= entry_start):
+            cand = []
             for sym in symbols:
-                if slots <= 0:
-                    break
                 if sym in positions:
                     continue
                 if d not in daily[sym].index or t < 60:
@@ -317,19 +521,53 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
                 senti = int(macro_votes["sentiment"].loc[d]) if pd.notna(macro_votes["sentiment"].loc[d]) else 0
                 tr = int(asset_trend[sym].loc[d]) if pd.notna(asset_trend[sym].loc[d]) else 0
                 st = int(asset_setup[sym].loc[d]) if pd.notna(asset_setup[sym].loc[d]) else 0
-                votes = {"regime": regime, "sentiment": senti, "trend": tr, "setup": st}
+                rb_val = 0
+                if rebound_votes is not None and sym in rebound_votes:
+                    rb_s = rebound_votes[sym].loc[d] if d in rebound_votes[sym].index else 0
+                    rb_val = int(rb_s) if pd.notna(rb_s) else 0
+                votes = {"regime": regime, "sentiment": senti, "trend": tr, "setup": st, "rebound": rb_val}
                 total = sum(votes.values())
                 pos_votes = sum(1 for v in votes.values() if v == 1)
                 if not (total >= min_votes and pos_votes >= 2):
                     continue
+                cand.append((int(total), sym))
+
+            if rank_by_votes:
+                # Igual que main.py: primero la senal mas fuerte; empate por
+                # simbolo para que la corrida sea determinista.
+                cand.sort(key=lambda x: (-x[0], x[1]))
+
+            cluster_counts = {}
+            if cluster_map is not None:
+                for sym in positions:
+                    cl = cluster_map.get(sym, "other")
+                    cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
+
+            for total, sym in cand:
+                if slots <= 0:
+                    break
+                if cluster_map is not None:
+                    cl = cluster_map.get(sym, "other")
+                    cap_for_cl = cluster_cap
+                    if cluster_cap_map is not None:
+                        cap_for_cl = cluster_cap_map.get(cl, cluster_cap)
+                    if cap_for_cl is not None and cluster_counts.get(cl, 0) >= cap_for_cl:
+                        continue
 
                 entry_price = float(daily[sym].loc[d, "close"])
                 atr = atr_series[sym].loc[d]
                 if pd.isna(atr) or atr <= 0 or entry_price <= 0:
                     continue
                 barriers = compute_barriers(entry_price, float(atr), pt_factor=pt, sl_factor=sl, max_hold_days=mhd)
-                total_eq = cash + _pos_value()
-                invest = min((1.0 / MAX_POSITIONS) * total_eq, cash)
+                # Mismo tamano que el bot live: cash * size_pct, con la parte
+                # determinista (RSI/VWAP y margen por votos). Circuit breaker,
+                # weekly/monthly size y vol targeting son live-only y quedan en
+                # 1.0 (neutralizados, no inventados). Antes se asumia 1/N de
+                # equity para todos, que es el tamano que el bot NUNCA aplica.
+                rsi_size = rsi_ema_vwap_filter(daily[sym], d)
+                margin = margin_mult(total)
+                size_pct = position_size_pct(BASE_POSITION_SIZE, rsi_size=rsi_size, margin=margin)
+                invest = min(cash * size_pct, cash)
                 qty = invest / entry_price
                 cost = COST_BPS / 10000.0 * qty * entry_price
                 cash -= qty * entry_price + cost
@@ -337,12 +575,21 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params):
                     "entry_date": d, "entry_price": entry_price, "qty": qty,
                     "peak": entry_price, "hold_days": 0, "barriers": barriers,
                 }
+                if trades is not None:
+                    trades.append({"date": d, "sym": sym, "action": "BUY"})
                 slots -= 1
+                if cluster_map is not None:
+                    cl = cluster_map.get(sym, "other")
+                    cluster_counts[cl] = cluster_counts.get(cl, 0) + 1
 
         # 3) equity = cash + valor de posiciones
         equity[t] = cash + _pos_value()
         if t > 0:
             daily_ret[t] = equity[t] / equity[t - 1] - 1
+        # Dias en mercado: una config que no opera no mejora la cola, solo
+        # evita el riesgo. Sin esta metrica el gate puede aprobar un repliegue.
+        if exposure is not None:
+            exposure.append(1 if positions else 0)
 
     return pd.Series(daily_ret, index=idx)
 
@@ -397,10 +644,14 @@ def run_grid(years=10, verbose=True):
     trials = []
     for combo in combos:
         params = dict(zip(keys, combo))
-        ret = replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params)
+        exp = []
+        ret = replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
+                     exposure=exp)
         m = (1 + ret).resample("ME").prod() - 1
         monthly_rets[combo] = m
-        trials.append({"params": params, "monthly": m})
+        # Fraccion de dias con al menos una posicion, por mes.
+        e = pd.Series(exp, index=daily["SPY"].index).resample("ME").mean()
+        trials.append({"params": params, "monthly": m, "exposure": e})
 
     n_months = len(monthly_rets[combos[0]])
     wins = build_windows(n_months)
@@ -410,24 +661,53 @@ def run_grid(years=10, verbose=True):
     k = len(wins) // 2
     train_wins, test_wins = wins[:k], wins[k:]
 
-    def summ(win_list, m):
+    def summ(win_list, m, e=None):
         tots = [window_total(m, a, b) for a, b in win_list if b <= len(m)]
         tots = [t for t in tots if t == t]
         if not tots:
             return {"n": 0}
+        median_raw = float(np.median(tots))
+        worst_raw = float(min(tots))
+        exp_vals = []
+        if e is not None:
+            exp_vals = [float(e.iloc[a:b].mean()) for a, b in win_list if b <= len(e)]
+            exp_vals = [x for x in exp_vals if x == x]
         return {
-            "n": len(tots), "median_pct": round(float(np.median(tots)), 2),
-            "worst_pct": round(float(min(tots)), 2), "best_pct": round(float(max(tots)), 2),
+            "n": len(tots),
+            "median_pct": round(median_raw, 2),
+            "worst_pct": round(worst_raw, 2),
+            "best_pct": round(float(max(tots)), 2),
             "neg": int(sum(t < 0 for t in tots)),
+            # Exposicion: un retroceso de cola por no operar no es una mejora.
+            "exposure_median_pct": round(float(np.median(exp_vals)) * 100, 1) if exp_vals else None,
+            "exposure_min_pct": round(float(min(exp_vals)) * 100, 1) if exp_vals else None,
+            # El gate usa estos valores sin redondear. publicar -5.0 cuando el
+            # valor real es -5.004 no debe convertir un fail en pass.
+            "_median_raw": median_raw,
+            "_worst_raw": worst_raw,
         }
 
     scored = []
     for tr in trials:
-        tr["train"] = summ(train_wins, tr["monthly"])
-        tr["test"] = summ(test_wins, tr["monthly"])
+        tr["train"] = summ(train_wins, tr["monthly"], tr["exposure"])
+        tr["test"] = summ(test_wins, tr["monthly"], tr["exposure"])
         scored.append(tr)
 
-    best = max(scored, key=lambda t: (t["train"].get("median_pct", -999), t["train"].get("worst_pct", -999)))
+    best, selection_policy = select_best(scored)
+    if best is None:
+        # Sin elegibles se informa, no se elige el "menos malo".
+        return {
+            "status": "no_improvement",
+            "engine": "live_engine_replay",
+            "reason": selection_policy.get("reason"),
+            "selection_policy": selection_policy,
+            "n_combos": len(combos),
+            "months": n_months,
+            "n_windows": len(wins),
+            "cost_bps": COST_BPS,
+            "universe": UNIVERSE_LIVE,
+            "data_end": str(daily["SPY"].index.max().date()),
+        }
     report = best["test"]
 
     # Regimen por ventana OOS (point-in-time, con SPY) y data_hash de evidencia.
@@ -462,33 +742,54 @@ def run_grid(years=10, verbose=True):
             h.update(daily[sym]["close"].values.tobytes())
         return h.hexdigest()[:16]
 
-    # gate: ventanas suficientes, mediana y peor OOS sanas, y cobertura bear OOS.
-    status = "no_improvement"
-    if report.get("n", 0) >= 4 and report.get("median_pct", 0) > 0 and report.get("worst_pct", -999) >= -5:
-        status = "insufficient_regime" if not bear_windows else "improved"
+    data_hash = _data_hash()
+    # Baseline pareado: la config sana (min_votes=3) medida en esta MISMA
+    # corrida, sobre las mismas ventanas y con el mismo data_hash. El gate
+    # relativo compara contra ella; sin baseline el gate falla cerrado.
+    baseline = None
+    for tr in scored:
+        if tr["params"] == BASELINE_PARAMS:
+            baseline = {"params": tr["params"], "report": tr["test"],
+                        "data_hash": data_hash}
+            break
+    gate = gate_evaluate(
+        report, bear_windows=bear_windows, data_hash=data_hash,
+        require_data_hash=True, baseline=baseline,
+    )
+    status = gate["status"]
 
     out = {
         "status": status,
         "engine": "live_engine_replay",
         "params": best["params"],
         "selection": best["train"],
+        "selection_policy": selection_policy,
+        "gate": gate,
         "report": report,
         "windows": best_windows,
         "bear_windows": bear_windows,
-        "data_hash": _data_hash(),
+        "data_hash": data_hash,
+        "baseline": baseline,
+        "data_end": str(daily["SPY"].index.max().date()),
         "all": [{"params": t["params"], "train": t["train"], "test": t["test"]} for t in scored],
         "n_combos": len(combos),
         "months": n_months,
         "n_windows": len(wins),
         "cost_bps": COST_BPS,
         "universe": UNIVERSE_LIVE,
-        "neutralized": ["finbert_news", "options_hedge", "adaptive_sizing", "vol_targeting"],
+        "neutralized": ["finbert_news", "options_hedge", "adaptive_sizing"],
         "missing_macro": [c for c in ["fear_greed", "fed_funds", "t10y", "t2y", "yield_spread"]
                           if c not in macro.columns or macro[c].isna().all()],
-        "timestamp": pd.Timestamp.utcnow().isoformat(),
     }
+    meta = _run_meta()
+    out["generated_at"] = meta["generated_at"]
+    out["run"] = meta
+    # Alias de compatibilidad: dashboards/lectores viejos buscan `timestamp`.
+    out["timestamp"] = meta["generated_at"]
     if verbose:
-        print(json.dumps({k: out[k] for k in ["status", "params", "selection", "report", "n_combos", "months", "n_windows", "missing_macro"]}, indent=2))
+        print(json.dumps({k: out[k] for k in ["status", "params", "selection", "selection_policy",
+                                               "report", "n_combos", "months", "n_windows",
+                                               "missing_macro", "generated_at", "data_hash"]}, indent=2))
     with open(os.path.join(RESULTS_DIR, "optimized_config.json"), "w") as f:
         json.dump(out, f, indent=2, default=str)
     return out

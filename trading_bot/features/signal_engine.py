@@ -1,7 +1,8 @@
 """
 Signal Engine v1 - Multi-Signal Voting Framework.
 
-4 capas votan (+1, 0, -1): regime + sentiment + trend + setup. Solo se compra si >= 2 capas dicen +1.
+4 capas votan (+1, 0, -1): regime + sentiment + trend + setup. Se compra si
+el total llega a `MIN_VOTES_TO_BUY` (features/config.py) y hay 2 votos positivos.
 """
 import os
 import sys
@@ -17,7 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
+from features.config import MIN_VOTES_TO_BUY
 from features.options_hedge import compute_market_score, score_to_regime
+from features.mean_reversion import rebound_vote, enabled_from_env
 from backtest.run_v8_hedge_fund import (
     UNIVERSE_V8, load_tv_data, load_macro_features,
 )
@@ -260,12 +263,14 @@ class MultiSignalEngine:
                       "ADAUSD", "ADAUSDT", "DOGEUSDT", "DOTUSDT", "LINKUSDT",
                       "AVAXUSDT"}
 
-    def __init__(self, min_votes_to_buy=2):
+    def __init__(self, min_votes_to_buy=MIN_VOTES_TO_BUY, rebound_layer=None):
         self.regime = RegimeSignal()
         self.sentiment = SentimentSignal()
         self.trend = TrendSignal()
         self.setup = SetupSignal()
         self.min_votes = min_votes_to_buy
+        # Capa experimental: apagada salvo que se pida explicitamente.
+        self.rebound_enabled = enabled_from_env() if rebound_layer is None else bool(rebound_layer)
 
     def _is_crypto(self, symbol):
         # set exacto: antes 'USD' in symbol daba falsos positivos con ETFs
@@ -302,6 +307,8 @@ class MultiSignalEngine:
             "sentiment": macro_votes["sentiment"]["vote"],
             "trend": trend_vote,
             "setup": setup_vote["vote"],
+            "rebound": (rebound_vote(sub, macro_votes["regime"]["vote"])["vote"]
+                        if self.rebound_enabled else 0),
         }
         total = sum(votes.values())
         pos = sum(1 for v in votes.values() if v == 1)

@@ -16,6 +16,9 @@ import json
 import os
 from datetime import datetime, timezone
 
+from backtest.gate import evaluate as gate_evaluate
+from features.config import MIN_VOTES_TO_BUY
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
 OPTIMIZED = os.path.join(RESULTS, "optimized_config.json")
@@ -33,7 +36,9 @@ MAP = {
 }
 
 LIMITS = {
-    "min_votes": (1, 4),
+    # No se promueve por debajo del umbral aprobado: el grid puede medir 2,
+    # pero escribir live_config con 2 revertiria la decision de 2026-12-11.
+    "min_votes": (MIN_VOTES_TO_BUY, 4),
     "sl_factor": (1.0, 15.0),
     "pt_factor": (1.0, 15.0),
     "max_hold_days": (1, 252),
@@ -75,8 +80,12 @@ def build_live(optimized):
             "status": optimized.get("status"),
             "report": optimized.get("report"),
             "windows": optimized.get("windows"),
+            "bear_windows": optimized.get("bear_windows"),
             "data_hash": optimized.get("data_hash"),
             "cost_bps": optimized.get("cost_bps"),
+            "generated_at": optimized.get("generated_at"),
+            "git_sha": (optimized.get("run") or {}).get("git_sha"),
+            "run_id": (optimized.get("run") or {}).get("run_id"),
         },
         "applied_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -87,21 +96,27 @@ def promote(dry=False):
     if optimized is None:
         print("no hay optimized_config.json")
         return 0
-    status = optimized.get("status")
-    if status != "improved":
-        print(f"rechazado: status={status}. No se promueve nada.")
+    # El gate es el mismo modulo que usa el optimizador. No se confia en el
+    # status guardado: se re-evalua la evidencia completa con el baseline
+    # pareado que escribio la corrida.
+    gate = gate_evaluate(
+        optimized.get("report"),
+        bear_windows=optimized.get("bear_windows"),
+        data_hash=optimized.get("data_hash"),
+        require_data_hash=True,
+        require_raw=True,
+        baseline=optimized.get("baseline"),
+    )
+    if not gate["passed"]:
+        print(f"rechazado: gate={gate['status']}. No se promueve nada.")
+        for reason in gate["reasons"]:
+            print(f"  - {reason}")
         rep = optimized.get("report") or {}
         print(f"  evidencia: mediana {rep.get('median_pct')}% | peor {rep.get('worst_pct')}% "
-              f"| dd {rep.get('worst_dd_pct')}% | ventanas {rep.get('n')}")
+              f"| ventanas {rep.get('n')}")
         return 0
-    # Re-verificar el gate con la evidencia guardada, no solo con el status.
-    rep = optimized.get("report") or {}
-    if not (rep.get("n", 0) >= 4 and rep.get("median_pct", 0) > 0 and rep.get("worst_pct", -999) >= -5):
-        print("rechazado: el report no pasa el gate al re-verificar.")
-        print(f"  mediana {rep.get('median_pct')}% peor {rep.get('worst_pct')}% n {rep.get('n')}")
-        return 0
-    if not optimized.get("data_hash"):
-        print("rechazado: sin data_hash en la evidencia.")
+    if not optimized.get("generated_at"):
+        print("rechazado: sin generated_at; la evidencia no es auditable.")
         return 0
     live = build_live(optimized)
     if not live["params"]:
