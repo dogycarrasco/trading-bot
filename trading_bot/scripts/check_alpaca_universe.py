@@ -21,8 +21,8 @@ from features import universe  # noqa: E402
 
 
 def main():
-    entries = universe.entries(("core", "thematic"))
-    symbols = [e["symbol"] for e in entries]
+    entries = universe.live_universe()
+    symbols = [e[0] for e in entries]
     ta = alpaca_loader.alpaca_tradable(symbols)
 
     ok = [s for s in symbols if ta.get(s) is True]

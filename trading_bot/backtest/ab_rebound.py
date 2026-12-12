@@ -20,10 +20,11 @@ from backtest.live_engine_backtest import (
     compute_atr_series, compute_macro_votes, compute_rebound_votes, load_daily,
     replay, window_total,
 )
+from features.config import MIN_VOTES_TO_BUY
 
 # Parametros live actuales (config.yaml) y los elegidos por el optimizador.
 LIVE_PARAMS = {
-    "min_votes": 2, "pt_factor": 5.0, "sl_factor": 5.0, "max_hold_days": 63,
+    "min_votes": MIN_VOTES_TO_BUY, "pt_factor": 5.0, "sl_factor": 5.0, "max_hold_days": 63,
     "trailing_trigger": 0.10, "trailing_drop": -0.05,
 }
 

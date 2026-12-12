@@ -17,6 +17,7 @@ import os
 from datetime import datetime, timezone
 
 from backtest.gate import evaluate as gate_evaluate
+from features.config import MIN_VOTES_TO_BUY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
@@ -35,7 +36,9 @@ MAP = {
 }
 
 LIMITS = {
-    "min_votes": (1, 4),
+    # No se promueve por debajo del umbral aprobado: el grid puede medir 2,
+    # pero escribir live_config con 2 revertiria la decision de 2026-12-11.
+    "min_votes": (MIN_VOTES_TO_BUY, 4),
     "sl_factor": (1.0, 15.0),
     "pt_factor": (1.0, 15.0),
     "max_hold_days": (1, 252),

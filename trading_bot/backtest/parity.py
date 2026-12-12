@@ -20,12 +20,14 @@ from backtest.live_engine_backtest import (
     ROOT, RESULTS_DIR, build_macro, compute_asset_votes, compute_atr_series,
     compute_macro_votes, load_daily, live_universe_symbols,
 )
+from features.config import MIN_VOTES_TO_BUY
 from features.triple_barrier import compute_barriers
 from features.v38_predictive import ewma_vol_at_date
 
 STATE_PATH = os.path.join(RESULTS_DIR, "live_state_v8.json")
-DEFAULT_MIN_VOTES = 2
+DEFAULT_MIN_VOTES = MIN_VOTES_TO_BUY
 BARRIER_TOL = 0.02  # 2% de diferencia maxima aceptable en tp/sl
+LEGACY_REASON = "previo al cambio de umbral/universo (excluido de paridad)"
 
 
 def _ts(value):
@@ -62,7 +64,17 @@ def _rel_diff(a, b):
     return abs(a - b) / base
 
 
-def check_signals(state, daily, macro_votes, asset_trend, asset_setup, min_votes):
+def check_signals(state, daily, macro_votes, asset_trend, asset_setup, min_votes,
+                  live_symbols=None):
+    """Compara los BUY live con el replay.
+
+    Dos tipos de trade no son comparables y se marcan `legacy` (match=None):
+    - simbolo fuera del universo live actual (posicion heredada del universo 51);
+    - trade comprado con un umbral menor al actual (umbral viejo).
+    Contarlos como fallo daba un rojo falso; contarlos como match daba un
+    verde falso.
+    """
+    live_symbols = set(live_symbols or daily.keys())
     rows = []
     for trade in state.get("history", []):
         if trade.get("action") != "BUY":
@@ -70,8 +82,19 @@ def check_signals(state, daily, macro_votes, asset_trend, asset_setup, min_votes
         sym = trade.get("symbol")
         ts = _ts(trade.get("date"))
         row = {"symbol": sym, "date": str(ts), "live_total": trade.get("total_votes")}
+        if sym not in live_symbols:
+            row.update({"replay_total": None, "match": None, "legacy": True,
+                        "reason": "fuera_del_universo_live; " + LEGACY_REASON})
+            rows.append(row)
+            continue
+        live_total = trade.get("total_votes")
+        if live_total is not None and int(live_total) < int(min_votes):
+            row.update({"replay_total": None, "match": None, "legacy": True,
+                        "reason": f"trade con {live_total} votos < umbral {min_votes}; " + LEGACY_REASON})
+            rows.append(row)
+            continue
         if sym not in daily:
-            row.update({"replay_total": None, "match": False, "reason": "fuera_del_universo_de_replay"})
+            row.update({"replay_total": None, "match": False, "reason": "sin_datos"})
             rows.append(row)
             continue
         try:
@@ -174,7 +197,14 @@ def run(state_path=STATE_PATH):
     with open(state_path, encoding="utf-8") as f:
         state = json.load(f)
 
-    universe = live_universe_symbols()
+    universe = list(live_universe_symbols())
+    # Los trades/posiciones previos al cambio pueden ser de simbolos que ya no
+    # se operan (tematicos). Se cargan para valorarlos, no para exigirles match.
+    live_symbols = set(universe)
+    state_symbols = set((state.get("positions") or {}).keys())
+    state_symbols.update(t.get("symbol") for t in state.get("history", [])
+                         if t.get("action") == "BUY")
+    universe += sorted(s for s in state_symbols if s and s not in live_symbols)
     daily = load_daily(universe, prefer_cache=True)
     macro_votes = compute_macro_votes(build_macro(daily), daily)
     asset_trend, asset_setup = compute_asset_votes(daily)
@@ -192,11 +222,14 @@ def run(state_path=STATE_PATH):
         except Exception:
             pass
 
-    signals = check_signals(state, daily, macro_votes, asset_trend, asset_setup, min_votes)
+    signals = check_signals(state, daily, macro_votes, asset_trend, asset_setup,
+                            min_votes, live_symbols=live_symbols)
     barriers = check_barriers(state, daily, atr_series)
     values = check_values(state, daily)
 
-    sig_ok = sum(1 for r in signals if r["match"])
+    counted = [r for r in signals if r.get("match") is not None]
+    legacy = [r for r in signals if r.get("legacy")]
+    sig_ok = sum(1 for r in counted if r["match"])
     bar_ok = sum(1 for r in barriers if r["match"])
     val_ok = sum(1 for r in values if r["match"])
     cache_end = max((df.index.max() for df in daily.values()), default=None)
@@ -218,8 +251,9 @@ def run(state_path=STATE_PATH):
             "note": "si cache_end < live_data_as_of, los valores del replay no son comparables",
         },
         "signals": {
-            "matched": sig_ok, "total": len(signals),
-            "rate": round(sig_ok / len(signals), 3) if signals else None,
+            "matched": sig_ok, "total": len(counted),
+            "rate": round(sig_ok / len(counted), 3) if counted else None,
+            "legacy": len(legacy),
             "rows": signals,
         },
         "barriers": {
@@ -233,7 +267,10 @@ def run(state_path=STATE_PATH):
             "max_rel_diff": round(max([r.get("rel_diff", 0) for r in values] or [0]), 4),
             "rows": values,
         },
-        "parity_ok": bool(signals) and sig_ok == len(signals) and bar_ok == len(barriers),
+        "parity_ok": ((sig_ok == len(counted) and bar_ok == len(barriers))
+                      if counted else None),
+        "parity_note": ("sin trades comparables: todos son legacy (previos al cambio)"
+                        if not counted else None),
         "notes": recommend(min_votes),
     }
     return report
@@ -253,18 +290,18 @@ def main():
 
     print(json.dumps({
         "parity_ok": report["parity_ok"],
-        "signals": {k: report["signals"][k] for k in ("matched", "total", "rate")},
+        "signals": {k: report["signals"][k] for k in ("matched", "total", "rate", "legacy")},
         "barriers": {k: report["barriers"][k] for k in ("matched", "total", "max_rel_diff")},
         "values": {k: report["values"][k] for k in ("matched", "total", "max_rel_diff")},
         "data": report["data"],
     }, indent=2))
     for r in report["signals"]["rows"]:
-        if not r["match"]:
+        if r.get("match") is False:
             print(f"  DIVERGENCIA senal {r['symbol']} {r['date']}: {r.get('reason') or r.get('replay_votes')}")
     for r in report["barriers"]["rows"]:
         if not r["match"]:
             print(f"  DIVERGENCIA barrier {r['symbol']}: {r.get('reason') or r}")
-    if args.strict and not report["parity_ok"]:
+    if args.strict and report["parity_ok"] is False:
         return 1
     return 0
 

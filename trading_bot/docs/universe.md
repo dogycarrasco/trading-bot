@@ -50,8 +50,8 @@ portafolio no sea una apuesta unica disfrazada.
 
 ## Lo que NO esta validado
 
-El universo ampliado **no paso el gate**. El validador walk-forward sigue
-corriendo sobre `UNIVERSE_V8` (12 ETFs + crypto), que es la linea base
-conocida. El paper con 51 simbolos es un experimento: mide si las senales
-sirven fuera de los clasicos. Un resultado positivo no se promueve sin
+El universo ampliado de 51 simbolos **no paso el gate**. Desde el 2026-12-11 el
+bot opera solo el **nucleo de 12 ETFs** (`live_universe()`); los 39 tematicos
+siguen descargandose para investigacion, pero no se operan ni se validan como
+universo live. Un resultado positivo en el paper ampliado no se promueve sin
 backtest del universo nuevo.

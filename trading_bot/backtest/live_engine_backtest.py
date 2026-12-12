@@ -134,8 +134,11 @@ def select_best(scored, max_train_worst=SELECTION_MAX_TRAIN_WORST):
     policy["status"] = "selected"
     return best, policy
 
-# Universo LIVE Alpaca (el que de verdad tradea el bot), sin crypto.
-UNIVERSE_LIVE = [
+# Fallback del universo LIVE si `universe.yaml` no se puede leer. La fuente
+# real es universe.yaml core; `UNIVERSE_LIVE` se deriva mas abajo con
+# `live_universe_symbols()` para que agregar un core mueva live y backtest a
+# la vez (antes estaba duplicado y el desajuste volvia en silencio).
+_FALLBACK_UNIVERSE_LIVE = [
     "SPY", "QQQ", "XLK", "XLF", "XLE", "XLV",
     "XLY", "XLP", "XLI", "XLU", "GLD", "USO",
 ]
@@ -183,7 +186,7 @@ def live_universe_symbols():
     """Simbolos de universe.yaml, en el mismo orden que usa el bot live."""
     path = os.path.join(ROOT, "universe.yaml")
     if not os.path.exists(path):
-        return list(UNIVERSE_LIVE)
+        return list(_FALLBACK_UNIVERSE_LIVE)
     try:
         import yaml
         with open(path, encoding="utf-8") as f:
@@ -192,7 +195,11 @@ def live_universe_symbols():
         rows = list(cfg.get("core") or [])
         return [r["symbol"] for r in rows if isinstance(r, dict) and r.get("symbol")]
     except Exception:
-        return list(UNIVERSE_LIVE)
+        return list(_FALLBACK_UNIVERSE_LIVE)
+
+
+# Derivado, no hardcodeado: la misma lista que usa el bot live.
+UNIVERSE_LIVE = live_universe_symbols()
 
 
 def _read_ohlcv(path):
@@ -399,7 +406,8 @@ def compute_rebound_votes(daily, macro_votes=None):
 
 def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
            rebound_votes=None, entry_start=None, cluster_map=None,
-           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False, trades=None):
+           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False, trades=None,
+           exposure=None):
     """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
 
     rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
@@ -578,6 +586,10 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
         equity[t] = cash + _pos_value()
         if t > 0:
             daily_ret[t] = equity[t] / equity[t - 1] - 1
+        # Dias en mercado: una config que no opera no mejora la cola, solo
+        # evita el riesgo. Sin esta metrica el gate puede aprobar un repliegue.
+        if exposure is not None:
+            exposure.append(1 if positions else 0)
 
     return pd.Series(daily_ret, index=idx)
 
@@ -632,10 +644,14 @@ def run_grid(years=10, verbose=True):
     trials = []
     for combo in combos:
         params = dict(zip(keys, combo))
-        ret = replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params)
+        exp = []
+        ret = replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
+                     exposure=exp)
         m = (1 + ret).resample("ME").prod() - 1
         monthly_rets[combo] = m
-        trials.append({"params": params, "monthly": m})
+        # Fraccion de dias con al menos una posicion, por mes.
+        e = pd.Series(exp, index=daily["SPY"].index).resample("ME").mean()
+        trials.append({"params": params, "monthly": m, "exposure": e})
 
     n_months = len(monthly_rets[combos[0]])
     wins = build_windows(n_months)
@@ -645,19 +661,26 @@ def run_grid(years=10, verbose=True):
     k = len(wins) // 2
     train_wins, test_wins = wins[:k], wins[k:]
 
-    def summ(win_list, m):
+    def summ(win_list, m, e=None):
         tots = [window_total(m, a, b) for a, b in win_list if b <= len(m)]
         tots = [t for t in tots if t == t]
         if not tots:
             return {"n": 0}
         median_raw = float(np.median(tots))
         worst_raw = float(min(tots))
+        exp_vals = []
+        if e is not None:
+            exp_vals = [float(e.iloc[a:b].mean()) for a, b in win_list if b <= len(e)]
+            exp_vals = [x for x in exp_vals if x == x]
         return {
             "n": len(tots),
             "median_pct": round(median_raw, 2),
             "worst_pct": round(worst_raw, 2),
             "best_pct": round(float(max(tots)), 2),
             "neg": int(sum(t < 0 for t in tots)),
+            # Exposicion: un retroceso de cola por no operar no es una mejora.
+            "exposure_median_pct": round(float(np.median(exp_vals)) * 100, 1) if exp_vals else None,
+            "exposure_min_pct": round(float(min(exp_vals)) * 100, 1) if exp_vals else None,
             # El gate usa estos valores sin redondear. publicar -5.0 cuando el
             # valor real es -5.004 no debe convertir un fail en pass.
             "_median_raw": median_raw,
@@ -666,8 +689,8 @@ def run_grid(years=10, verbose=True):
 
     scored = []
     for tr in trials:
-        tr["train"] = summ(train_wins, tr["monthly"])
-        tr["test"] = summ(test_wins, tr["monthly"])
+        tr["train"] = summ(train_wins, tr["monthly"], tr["exposure"])
+        tr["test"] = summ(test_wins, tr["monthly"], tr["exposure"])
         scored.append(tr)
 
     best, selection_policy = select_best(scored)

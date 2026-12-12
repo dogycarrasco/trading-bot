@@ -1,7 +1,8 @@
 """
 Signal Engine v1 - Multi-Signal Voting Framework.
 
-4 capas votan (+1, 0, -1): regime + sentiment + trend + setup. Solo se compra si >= 2 capas dicen +1.
+4 capas votan (+1, 0, -1): regime + sentiment + trend + setup. Se compra si
+el total llega a `MIN_VOTES_TO_BUY` (features/config.py) y hay 2 votos positivos.
 """
 import os
 import sys
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
+from features.config import MIN_VOTES_TO_BUY
 from features.options_hedge import compute_market_score, score_to_regime
 from features.mean_reversion import rebound_vote, enabled_from_env
 from backtest.run_v8_hedge_fund import (
@@ -261,7 +263,7 @@ class MultiSignalEngine:
                       "ADAUSD", "ADAUSDT", "DOGEUSDT", "DOTUSDT", "LINKUSDT",
                       "AVAXUSDT"}
 
-    def __init__(self, min_votes_to_buy=2, rebound_layer=None):
+    def __init__(self, min_votes_to_buy=MIN_VOTES_TO_BUY, rebound_layer=None):
         self.regime = RegimeSignal()
         self.sentiment = SentimentSignal()
         self.trend = TrendSignal()

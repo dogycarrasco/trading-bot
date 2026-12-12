@@ -48,6 +48,7 @@ from backtest.run_v8_hedge_fund import (
     load_tv_data, load_macro_features,
 )
 
+from features.config import MIN_VOTES_TO_BUY
 from features.universe import (
     live_universe, cluster_of, constraints as universe_constraints, tradeable,
 )
@@ -96,7 +97,7 @@ class TradingBotV15:
     PT_FACTOR = 5.0
     SL_FACTOR = 5.0
     MAX_HOLD_DAYS = 63
-    MIN_VOTES = 3  # veto macro: 3 votos (antes 2). Walk-forward 12 core: cola -2.55% -> -1.14% a cambio de -0.16pp de mediana.
+    MIN_VOTES = MIN_VOTES_TO_BUY  # veto macro: 3 votos (antes 2). Una sola fuente: features/config.py
     CIRCUIT_BREAKER_DD = -0.10
     CIRCUIT_BREAKER_DAYS = 30
     CIRCUIT_BREAKER_SIZE_MULT = 0.5
