@@ -1,46 +1,46 @@
-[2026-12-12 19:38:20 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-12 19:38:20 UTC] Capital inicial: $389.10
-[2026-12-12 19:38:20 UTC] Posiciones actuales: 4
-[2026-12-12 19:38:20 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-12 19:38:20 UTC] Compra si >= 3 capas votan +1
-[2026-12-12 19:38:20 UTC] ============================================================
-[2026-12-12 19:38:20 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-12 19:38:20 UTC] ============================================================
-[2026-12-12 19:38:20 UTC] Paso 1/5: Actualizar precios de posiciones
-Alpaca keys ERROR: HTTPSConnectionPool(host='paper-api.alpaca.markets', port=443): Max retries exceeded with url: /v2/account (Caused by ConnectTimeoutError(<HTTPSConnection(host='paper-api.alpaca.markets', port=443) at 0x7a6b209bef60>, 'Connection to paper-api.alpaca.markets timed out. (connect timeout=10)'))
-[2026-12-12 19:38:30 UTC]   XLY: $115.27 x 0.271594 = $31.31 (P&L $-1.36, -4.17%)
-[2026-12-12 19:38:30 UTC]   XBI: $156.33 x 0.177976 = $27.82 (P&L $-0.72, -2.51%)
-[2026-12-12 19:38:30 UTC]   IBB: $218.49 x 0.121522 = $26.55 (P&L $-0.12, -0.46%)
-[2026-12-12 19:38:30 UTC]   INDA: $53.31 x 0.470689 = $25.09 (P&L $+0.16, +0.64%)
-[2026-12-12 19:38:30 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
-[2026-12-12 19:38:30 UTC] Paso 3/5: Circuit breaker check
+[2026-12-12 20:38:21 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-12 20:38:21 UTC] Capital inicial: $389.10
+[2026-12-12 20:38:21 UTC] Posiciones actuales: 4
+[2026-12-12 20:38:21 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-12 20:38:21 UTC] Compra si >= 3 capas votan +1
+[2026-12-12 20:38:21 UTC] ============================================================
+[2026-12-12 20:38:21 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-12 20:38:21 UTC] ============================================================
+[2026-12-12 20:38:21 UTC] Paso 1/5: Actualizar precios de posiciones
+Alpaca keys ERROR: HTTPSConnectionPool(host='paper-api.alpaca.markets', port=443): Max retries exceeded with url: /v2/account (Caused by ConnectTimeoutError(<HTTPSConnection(host='paper-api.alpaca.markets', port=443) at 0x768b206b6d20>, 'Connection to paper-api.alpaca.markets timed out. (connect timeout=10)'))
+[2026-12-12 20:38:31 UTC]   XLY: $115.27 x 0.271594 = $31.31 (P&L $-1.36, -4.17%)
+[2026-12-12 20:38:31 UTC]   XBI: $156.33 x 0.177976 = $27.82 (P&L $-0.72, -2.51%)
+[2026-12-12 20:38:31 UTC]   IBB: $218.49 x 0.121522 = $26.55 (P&L $-0.12, -0.46%)
+[2026-12-12 20:38:31 UTC]   INDA: $53.31 x 0.470689 = $25.09 (P&L $+0.16, +0.64%)
+[2026-12-12 20:38:31 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-12 20:38:31 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
-[2026-12-12 19:38:30 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-12 19:38:31 UTC] finBERT: 0 headlines RSS cargados
-[2026-12-12 19:38:31 UTC]   Bear regime (score -45). Solo high-conviction.
+[2026-12-12 20:38:31 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-12 20:38:33 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-12 20:38:33 UTC]   Bear regime (score -45). Solo high-conviction.
 
 Cargando features macro...
-[2026-12-12 19:38:31 UTC]   Macro votes: regime=-1 sentiment=-1 trend=-1
-[2026-12-12 19:38:31 UTC]     SPY: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     QQQ: SELL votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLK: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLF: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLE: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLV: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLP: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLI: SELL votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     XLU: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]     GLD: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 1, 'rebound': 0} setup_score=2
-[2026-12-12 19:38:31 UTC]     USO: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
-[2026-12-12 19:38:31 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 11, observacion 0)
-[2026-12-12 19:38:31 UTC]   Sin oportunidades BUY
-[2026-12-12 19:38:31 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-12 19:38:31 UTC] Total portfolio value: $499.87 (cash $389.10, invertido $110.77)
-[2026-12-12 19:38:31 UTC]   Esta semana (desde 2026-12-07): $-5.46 (-1.08%)
-[2026-12-12 19:38:31 UTC]   >>> Semana NEGATIVA
-[2026-12-12 19:38:31 UTC]   Historico semanal: 1 semanas cerradas, 0 positivas (0% win rate semanal)
-[2026-12-12 19:38:31 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-12 19:38:31 UTC]   vol target: vol=1.0% scale=3.00x
-[2026-12-12 19:38:31 UTC]   v38 monthly size: 1.00x
-[2026-12-12 19:38:31 UTC] Ciclo completado
+[2026-12-12 20:38:33 UTC]   Macro votes: regime=-1 sentiment=-1 trend=-1
+[2026-12-12 20:38:33 UTC]     SPY: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     QQQ: SELL votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLK: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLF: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLE: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLV: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLP: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLI: SELL votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     XLU: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]     GLD: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': -1, 'setup': 1, 'rebound': 0} setup_score=2
+[2026-12-12 20:38:33 UTC]     USO: HOLD votes={'regime': -1, 'sentiment': -1, 'trend': 0, 'setup': 0, 'rebound': 0} setup_score=0
+[2026-12-12 20:38:33 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 11, observacion 0)
+[2026-12-12 20:38:33 UTC]   Sin oportunidades BUY
+[2026-12-12 20:38:33 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-12 20:38:33 UTC] Total portfolio value: $499.87 (cash $389.10, invertido $110.77)
+[2026-12-12 20:38:33 UTC]   Esta semana (desde 2026-12-07): $-5.46 (-1.08%)
+[2026-12-12 20:38:33 UTC]   >>> Semana NEGATIVA
+[2026-12-12 20:38:33 UTC]   Historico semanal: 1 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-12-12 20:38:33 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-12 20:38:33 UTC]   vol target: vol=1.0% scale=3.00x
+[2026-12-12 20:38:33 UTC]   v38 monthly size: 1.00x
+[2026-12-12 20:38:33 UTC] Ciclo completado
