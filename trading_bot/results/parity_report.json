@@ -1,98 +1,74 @@
 {
-  "generated_at": "2026-12-05T15:16:05.144280",
+  "generated_at": "2026-12-13T17:19:25.216596",
   "state": {
-    "data_as_of": "2026-12-04",
-    "positions": 5,
+    "data_as_of": "2026-12-11",
+    "positions": 4,
     "history_buys": 5
   },
   "data": {
-    "universe_size": 51,
-    "cache_end": "2026-12-02",
-    "live_data_as_of": "2026-12-04",
-    "staleness_days": 2,
-    "fresh": false,
+    "universe_size": 15,
+    "cache_end": "2026-12-11",
+    "live_data_as_of": "2026-12-11",
+    "staleness_days": 0,
+    "fresh": true,
     "note": "si cache_end < live_data_as_of, los valores del replay no son comparables"
   },
   "signals": {
-    "matched": 5,
-    "total": 5,
-    "rate": 1.0,
+    "matched": 0,
+    "total": 0,
+    "rate": null,
+    "legacy": 5,
     "rows": [
       {
         "symbol": "XLY",
         "date": "2026-12-02 01:51:18.282541",
         "live_total": 2,
-        "replay_votes": {
-          "regime": 0,
-          "sentiment": 0,
-          "trend": 1,
-          "setup": 1
-        },
-        "replay_total": 2,
-        "replay_buy": true,
-        "match": true
+        "replay_total": null,
+        "match": null,
+        "legacy": true,
+        "reason": "trade con 2 votos < umbral 3; previo al cambio de umbral/universo (excluido de paridad)"
       },
       {
         "symbol": "CIBR",
         "date": "2026-12-02 11:46:18.869933",
         "live_total": 2,
-        "replay_votes": {
-          "regime": 0,
-          "sentiment": 0,
-          "trend": 1,
-          "setup": 1
-        },
-        "replay_total": 2,
-        "replay_buy": true,
-        "match": true
+        "replay_total": null,
+        "match": null,
+        "legacy": true,
+        "reason": "fuera_del_universo_live; previo al cambio de umbral/universo (excluido de paridad)"
       },
       {
         "symbol": "XBI",
         "date": "2026-12-02 11:46:18.902835",
         "live_total": 2,
-        "replay_votes": {
-          "regime": 0,
-          "sentiment": 0,
-          "trend": 1,
-          "setup": 1
-        },
-        "replay_total": 2,
-        "replay_buy": true,
-        "match": true
+        "replay_total": null,
+        "match": null,
+        "legacy": true,
+        "reason": "fuera_del_universo_live; previo al cambio de umbral/universo (excluido de paridad)"
       },
       {
         "symbol": "IBB",
         "date": "2026-12-02 11:46:18.926918",
         "live_total": 2,
-        "replay_votes": {
-          "regime": 0,
-          "sentiment": 0,
-          "trend": 1,
-          "setup": 1
-        },
-        "replay_total": 2,
-        "replay_buy": true,
-        "match": true
+        "replay_total": null,
+        "match": null,
+        "legacy": true,
+        "reason": "fuera_del_universo_live; previo al cambio de umbral/universo (excluido de paridad)"
       },
       {
         "symbol": "INDA",
         "date": "2026-12-02 11:46:18.954234",
         "live_total": 2,
-        "replay_votes": {
-          "regime": 0,
-          "sentiment": 0,
-          "trend": 1,
-          "setup": 1
-        },
-        "replay_total": 2,
-        "replay_buy": true,
-        "match": true
+        "replay_total": null,
+        "match": null,
+        "legacy": true,
+        "reason": "fuera_del_universo_live; previo al cambio de umbral/universo (excluido de paridad)"
       }
     ]
   },
   "barriers": {
-    "matched": 5,
-    "total": 5,
+    "matched": 4,
+    "total": 4,
     "max_rel_diff": 0.0018,
     "rows": [
       {
@@ -103,16 +79,6 @@
         "atr_rel_diff": 0.0143,
         "tp_rel_diff": 0.0014,
         "sl_rel_diff": 0.0018,
-        "match": true
-      },
-      {
-        "symbol": "CIBR",
-        "entry_date": "2026-12-02 11:46:18.869851",
-        "stored_atr": 3.68630164437924,
-        "atr_now": 3.6863,
-        "atr_rel_diff": 0.0,
-        "tp_rel_diff": 0.0,
-        "sl_rel_diff": 0.0,
         "match": true
       },
       {
@@ -149,52 +115,45 @@
   },
   "values": {
     "matched": 4,
-    "total": 5,
-    "max_rel_diff": 0.0829,
+    "total": 4,
+    "max_rel_diff": 0.0004,
     "rows": [
       {
         "symbol": "XLY",
-        "live_value": 32.58,
-        "replay_value": 32.96,
-        "rel_diff": 0.0118,
+        "live_value": 31.31,
+        "replay_value": 31.31,
+        "rel_diff": 0.0,
         "match": true,
-        "bar_date": "2026-12-02"
-      },
-      {
-        "symbol": "CIBR",
-        "live_value": 33.59,
-        "replay_value": 30.81,
-        "rel_diff": 0.0829,
-        "match": false,
-        "bar_date": "2026-12-02"
+        "bar_date": "2026-12-11"
       },
       {
         "symbol": "XBI",
-        "live_value": 29.28,
-        "replay_value": 29.24,
-        "rel_diff": 0.0013,
+        "live_value": 27.83,
+        "replay_value": 27.82,
+        "rel_diff": 0.0001,
         "match": true,
-        "bar_date": "2026-12-02"
+        "bar_date": "2026-12-11"
       },
       {
         "symbol": "IBB",
-        "live_value": 27.74,
-        "replay_value": 27.51,
-        "rel_diff": 0.0085,
+        "live_value": 26.54,
+        "replay_value": 26.55,
+        "rel_diff": 0.0004,
         "match": true,
-        "bar_date": "2026-12-02"
+        "bar_date": "2026-12-11"
       },
       {
         "symbol": "INDA",
-        "live_value": 24.76,
-        "replay_value": 24.85,
-        "rel_diff": 0.0036,
+        "live_value": 25.1,
+        "replay_value": 25.09,
+        "rel_diff": 0.0003,
         "match": true,
-        "bar_date": "2026-12-02"
+        "bar_date": "2026-12-11"
       }
     ]
   },
-  "parity_ok": true,
+  "parity_ok": null,
+  "parity_note": "sin trades comparables: todos son legacy (previos al cambio)",
   "notes": {
     "signals": "el replay debe reproducir BUY/NO BUY con los mismos votos",
     "barriers": "tp/sl recalculados deben quedar dentro de 2%",
