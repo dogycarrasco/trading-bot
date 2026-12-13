@@ -406,8 +406,8 @@ def compute_rebound_votes(daily, macro_votes=None):
 
 def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
            rebound_votes=None, entry_start=None, cluster_map=None,
-           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False, trades=None,
-           exposure=None):
+           cluster_cap=None, cluster_cap_map=None, rank_by_votes=False,
+           momentum=None, rank_by_momentum=False, trades=None, exposure=None):
     """Replay diario del motor. Devuelve serie diaria de retorno neto de equity.
 
     rebound_votes=None mantiene el comportamiento historico (4 capas). Si se
@@ -422,6 +422,12 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
     defecto el comportamiento es el historico. cluster_cap_map permite un cap
     distinto por cluster (p.ej. cap 1 en clusters volatiles); cae a cluster_cap
     para los clusters que no estan en el mapa.
+
+    momentum: dict sym -> Series diaria de momentum combinado 3/6/12m (ya
+    point-in-time, por ejemplo via compute_multi_lookback_momentum + ffill).
+    rank_by_momentum=True ordena las entradas por ese momentum (top-N), con
+    votos como desempate; es el espejo de RANK_BY_MOMENTUM del bot live y de
+    features/entry_rank.rank_by_momentum. Sin momentum en un simbolo, va al final.
 
     trades: si se pasa una lista, recibe un dict por entrada y salida. Sirve
     para medir conducta (Jaccard) sin reconstruirla desde los retornos.
@@ -532,7 +538,19 @@ def replay(daily, macro_votes, asset_trend, asset_setup, atr_series, params,
                     continue
                 cand.append((int(total), sym))
 
-            if rank_by_votes:
+            if rank_by_momentum:
+                # PR #13: ordenar por momentum combinado 3/6/12m (top-N), con
+                # votos como desempate. Sin momentum -> al final. Espejo de
+                # features/entry_rank.rank_by_momentum.
+                def _mom_key(item):
+                    sym = item[1]
+                    m = momentum.get(sym) if momentum is not None else None
+                    if m is None or d not in m.index:
+                        return -1e9
+                    v = m.loc[d]
+                    return float(v) if pd.notna(v) else -1e9
+                cand.sort(key=lambda x: (-_mom_key(x), -x[0], x[1]))
+            elif rank_by_votes:
                 # Igual que main.py: primero la senal mas fuerte; empate por
                 # simbolo para que la corrida sea determinista.
                 cand.sort(key=lambda x: (-x[0], x[1]))
