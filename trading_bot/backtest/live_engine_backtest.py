@@ -140,7 +140,7 @@ def select_best(scored, max_train_worst=SELECTION_MAX_TRAIN_WORST):
 # la vez (antes estaba duplicado y el desajuste volvia en silencio).
 _FALLBACK_UNIVERSE_LIVE = [
     "SPY", "QQQ", "XLK", "XLF", "XLE", "XLV",
-    "XLY", "XLP", "XLI", "XLU", "GLD", "USO",
+    "XLY", "XLP", "XLI", "XLU", "GLD",
 ]
 
 # Parametros que SI mueven la decision del bot live (los que el grid debe optimizar).
