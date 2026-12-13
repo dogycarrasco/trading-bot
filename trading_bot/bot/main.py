@@ -45,7 +45,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from backtest.run_v8_hedge_fund import (
-    load_tv_data, load_macro_features,
+    load_tv_data, load_macro_features, compute_multi_lookback_momentum,
 )
 
 from features.config import MIN_VOTES_TO_BUY
@@ -63,7 +63,7 @@ _FALLBACK_UNIVERSE = [
     ('GLD','AMEX','Gold'),('USO','AMEX','Oil ETF'),
 ]
 from features.signal_engine import MultiSignalEngine
-from features.entry_rank import rank_opportunities
+from features.entry_rank import rank_opportunities, rank_by_momentum
 from features.sizing import margin_mult, position_size_pct
 from features.triple_barrier import (
     atr_at_date, compute_barriers, evaluate_trade_outcome,
@@ -104,6 +104,10 @@ class TradingBotV15:
     BEAR_REGIME_THRESHOLD = -20
     TRAILING_TRIGGER = 0.10
     TRAILING_DROP = -0.05
+    # Paso 2 (rotacion mensual por momentum): al activarlo, las entradas BUY se
+    # ordenan por momentum combinado 3/6/12m (top-N) en vez de por votos.
+    # Default OFF: se enciende solo tras validar OOS en el harness v8.
+    RANK_BY_MOMENTUM = False
 
     def __init__(self, config_path=None):
         if config_path is None:
@@ -722,12 +726,23 @@ class TradingBotV15:
                     size_pct *= 0.5
                 else:
                     size_pct = 0
+            # Paso 2: momentum combinado 3/6/12m (point-in-time), para el
+            # ranking top-N. Solo se calcula si RANK_BY_MOMENTUM esta activo.
+            mom = None
+            if self.RANK_BY_MOMENTUM:
+                try:
+                    m_series = compute_multi_lookback_momentum(df)
+                    m_series = m_series.dropna()
+                    mom = float(m_series.iloc[-1]) if len(m_series) else None
+                except Exception:
+                    mom = None
             opportunities.append({
                 "symbol": sym, "price": price,
                 "size_pct": size_pct,
                 "votes": result["votes"],
                 "total": result["total"],
                 "strength": self._entry_strength(df, ts, price),
+                "momentum": mom,
                 "tags": result["details"]["setup"].get("tags", []),
                 "cluster": cluster_of(sym),
                 # Antes sl_f/pt_f se calculaban por simbolo pero se usaban
@@ -768,8 +783,12 @@ class TradingBotV15:
                             }
                             self.log(f"  SLEEVE COMPRA SPY (Williams%R(2)={wr2:.0f}) @ ${sc:.2f} = ${amt:.2f}")
 
-        # Desempate por fuerza de senal dentro del mismo numero de votos.
-        opportunities = rank_opportunities(opportunities)
+        # Paso 2: si esta activo, top-N por momentum combinado 3/6/12m.
+        # Si no, el orden historico: votos primero, fuerza de senal de desempate.
+        if self.RANK_BY_MOMENTUM:
+            opportunities = rank_by_momentum(opportunities)
+        else:
+            opportunities = rank_opportunities(opportunities)
         slots = self.MAX_POSITIONS - len(positions)
         # Cap por cluster: 5 posiciones en semis/IA no son diversificacion.
         cluster_counts = {}
