@@ -60,7 +60,7 @@ _FALLBACK_UNIVERSE = [
     ('XLE','AMEX','Energy'),('XLV','AMEX','Healthcare'),
     ('XLY','AMEX','Consumer Disc.'),('XLP','AMEX','Consumer Staples'),
     ('XLI','AMEX','Industrials'),('XLU','AMEX','Utilities'),
-    ('GLD','AMEX','Gold'),('USO','AMEX','Oil ETF'),
+    ('GLD','AMEX','Gold'),
 ]
 from features.signal_engine import MultiSignalEngine
 from features.entry_rank import rank_opportunities

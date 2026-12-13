@@ -1,4 +1,4 @@
-"""Guardas de la decision 2026-12-11: 12 core + min_votes=3.
+"""Guardas de la decision 2026-12-11: 11 core (USO fuera) + min_votes=3.
 
 Si alguien vuelve a duplicar el umbral o el universo, estos tests fallan.
 """
@@ -20,7 +20,7 @@ class ConfigSourceTests(unittest.TestCase):
         from_yaml = {s for s, _, _ in universe.live_universe()}
         self.assertEqual(set(leb.UNIVERSE_LIVE), from_yaml)
         self.assertEqual(set(leb.live_universe_symbols()), from_yaml)
-        self.assertEqual(len(from_yaml), 12)
+        self.assertEqual(len(from_yaml), 11)
 
     def test_promote_cannot_go_below_approved_threshold(self):
         from backtest.promote import build_live

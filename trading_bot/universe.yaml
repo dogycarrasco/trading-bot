@@ -32,7 +32,11 @@ core:
   - {symbol: XLI, exchange: AMEX, name: Industrials, cluster: industrials, yf: XLI}
   - {symbol: XLU, exchange: AMEX, name: Utilities, cluster: utilities, yf: XLU}
   - {symbol: GLD, exchange: AMEX, name: Gold, cluster: metals, yf: GLD}
-  - {symbol: USO, exchange: AMEX, name: "Oil ETF", cluster: energy, yf: USO}
+# USO (oil ETF) fuera del core: redundante con XLE (energy) y -44,7% en 2015.
+# Medido 20y igual-ponderado: sin USO CAGR +0,9pp (10,2->11,1%), maxDD
+# -48,3->-47,5%, DD 2014-16 -16,3->-11,0%. GLD se conserva: es cobertura de
+# 2008 (quitarlo empeora el maxDD a -52,4% sin beneficio extra en 2015).
+# Revertir: volver a anadir la linea {symbol: USO, exchange: AMEX, name: "Oil ETF", cluster: energy, yf: USO}
 
 # Tematicos con liquidez verificada (ADV 20d >= USD 20M) e historia >= 1 anio.
 # No son "lo clasico": semis, IA, ciber, biotech, uranio, cobre, defensa,
