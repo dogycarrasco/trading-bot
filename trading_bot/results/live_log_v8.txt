@@ -1,71 +1,71 @@
-[2026-12-14 16:38:38 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-14 16:38:38 UTC] Capital inicial: $389.10
-[2026-12-14 16:38:38 UTC] Posiciones actuales: 4
-[2026-12-14 16:38:38 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-14 16:38:38 UTC] Compra si >= 3 capas votan +1
-[2026-12-14 16:38:38 UTC] ============================================================
-[2026-12-14 16:38:38 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-14 16:38:38 UTC] ============================================================
-[2026-12-14 16:38:38 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-14 17:37:56 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-14 17:37:56 UTC] Capital inicial: $389.10
+[2026-12-14 17:37:56 UTC] Posiciones actuales: 4
+[2026-12-14 17:37:56 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-14 17:37:56 UTC] Compra si >= 3 capas votan +1
+[2026-12-14 17:37:56 UTC] ============================================================
+[2026-12-14 17:37:56 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-14 17:37:56 UTC] ============================================================
+[2026-12-14 17:37:56 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
 Alpaca XLY: 500 bars OK
-[2026-12-14 16:38:38 UTC]   XLY: $116.02 x 0.271594 = $31.51 (P&L $-1.16, -3.55%)
+[2026-12-14 17:37:56 UTC]   XLY: $115.40 x 0.271594 = $31.34 (P&L $-1.33, -4.07%)
 Alpaca XBI: 500 bars OK
-[2026-12-14 16:38:38 UTC]   XBI: $158.19 x 0.177976 = $28.15 (P&L $-0.39, -1.35%)
+[2026-12-14 17:37:56 UTC]   XBI: $156.24 x 0.177976 = $27.81 (P&L $-0.73, -2.57%)
 Alpaca IBB: 500 bars OK
-[2026-12-14 16:38:38 UTC]   IBB: $219.06 x 0.121522 = $26.62 (P&L $-0.05, -0.20%)
+[2026-12-14 17:37:56 UTC]   IBB: $217.18 x 0.121522 = $26.39 (P&L $-0.28, -1.06%)
 Alpaca INDA: 500 bars OK
-[2026-12-14 16:38:39 UTC]   INDA: $53.34 x 0.470689 = $25.11 (P&L $+0.18, +0.71%)
-[2026-12-14 16:38:39 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-14 17:37:57 UTC]   INDA: $53.23 x 0.470689 = $25.06 (P&L $+0.12, +0.50%)
+[2026-12-14 17:37:57 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
 Alpaca XLY: 500 bars OK
 Alpaca XBI: 500 bars OK
 Alpaca IBB: 500 bars OK
 Alpaca INDA: 500 bars OK
-[2026-12-14 16:38:39 UTC] Paso 3/5: Circuit breaker check
+[2026-12-14 17:37:57 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
-[2026-12-14 16:38:40 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-14 16:38:42 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-14 17:37:57 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-14 17:37:59 UTC] finBERT: 0 headlines RSS cargados
 Alpaca SPY: 500 bars OK
-[2026-12-14 16:38:42 UTC]   Bear regime (score -45). Solo high-conviction.
+[2026-12-14 17:37:59 UTC]   Bear regime (score -45). Solo high-conviction.
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
 Alpaca SPY: 500 bars OK
 Alpaca XLK: 500 bars OK
 Alpaca XLF: 500 bars OK
-[2026-12-14 16:38:43 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
+[2026-12-14 17:38:00 UTC]   Macro votes: regime=+0 sentiment=-1 trend=-1
 Alpaca assets: 14477 activos devueltos para 1 pedidos
 Alpaca SPY: 500 bars OK
-[2026-12-14 16:38:44 UTC]     SPY: HOLD votes={} setup_score=0
+[2026-12-14 17:38:00 UTC]     SPY: HOLD votes={} setup_score=0
 Alpaca QQQ: 500 bars OK
-[2026-12-14 16:38:44 UTC]     QQQ: HOLD votes={} setup_score=0
+[2026-12-14 17:38:00 UTC]     QQQ: HOLD votes={} setup_score=0
 Alpaca XLK: 500 bars OK
-[2026-12-14 16:38:44 UTC]     XLK: HOLD votes={} setup_score=0
+[2026-12-14 17:38:00 UTC]     XLK: HOLD votes={} setup_score=0
 Alpaca XLF: 500 bars OK
-[2026-12-14 16:38:44 UTC]     XLF: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLF: HOLD votes={} setup_score=0
 Alpaca XLE: 500 bars OK
-[2026-12-14 16:38:45 UTC]     XLE: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLE: HOLD votes={} setup_score=0
 Alpaca XLV: 500 bars OK
-[2026-12-14 16:38:45 UTC]     XLV: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLV: HOLD votes={} setup_score=0
 Alpaca XLP: 500 bars OK
-[2026-12-14 16:38:45 UTC]     XLP: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLP: HOLD votes={} setup_score=0
 Alpaca XLI: 500 bars OK
-[2026-12-14 16:38:45 UTC]     XLI: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLI: HOLD votes={} setup_score=0
 Alpaca XLU: 500 bars OK
-[2026-12-14 16:38:45 UTC]     XLU: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]     XLU: HOLD votes={} setup_score=0
 Alpaca GLD: 500 bars OK
-[2026-12-14 16:38:45 UTC]     GLD: HOLD votes={} setup_score=0
-[2026-12-14 16:38:45 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 10, observacion 0)
-[2026-12-14 16:38:45 UTC]   Sin oportunidades BUY
-[2026-12-14 16:38:45 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-14 16:38:45 UTC] Total portfolio value: $500.49 (cash $389.10, invertido $111.39)
-[2026-12-14 16:38:45 UTC]   Esta semana (desde 2026-12-14): +$0.62 (+0.12%)
-[2026-12-14 16:38:45 UTC]   >>> Semana POSITIVA
-[2026-12-14 16:38:45 UTC]   Historico semanal: 2 semanas cerradas, 0 positivas (0% win rate semanal)
-[2026-12-14 16:38:45 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-14 16:38:45 UTC]   vol target: vol=0.2% scale=3.00x
-[2026-12-14 16:38:45 UTC]   v38 monthly size: 1.00x
+[2026-12-14 17:38:01 UTC]     GLD: HOLD votes={} setup_score=0
+[2026-12-14 17:38:01 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 10, observacion 0)
+[2026-12-14 17:38:01 UTC]   Sin oportunidades BUY
+[2026-12-14 17:38:01 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-14 17:38:01 UTC] Total portfolio value: $499.69 (cash $389.10, invertido $110.60)
+[2026-12-14 17:38:01 UTC]   Esta semana (desde 2026-12-14): $-0.18 (-0.04%)
+[2026-12-14 17:38:01 UTC]   >>> Semana NEGATIVA
+[2026-12-14 17:38:01 UTC]   Historico semanal: 2 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-12-14 17:38:01 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-14 17:38:01 UTC]   vol target: vol=0.4% scale=3.00x
+[2026-12-14 17:38:01 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-[2026-12-14 16:38:46 UTC] Ciclo completado
+[2026-12-14 17:38:01 UTC] Ciclo completado
