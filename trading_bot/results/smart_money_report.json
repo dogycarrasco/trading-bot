@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07T20:00:00+00:00",
+  "as_of": "2026-12-15T02:13:55+00:00",
   "sources": [
     "SEC EDGAR 13F-HR",
     "SEC EDGAR Form 4",
@@ -2767,27 +2767,27 @@
     {
       "symbol": "NVDA",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 9
     },
     {
       "symbol": "MSFT",
       "status": "sin_compras",
-      "n_transacciones": 6
+      "n_transacciones": 0
     },
     {
       "symbol": "GOOGL",
       "status": "sin_compras",
-      "n_transacciones": 14
+      "n_transacciones": 15
     },
     {
       "symbol": "AMZN",
       "status": "sin_compras",
-      "n_transacciones": 16
+      "n_transacciones": 15
     },
     {
       "symbol": "META",
       "status": "sin_compras",
-      "n_transacciones": 10
+      "n_transacciones": 9
     },
     {
       "symbol": "AVGO",
@@ -2802,7 +2802,7 @@
     {
       "symbol": "TSLA",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 2
     },
     {
       "symbol": "PLTR",
@@ -2819,7 +2819,7 @@
     {
       "symbol": "CRWD",
       "status": "sin_compras",
-      "n_transacciones": 15
+      "n_transacciones": 11
     },
     {
       "symbol": "NOW",
@@ -2839,7 +2839,7 @@
     {
       "symbol": "LLY",
       "status": "sin_compras",
-      "n_transacciones": 8
+      "n_transacciones": 9
     },
     {
       "symbol": "ISRG",
@@ -2849,7 +2849,7 @@
     {
       "symbol": "VRTX",
       "status": "sin_compras",
-      "n_transacciones": 8
+      "n_transacciones": 9
     },
     {
       "symbol": "XOM",
@@ -2858,20 +2858,13 @@
     },
     {
       "symbol": "CAT",
-      "status": "compras",
-      "n_compras": 1,
-      "n_insiders": 1,
-      "insiders": [
-        "MacLennan David"
-      ],
-      "usd": 208635.0,
-      "ultima": "2026-11-12",
-      "cluster": false
+      "status": "sin_compras",
+      "n_transacciones": 0
     },
     {
       "symbol": "GE",
       "status": "sin_compras",
-      "n_transacciones": 3
+      "n_transacciones": 7
     },
     {
       "symbol": "RTX",
@@ -2881,7 +2874,7 @@
     {
       "symbol": "JPM",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 0
     },
     {
       "symbol": "GS",
@@ -2891,17 +2884,17 @@
     {
       "symbol": "V",
       "status": "sin_compras",
-      "n_transacciones": 16
+      "n_transacciones": 12
     },
     {
       "symbol": "MA",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 2
     },
     {
       "symbol": "UNH",
       "status": "sin_compras",
-      "n_transacciones": 2
+      "n_transacciones": 1
     },
     {
       "symbol": "TSM",
@@ -2909,17 +2902,17 @@
       "n_compras": 8,
       "n_insiders": 8,
       "insiders": [
-        "BURNS URSULA M",
-        "Lu Lee-Chung",
+        "Mii Yuh-Jier",
+        "Tien Bor-Zen",
+        "Wang Ying-Lang",
         "Wu Shien-Yang",
         "Wu Yi-Huang",
         "Yeap Choh Fei",
         "Yoo Chue-San",
-        "Yuan Lipen",
-        "Zhang Kevin Xiaoqiang"
+        "Yuan Lipen"
       ],
-      "usd": 643669.0,
-      "ultima": "2026-11-20",
+      "usd": 30160.0,
+      "ultima": "2026-12-07",
       "cluster": true
     },
     {
@@ -2940,13 +2933,13 @@
     {
       "symbol": "RKLB",
       "status": "sin_compras",
-      "n_transacciones": 8
+      "n_transacciones": 9
     }
   ],
   "fetch_stats": {
-    "direct": 0,
-    "jina": 158,
-    "cached": 198,
+    "direct": 42,
+    "jina": 234,
+    "cached": 106,
     "failed": 0
   },
   "nota": "13F muestra posiciones de fondos, no de 'traders de IBKR'. Ninguna senal de este reporte esta backtesteada ni entra al bot."
