@@ -4,9 +4,9 @@
     "XLY": {
       "qty": 0.2715936466152514,
       "entry_price": 120.29000091552734,
-      "current_price": 115.17,
+      "current_price": 114.9,
       "peak_price": 121.5,
-      "value": 31.279440280678507,
+      "value": 31.20610999609239,
       "tags": [
         "trend_cont"
       ],
@@ -30,9 +30,9 @@
     "XBI": {
       "qty": 0.17797557266166333,
       "entry_price": 160.36000061035156,
-      "current_price": 161.365,
+      "current_price": 160.56,
       "peak_price": 165.65,
-      "value": 28.719028282549306,
+      "value": 28.575757946556664,
       "tags": [
         "trend_cont"
       ],
@@ -57,9 +57,9 @@
     "IBB": {
       "qty": 0.1215222512033687,
       "entry_price": 219.50999450683594,
-      "current_price": 223.33,
+      "current_price": 221.92,
       "peak_price": 229.24,
-      "value": 27.139564361248333,
+      "value": 26.968217987051577,
       "tags": [
         "trend_cont"
       ],
@@ -84,9 +84,9 @@
     "INDA": {
       "qty": 0.470688707492269,
       "entry_price": 52.970001220703125,
-      "current_price": 53.025,
+      "current_price": 53.005,
       "peak_price": 53.385,
-      "value": 24.958268714777564,
+      "value": 24.94885494062772,
       "tags": [
         "trend_cont"
       ],
@@ -183,32 +183,6 @@
     }
   ],
   "daily_snapshots": [
-    {
-      "date": "2026-12-14T01:38:12.542163",
-      "total_value": 499.8702602335403,
-      "cash": 389.0960295901962,
-      "positions_count": 4,
-      "positions": {
-        "XLY": {
-          "value": 31.306599645340032,
-          "pnl_pct": -4.173248713376099
-        },
-        "XBI": {
-          "value": 27.82648078565106,
-          "pnl_pct": -2.500623968002602
-        },
-        "IBB": {
-          "value": 26.541674885327755,
-          "pnl_pct": -0.5011136323461063
-        },
-        "INDA": {
-          "value": 25.099475327025246,
-          "pnl_pct": 0.6701883540038978
-        }
-      },
-      "week_pnl": 0.0,
-      "week_pct": 0.0
-    },
     {
       "date": "2026-12-14T02:38:02.612821",
       "total_value": 499.8702602335403,
@@ -2522,6 +2496,32 @@
       },
       "week_pnl": -4.137819604613355,
       "week_pct": -0.818834893936915
+    },
+    {
+      "date": "2026-12-17T19:39:55.123060",
+      "total_value": 500.7949704605246,
+      "cash": 389.0960295901962,
+      "positions_count": 4,
+      "positions": {
+        "XLY": {
+          "value": 31.20610999609239,
+          "pnl_pct": -4.480838701890455
+        },
+        "XBI": {
+          "value": 28.575757946556664,
+          "pnl_pct": 0.124719000303819
+        },
+        "IBB": {
+          "value": 26.968217987051577,
+          "pnl_pct": 1.0979023978286317
+        },
+        "INDA": {
+          "value": 24.94885494062772,
+          "pnl_pct": 0.06607283082937787
+        }
+      },
+      "week_pnl": -4.535180373538651,
+      "week_pct": -0.8974687867037368
     }
   ],
   "cooldowns": [],
@@ -2545,22 +2545,22 @@
     {
       "week": "2026-12-14",
       "start_value": 499.8702602335403,
-      "current_value": 501.1923312294499,
-      "current_pnl": -4.137819604613355,
-      "current_pct": -0.818834893936915
+      "current_value": 500.7949704605246,
+      "current_pnl": -4.535180373538651,
+      "current_pct": -0.8974687867037368
     }
   ],
-  "total_value": 501.1923312294499,
+  "total_value": 500.7949704605246,
   "dividends_collected": 0.0,
   "monthly_size_mult": 1.0,
-  "vol_scaling": 2.9999999999999933,
-  "prev_vol_scaling": 2.9999999999999933,
-  "last_update": "2026-12-17T18:39:22.428055",
-  "current_week_pnl": -4.137819604613355,
-  "current_week_pct": -0.818834893936915,
-  "last_attempt": "2026-12-17T19:39:44.415527",
+  "vol_scaling": 2.999999999999994,
+  "prev_vol_scaling": 2.999999999999994,
+  "last_update": "2026-12-17T19:39:55.123060",
+  "current_week_pnl": -4.535180373538651,
+  "current_week_pct": -0.8974687867037368,
+  "last_attempt": "2026-12-17T20:39:34.189708",
   "cycle_status": "running",
-  "last_success": "2026-12-17T18:39:22.428055",
+  "last_success": "2026-12-17T19:39:55.123060",
   "last_trigger": "repository_dispatch",
   "data_as_of": "2026-12-17"
 }
