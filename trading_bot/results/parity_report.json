@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-13T17:19:25.216596",
+  "generated_at": "2026-12-20T09:12:51.349819",
   "state": {
-    "data_as_of": "2026-12-11",
+    "data_as_of": "2026-12-18",
     "positions": 4,
     "history_buys": 5
   },
   "data": {
     "universe_size": 15,
-    "cache_end": "2026-12-11",
-    "live_data_as_of": "2026-12-11",
+    "cache_end": "2026-12-18",
+    "live_data_as_of": "2026-12-18",
     "staleness_days": 0,
     "fresh": true,
     "note": "si cache_end < live_data_as_of, los valores del replay no son comparables"
@@ -95,10 +95,10 @@
         "symbol": "IBB",
         "entry_date": "2026-12-02 11:46:18.926842",
         "stored_atr": 5.652225063775982,
-        "atr_now": 5.6522,
-        "atr_rel_diff": 0.0,
-        "tp_rel_diff": 0.0,
-        "sl_rel_diff": 0.0,
+        "atr_now": 5.6485,
+        "atr_rel_diff": 0.0007,
+        "tp_rel_diff": 0.0001,
+        "sl_rel_diff": 0.0001,
         "match": true
       },
       {
@@ -116,39 +116,39 @@
   "values": {
     "matched": 4,
     "total": 4,
-    "max_rel_diff": 0.0004,
+    "max_rel_diff": 0.0002,
     "rows": [
       {
         "symbol": "XLY",
-        "live_value": 31.31,
-        "replay_value": 31.31,
-        "rel_diff": 0.0,
+        "live_value": 31.96,
+        "replay_value": 31.96,
+        "rel_diff": 0.0001,
         "match": true,
-        "bar_date": "2026-12-11"
+        "bar_date": "2026-12-18"
       },
       {
         "symbol": "XBI",
-        "live_value": 27.83,
-        "replay_value": 27.82,
-        "rel_diff": 0.0001,
+        "live_value": 28.2,
+        "replay_value": 28.2,
+        "rel_diff": 0.0,
         "match": true,
-        "bar_date": "2026-12-11"
+        "bar_date": "2026-12-18"
       },
       {
         "symbol": "IBB",
-        "live_value": 26.54,
-        "replay_value": 26.55,
-        "rel_diff": 0.0004,
+        "live_value": 26.82,
+        "replay_value": 26.82,
+        "rel_diff": 0.0002,
         "match": true,
-        "bar_date": "2026-12-11"
+        "bar_date": "2026-12-18"
       },
       {
         "symbol": "INDA",
-        "live_value": 25.1,
-        "replay_value": 25.09,
-        "rel_diff": 0.0003,
+        "live_value": 24.91,
+        "replay_value": 24.91,
+        "rel_diff": 0.0,
         "match": true,
-        "bar_date": "2026-12-11"
+        "bar_date": "2026-12-18"
       }
     ]
   },

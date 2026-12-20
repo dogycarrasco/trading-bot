@@ -3,7 +3,7 @@
   "engine": "live_engine_replay",
   "cost_bps": 6.0,
   "years": 10,
-  "activation_rate_all_symbol_days": 0.00224,
+  "activation_rate_all_symbol_days": 0.00228,
   "params_evaluated": [
     "live_actual",
     "optimizado"
@@ -29,8 +29,8 @@
             "neg": 3
           },
           "full": {
-            "total_pct": 32.21,
-            "cagr_pct": 2.84,
+            "total_pct": 34.35,
+            "cagr_pct": 3.0,
             "max_dd_pct": -6.01
           }
         },
@@ -43,8 +43,8 @@
             "neg": 3
           },
           "full": {
-            "total_pct": 30.2,
-            "cagr_pct": 2.68,
+            "total_pct": 32.53,
+            "cagr_pct": 2.86,
             "max_dd_pct": -6.54
           }
         }
@@ -74,8 +74,8 @@
             "neg": 3
           },
           "full": {
-            "total_pct": 31.3,
-            "cagr_pct": 2.77,
+            "total_pct": 32.03,
+            "cagr_pct": 2.82,
             "max_dd_pct": -5.4
           }
         },
@@ -88,8 +88,8 @@
             "neg": 3
           },
           "full": {
-            "total_pct": 31.81,
-            "cagr_pct": 2.81,
+            "total_pct": 32.55,
+            "cagr_pct": 2.86,
             "max_dd_pct": -5.72
           }
         }
