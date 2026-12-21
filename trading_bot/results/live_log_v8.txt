@@ -1,32 +1,32 @@
-[2026-12-21 16:39:06 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
-[2026-12-21 16:39:06 UTC] Capital inicial: $389.10
-[2026-12-21 16:39:06 UTC] Posiciones actuales: 4
-[2026-12-21 16:39:06 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
-[2026-12-21 16:39:06 UTC] Compra si >= 3 capas votan +1
-[2026-12-21 16:39:06 UTC] ============================================================
-[2026-12-21 16:39:06 UTC] Ciclo bot v35 ADAPTIVE
-[2026-12-21 16:39:06 UTC] ============================================================
-[2026-12-21 16:39:06 UTC] Paso 1/5: Actualizar precios de posiciones
+[2026-12-21 17:38:56 UTC] Modo: PAPER TRADING SIMULADO (sin broker real)
+[2026-12-21 17:38:56 UTC] Capital inicial: $389.10
+[2026-12-21 17:38:56 UTC] Posiciones actuales: 4
+[2026-12-21 17:38:56 UTC] Estrategia: 4 capas votando (Regime+Sentiment+Trend+Setup)
+[2026-12-21 17:38:56 UTC] Compra si >= 3 capas votan +1
+[2026-12-21 17:38:56 UTC] ============================================================
+[2026-12-21 17:38:56 UTC] Ciclo bot v35 ADAPTIVE
+[2026-12-21 17:38:56 UTC] ============================================================
+[2026-12-21 17:38:56 UTC] Paso 1/5: Actualizar precios de posiciones
 Alpaca keys OK: paper $100,000
 Alpaca XLY: 500 bars OK
-[2026-12-21 16:39:07 UTC]   XLY: $117.59 x 0.271594 = $31.94 (P&L $-0.73, -2.24%)
+[2026-12-21 17:38:57 UTC]   XLY: $117.62 x 0.271594 = $31.95 (P&L $-0.72, -2.22%)
 Alpaca XBI: 500 bars OK
-[2026-12-21 16:39:07 UTC]   XBI: $159.25 x 0.177976 = $28.34 (P&L $-0.20, -0.70%)
+[2026-12-21 17:38:57 UTC]   XBI: $158.71 x 0.177976 = $28.25 (P&L $-0.29, -1.03%)
 Alpaca IBB: 500 bars OK
-[2026-12-21 16:39:07 UTC]   IBB: $222.50 x 0.121522 = $27.04 (P&L $+0.36, +1.36%)
+[2026-12-21 17:38:57 UTC]   IBB: $221.81 x 0.121522 = $26.95 (P&L $+0.28, +1.05%)
 Alpaca INDA: 500 bars OK
-[2026-12-21 16:39:07 UTC]   INDA: $52.54 x 0.470689 = $24.73 (P&L $-0.20, -0.81%)
-[2026-12-21 16:39:07 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
+[2026-12-21 17:38:57 UTC]   INDA: $52.55 x 0.470689 = $24.73 (P&L $-0.20, -0.80%)
+[2026-12-21 17:38:57 UTC] Paso 2/5: Verificar exits (triple barrier + trailing)
 Alpaca XLY: 500 bars OK
 Alpaca XBI: 500 bars OK
 Alpaca IBB: 500 bars OK
 Alpaca INDA: 500 bars OK
-[2026-12-21 16:39:09 UTC] Paso 3/5: Circuit breaker check
+[2026-12-21 17:38:58 UTC] Paso 3/5: Circuit breaker check
 
 Cargando features macro...
 Alpaca SPY: 500 bars OK
-[2026-12-21 16:39:09 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
-[2026-12-21 16:39:11 UTC] finBERT: 0 headlines RSS cargados
+[2026-12-21 17:38:58 UTC] Paso 4/5: Escanear oportunidades (4 capas votando)
+[2026-12-21 17:39:00 UTC] finBERT: 0 headlines RSS cargados
 Alpaca SPY: 500 bars OK
 
 Cargando features macro...
@@ -34,37 +34,37 @@ Alpaca SPY: 500 bars OK
 Alpaca SPY: 500 bars OK
 Alpaca XLK: 500 bars OK
 Alpaca XLF: 500 bars OK
-[2026-12-21 16:39:12 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
+[2026-12-21 17:39:01 UTC]   Macro votes: regime=+0 sentiment=+0 trend=-1
 Alpaca assets: 14471 activos devueltos para 1 pedidos
 Alpaca SPY: 500 bars OK
-[2026-12-21 16:39:14 UTC]     SPY: HOLD votes={} setup_score=0
+[2026-12-21 17:39:02 UTC]     SPY: HOLD votes={} setup_score=0
 Alpaca QQQ: 500 bars OK
-[2026-12-21 16:39:14 UTC]     QQQ: HOLD votes={} setup_score=0
+[2026-12-21 17:39:02 UTC]     QQQ: HOLD votes={} setup_score=0
 Alpaca XLK: 500 bars OK
-[2026-12-21 16:39:14 UTC]     XLK: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLK: HOLD votes={} setup_score=0
 Alpaca XLF: 500 bars OK
-[2026-12-21 16:39:15 UTC]     XLF: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLF: HOLD votes={} setup_score=0
 Alpaca XLE: 500 bars OK
-[2026-12-21 16:39:15 UTC]     XLE: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLE: HOLD votes={} setup_score=0
 Alpaca XLV: 500 bars OK
-[2026-12-21 16:39:15 UTC]     XLV: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLV: HOLD votes={} setup_score=0
 Alpaca XLP: 500 bars OK
-[2026-12-21 16:39:15 UTC]     XLP: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLP: HOLD votes={} setup_score=0
 Alpaca XLI: 500 bars OK
-[2026-12-21 16:39:16 UTC]     XLI: HOLD votes={} setup_score=0
+[2026-12-21 17:39:03 UTC]     XLI: HOLD votes={} setup_score=0
 Alpaca XLU: 500 bars OK
-[2026-12-21 16:39:16 UTC]     XLU: HOLD votes={} setup_score=0
+[2026-12-21 17:39:04 UTC]     XLU: HOLD votes={} setup_score=0
 Alpaca GLD: 500 bars OK
-[2026-12-21 16:39:16 UTC]     GLD: HOLD votes={} setup_score=0
-[2026-12-21 16:39:16 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 10, observacion 0)
-[2026-12-21 16:39:16 UTC]   Sin oportunidades BUY
-[2026-12-21 16:39:16 UTC] Paso 5/5: Snapshot + reporte semanal
-[2026-12-21 16:39:16 UTC] Total portfolio value: $501.14 (cash $389.10, invertido $112.05)
-[2026-12-21 16:39:16 UTC]   Esta semana (desde 2026-12-21): +$0.16 (+0.03%)
-[2026-12-21 16:39:16 UTC]   >>> Semana POSITIVA
-[2026-12-21 16:39:16 UTC]   Historico semanal: 3 semanas cerradas, 0 positivas (0% win rate semanal)
-[2026-12-21 16:39:16 UTC]   v34 weekly size: 1.00x | dividends: $0.00
-[2026-12-21 16:39:16 UTC]   vol target: vol=0.1% scale=3.00x
-[2026-12-21 16:39:16 UTC]   v38 monthly size: 1.00x
+[2026-12-21 17:39:04 UTC]     GLD: HOLD votes={} setup_score=0
+[2026-12-21 17:39:04 UTC]   Oportunidades: 0 (skip cooldown 0, no signal 10, observacion 0)
+[2026-12-21 17:39:04 UTC]   Sin oportunidades BUY
+[2026-12-21 17:39:04 UTC] Paso 5/5: Snapshot + reporte semanal
+[2026-12-21 17:39:04 UTC] Total portfolio value: $500.98 (cash $389.10, invertido $111.88)
+[2026-12-21 17:39:04 UTC]   Esta semana (desde 2026-12-21): $-0.01 (-0.00%)
+[2026-12-21 17:39:04 UTC]   >>> Semana NEGATIVA
+[2026-12-21 17:39:04 UTC]   Historico semanal: 3 semanas cerradas, 0 positivas (0% win rate semanal)
+[2026-12-21 17:39:04 UTC]   v34 weekly size: 1.00x | dividends: $0.00
+[2026-12-21 17:39:04 UTC]   vol target: vol=0.1% scale=3.00x
+[2026-12-21 17:39:04 UTC]   v38 monthly size: 1.00x
 Alpaca SPY: 500 bars OK
-[2026-12-21 16:39:17 UTC] Ciclo completado
+[2026-12-21 17:39:04 UTC] Ciclo completado
