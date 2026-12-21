@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-15T02:13:55+00:00",
+  "as_of": "2026-12-21T15:47:45+00:00",
   "sources": [
     "SEC EDGAR 13F-HR",
     "SEC EDGAR Form 4",
@@ -2782,12 +2782,12 @@
     {
       "symbol": "AMZN",
       "status": "sin_compras",
-      "n_transacciones": 15
+      "n_transacciones": 14
     },
     {
       "symbol": "META",
       "status": "sin_compras",
-      "n_transacciones": 9
+      "n_transacciones": 3
     },
     {
       "symbol": "AVGO",
@@ -2797,7 +2797,7 @@
     {
       "symbol": "AMD",
       "status": "sin_compras",
-      "n_transacciones": 15
+      "n_transacciones": 0
     },
     {
       "symbol": "TSLA",
@@ -2824,12 +2824,12 @@
     {
       "symbol": "NOW",
       "status": "sin_compras",
-      "n_transacciones": 18
+      "n_transacciones": 0
     },
     {
       "symbol": "UBER",
       "status": "sin_compras",
-      "n_transacciones": 11
+      "n_transacciones": 0
     },
     {
       "symbol": "COIN",
@@ -2839,12 +2839,12 @@
     {
       "symbol": "LLY",
       "status": "sin_compras",
-      "n_transacciones": 9
+      "n_transacciones": 2
     },
     {
       "symbol": "ISRG",
       "status": "sin_compras",
-      "n_transacciones": 6
+      "n_transacciones": 1
     },
     {
       "symbol": "VRTX",
@@ -2864,12 +2864,12 @@
     {
       "symbol": "GE",
       "status": "sin_compras",
-      "n_transacciones": 7
+      "n_transacciones": 5
     },
     {
       "symbol": "RTX",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 0
     },
     {
       "symbol": "JPM",
@@ -2923,7 +2923,7 @@
     {
       "symbol": "ARM",
       "status": "sin_compras",
-      "n_transacciones": 14
+      "n_transacciones": 1
     },
     {
       "symbol": "CEG",
@@ -2937,9 +2937,9 @@
     }
   ],
   "fetch_stats": {
-    "direct": 42,
-    "jina": 234,
-    "cached": 106,
+    "direct": 0,
+    "jina": 124,
+    "cached": 166,
     "failed": 0
   },
   "nota": "13F muestra posiciones de fondos, no de 'traders de IBKR'. Ninguna senal de este reporte esta backtesteada ni entra al bot."
