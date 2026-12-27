@@ -665,9 +665,12 @@ class TradingBotV15:
             ts = ts.tz_localize(None)
         try:
             macro_votes = self.engine.evaluate_macro(ts)
-            self.log(f"  Macro votes: regime={macro_votes['regime']['vote']:+d} "
-                     f"sentiment={macro_votes['sentiment']['vote']:+d} "
-                     f"trend={macro_votes['trend']['vote']:+d}")
+            r = macro_votes['regime']
+            s = macro_votes['sentiment']
+            t = macro_votes['trend']
+            self.log(f"  Macro votes: regime={r['vote']:+d} [{r.get('reason') or ''} as_of={r.get('as_of') or '-'}] "
+                     f"sentiment={s['vote']:+d} [{s.get('reason') or ''} as_of={s.get('as_of') or '-'}] "
+                     f"trend={t['vote']:+d} [{t.get('reason') or ''}]")
         except Exception as e:
             self.log(f"  Error macro votes: {e}")
             return

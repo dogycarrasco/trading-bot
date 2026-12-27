@@ -67,10 +67,11 @@ class RegimeSignal:
     def evaluate(self, date):
         self._load()
         if self.features_df is None or self.features_df.empty:
-            return {"vote": 0, "confidence": 0, "reason": "no_macro_data"}
+            return {"vote": 0, "confidence": 0, "reason": "no_macro_data", "as_of": None}
         feat = _safe_loc(self.features_df, pd.Timestamp(date))
         if feat is None:
-            return {"vote": 0, "confidence": 0, "reason": "no_macro_at_date"}
+            return {"vote": 0, "confidence": 0, "reason": "no_macro_at_date", "as_of": None}
+        as_of = str(feat.index[-1].date())
         last = feat.iloc[-1]
         vix = float(last.get("vix", 0)) if pd.notna(last.get("vix")) else None
         fed_funds = float(last.get("fed_funds", 0)) if pd.notna(last.get("fed_funds")) else None
@@ -78,7 +79,7 @@ class RegimeSignal:
         fear_greed = float(last.get("fear_greed", 50)) if pd.notna(last.get("fear_greed")) else None
         spy_sub = _safe_loc(self.spy_df, pd.Timestamp(date))
         if spy_sub is None or len(spy_sub) < 200:
-            return {"vote": 0, "confidence": 0, "reason": "no_spy_history"}
+            return {"vote": 0, "confidence": 0, "reason": "no_spy_history", "as_of": as_of}
         spy_close = spy_sub["close"]
         ema200 = float(_ema(spy_close, 200).iloc[-1])
         spy_price = float(spy_close.iloc[-1])
@@ -94,7 +95,7 @@ class RegimeSignal:
             vote, conf = -1, min(1.0, abs(score) / 100)
         else:
             vote, conf = 0, 0.3
-        return {"vote": vote, "confidence": round(conf, 2), "reason": f"score={score:+.0f} regime={regime}", "score": score, "regime": regime}
+        return {"vote": vote, "confidence": round(conf, 2), "reason": f"score={score:+.0f} regime={regime}", "score": score, "regime": regime, "as_of": as_of}
 
 
 class SentimentSignal:
@@ -119,17 +120,18 @@ class SentimentSignal:
     def evaluate(self, date):
         self._load()
         if self.fg_df is None or self.fg_df.empty:
-            return {"vote": 0, "confidence": 0, "reason": "no_fg_data"}
+            return {"vote": 0, "confidence": 0, "reason": "no_fg_data", "as_of": None}
         sub = _safe_loc(self.fg_df, pd.Timestamp(date))
         if sub is None or sub.empty:
-            return {"vote": 0, "confidence": 0, "reason": "no_fg_at_date"}
+            return {"vote": 0, "confidence": 0, "reason": "no_fg_at_date", "as_of": None}
+        as_of = str(sub.index[-1].date())
         col = None
         for c in ["value", "fear_greed", "fg", "score"]:
             if c in sub.columns:
                 col = c
                 break
         if col is None:
-            return {"vote": 0, "confidence": 0, "reason": "no_fg_col"}
+            return {"vote": 0, "confidence": 0, "reason": "no_fg_col", "as_of": as_of}
         fg = float(sub[col].iloc[-1])
         if fg >= 60:
             vote, conf = 1, (fg - 50) / 50
@@ -137,7 +139,7 @@ class SentimentSignal:
             vote, conf = -1, (50 - fg) / 50
         else:
             vote, conf = 0, 0.3
-        return {"vote": vote, "confidence": round(conf, 2), "reason": f"fg={fg:.0f}", "fg": fg}
+        return {"vote": vote, "confidence": round(conf, 2), "reason": f"fg={fg:.0f}", "fg": fg, "as_of": as_of}
 
 
 class TrendSignal:
