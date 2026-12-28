@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21T15:47:45+00:00",
+  "as_of": "2026-12-28T17:04:56+00:00",
   "sources": [
     "SEC EDGAR 13F-HR",
     "SEC EDGAR Form 4",
@@ -2772,54 +2772,47 @@
     {
       "symbol": "MSFT",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 2
     },
     {
       "symbol": "GOOGL",
       "status": "sin_compras",
-      "n_transacciones": 15
+      "n_transacciones": 8
     },
     {
       "symbol": "AMZN",
       "status": "sin_compras",
-      "n_transacciones": 14
+      "n_transacciones": 1
     },
     {
       "symbol": "META",
       "status": "sin_compras",
-      "n_transacciones": 3
+      "n_transacciones": 4
     },
     {
       "symbol": "AVGO",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 10
     },
     {
       "symbol": "AMD",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 4
     },
     {
       "symbol": "TSLA",
       "status": "sin_compras",
-      "n_transacciones": 2
+      "n_transacciones": 6
     },
     {
       "symbol": "PLTR",
-      "status": "compras",
-      "n_compras": 1,
-      "n_insiders": 1,
-      "insiders": [
-        "THIEL PETER"
-      ],
-      "usd": 30502751.0,
-      "ultima": "2026-11-20",
-      "cluster": false
+      "status": "sin_compras",
+      "n_transacciones": 6
     },
     {
       "symbol": "CRWD",
       "status": "sin_compras",
-      "n_transacciones": 11
+      "n_transacciones": 9
     },
     {
       "symbol": "NOW",
@@ -2829,22 +2822,22 @@
     {
       "symbol": "UBER",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 8
     },
     {
       "symbol": "COIN",
       "status": "sin_compras",
-      "n_transacciones": 7
+      "n_transacciones": 0
     },
     {
       "symbol": "LLY",
       "status": "sin_compras",
-      "n_transacciones": 2
+      "n_transacciones": 6
     },
     {
       "symbol": "ISRG",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 3
     },
     {
       "symbol": "VRTX",
@@ -2894,36 +2887,34 @@
     {
       "symbol": "UNH",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 8
     },
     {
       "symbol": "TSM",
       "status": "compras",
       "n_compras": 8,
-      "n_insiders": 8,
+      "n_insiders": 6,
       "insiders": [
+        "Hsu Kuo-Chin",
         "Mii Yuh-Jier",
         "Tien Bor-Zen",
-        "Wang Ying-Lang",
-        "Wu Shien-Yang",
-        "Wu Yi-Huang",
         "Yeap Choh Fei",
         "Yoo Chue-San",
         "Yuan Lipen"
       ],
-      "usd": 30160.0,
-      "ultima": "2026-12-07",
+      "usd": 254158.0,
+      "ultima": "2026-12-23",
       "cluster": true
     },
     {
       "symbol": "MU",
       "status": "sin_compras",
-      "n_transacciones": 0
+      "n_transacciones": 3
     },
     {
       "symbol": "ARM",
       "status": "sin_compras",
-      "n_transacciones": 1
+      "n_transacciones": 0
     },
     {
       "symbol": "CEG",
@@ -2933,13 +2924,13 @@
     {
       "symbol": "RKLB",
       "status": "sin_compras",
-      "n_transacciones": 9
+      "n_transacciones": 3
     }
   ],
   "fetch_stats": {
-    "direct": 0,
-    "jina": 124,
-    "cached": 166,
+    "direct": 42,
+    "jina": 198,
+    "cached": 76,
     "failed": 0
   },
   "nota": "13F muestra posiciones de fondos, no de 'traders de IBKR'. Ninguna senal de este reporte esta backtesteada ni entra al bot."
