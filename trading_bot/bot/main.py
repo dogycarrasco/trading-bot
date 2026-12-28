@@ -71,11 +71,6 @@ from features.triple_barrier import (
 from features.options_hedge import compute_market_score, OptionsHedgeManager
 from features.v34_extras import BoomCrashDetector, check_daily_weekly_alignment, ETF_DIVIDENDS
 from features.v38_predictive import GMMCrisis, PCAFactor, rsi_ema_vwap_filter, ewma_vol_at_date
-try:
-    from features.finbert_sentiment import FinBERTSentiment, fetch_rss_headlines, filter_headlines_by_asset
-    HAS_FINBERT = True
-except ImportError:
-    HAS_FINBERT = False
 
 
 class TradingBotV15:
@@ -185,24 +180,7 @@ class TradingBotV15:
         self.prev_vol_scaling = float(self.state.get("prev_vol_scaling", self.vol_scaling))
         self.last_month_check = None
         self.weekly_size_mult = 1.0
-        self.finbert = None
-        if HAS_FINBERT:
-            try:
-                self.finbert = FinBERTSentiment()
-            except Exception:
-                self.finbert = None
         self.hedge_manager = OptionsHedgeManager()
-        self.news_headlines = []
-        self.news_last_fetch = None
-        self.news_cache_path = os.path.join(ROOT, "data", "external", "news_headlines.json")
-        # Cargar headlines pre-cacheados si existen
-        if os.path.exists(self.news_cache_path):
-            try:
-                with open(self.news_cache_path) as f:
-                    self.news_headlines = json.load(f)
-                self.log(f"finBERT: {len(self.news_headlines)} headlines pre-cacheados cargados")
-            except Exception:
-                self.news_headlines = []
         self.weekly_returns_history = []
         self.dividends_collected = self.state.get('dividends_collected', 0.0)
         self.macro_features = None
@@ -614,22 +592,6 @@ class TradingBotV15:
             return 0.0
 
     def scan_opportunities(self):
-        if self.finbert is not None and len(self.news_headlines) == 0:
-            try:
-                self.news_headlines = fetch_rss_headlines(max_per_feed=10)
-                self.news_last_fetch = self._today()
-                self.log(f"finBERT: {len(self.news_headlines)} headlines RSS cargados")
-            except Exception as e:
-                self.log(f"  WARN RSS: {type(e).__name__}: {e} (sentiment sin noticias este ciclo)")
-        if self.finbert is not None:
-            today = self._today()
-            if self.news_last_fetch is None or (today - self.news_last_fetch).total_seconds() > 86400:
-                try:
-                    self.news_headlines = fetch_rss_headlines(max_per_feed=10)
-                    self.news_last_fetch = today
-                except Exception:
-                    self.news_headlines = []
-
         """Busca setups con multi-signal voting (4 capas)."""
         positions = self.state.get("positions", {})
         cash = self.state.get("cash", 0)
