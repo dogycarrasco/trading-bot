@@ -283,6 +283,20 @@ def build_macro(daily):
             if c in macro.columns:
                 cols[c] = macro[c].reindex(idx, method="ffill")
 
+    # F&G diario para la capa sentiment (paridad con el live): SentimentSignal
+    # lee data/external/fear_greed.csv a resolucion diaria, mientras el regime
+    # (RegimeSignal) usa el F&G mensual de load_macro_features. Sin esto, el
+    # backtest media el F&G mensual y el live el diario (voto distinto ~37% dias).
+    fg_daily_path = os.path.join(ROOT, "data", "external", "fear_greed.csv")
+    if os.path.exists(fg_daily_path):
+        try:
+            fg_daily = pd.read_csv(fg_daily_path)
+            if "date" in fg_daily.columns and "value" in fg_daily.columns:
+                fg_daily = fg_daily.set_index(pd.to_datetime(fg_daily["date"]))["value"].sort_index()
+                cols["fear_greed_daily"] = fg_daily.reindex(idx).ffill()
+        except Exception:
+            pass
+
     return pd.DataFrame(cols, index=idx)
 
 
@@ -299,6 +313,7 @@ def compute_macro_votes(macro, daily):
     mom50 = (spy / spy.shift(50) - 1) * 100
     vix = macro.get("vix")
     fg = macro.get("fear_greed")
+    fg_daily = macro.get("fear_greed_daily")
     ff = macro.get("fed_funds")
     ysp = macro.get("yield_spread")
 
@@ -317,9 +332,10 @@ def compute_macro_votes(macro, daily):
         score.loc[i] = compute_market_score(v, f, a, inv, fed, m20, m50)
     out["regime"] = np.where(score >= 20, 1, np.where(score <= -20, -1, 0))
 
-    # --- sentiment (F&G) ---
-    if fg is not None:
-        out["sentiment"] = np.where(fg >= 60, 1, np.where(fg <= 25, -1, 0))
+    # --- sentiment (F&G): paridad con live, que vota con F&G diario ---
+    _fg_senti = fg_daily if fg_daily is not None else fg
+    if _fg_senti is not None:
+        out["sentiment"] = np.where(_fg_senti >= 60, 1, np.where(_fg_senti <= 25, -1, 0))
     else:
         out["sentiment"] = 0
 
