@@ -291,11 +291,21 @@ def build_macro(daily):
     if os.path.exists(fg_daily_path):
         try:
             fg_daily = pd.read_csv(fg_daily_path)
-            if "date" in fg_daily.columns and "value" in fg_daily.columns:
+            if "date" in fg_daily.columns and "value" in fg_daily.columns and not fg_daily.empty:
                 fg_daily = fg_daily.set_index(pd.to_datetime(fg_daily["date"]))["value"].sort_index()
-                cols["fear_greed_daily"] = fg_daily.reindex(idx).ffill()
-        except Exception:
-            pass
+                fg_daily = fg_daily.reindex(idx).ffill()
+                n_dato = int(fg_daily.notna().sum())
+                if n_dato > 0:
+                    cols["fear_greed_daily"] = fg_daily
+                    print(f"[build_macro] F&G diario cargado ({n_dato}/{len(idx)} dias con dato; sentiment en paridad con live)")
+                else:
+                    print("[build_macro] WARN: fear_greed.csv sin fechas en el rango; sentiment usara F&G mensual (fallback)")
+            else:
+                print("[build_macro] WARN: fear_greed.csv sin columnas date/value o vacio; sentiment usara F&G mensual (fallback)")
+        except Exception as exc:
+            print(f"[build_macro] WARN: fallo al leer fear_greed.csv ({exc}); sentiment usara F&G mensual (fallback)")
+    else:
+        print("[build_macro] WARN: no existe data/external/fear_greed.csv; sentiment usara F&G mensual (fallback)")
 
     return pd.DataFrame(cols, index=idx)
 
